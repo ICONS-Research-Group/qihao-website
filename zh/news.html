@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学术动态 · 李启豪</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .news-timeline {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .news-timeline > h2 {
+            margin-bottom: 1.25rem;
+        }
+
+        .news-item {
+            padding: 1.125rem 1.375rem;
+            background: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 3px solid var(--primary-color);
+            scroll-margin-top: 1rem;
+        }
+
+        .news-item + .news-item {
+            margin-top: 1rem;
+        }
+
+        .news-item:target {
+            outline: 1px solid var(--primary-color);
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-title {
+            font-size: 1.125rem;
+            line-height: 1.4;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .news-date {
+            flex: none;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .news-content {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .news-content p {
+            margin: 0.375rem 0 0;
+            font-size: 1rem;
+        }
+
+        .news-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            margin-top: 0.75rem;
+            padding-top: 0.625rem;
+            border-top: 1px solid rgba(37, 99, 235, 0.1);
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .news-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .news-meta-item i {
+            color: var(--primary-color);
+        }
+
+        .news-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 0.625rem;
+        }
+
+        .news-link:hover {
+            text-decoration: underline;
+        }
+
+        .news-tag {
+            display: inline-block;
+            padding: 0.125rem 0.625rem;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 0.375rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .main-content {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .news-item {
+                padding: 1rem;
+            }
+
+            .news-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .news-meta {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1 class="site-heading"><span>李启豪</span><a class="language-switch" href="../news.html" lang="en" hreflang="en">English</a></h1>
+        <nav>
+            <a href="index.html"><i class="fas fa-user"></i> 个人简介</a>
+            <a href="news.html" class="active"><i class="fas fa-newspaper"></i> 学术动态</a>
+            <a href="research.html"><i class="fas fa-microscope"></i> 研究方向</a>
+            <a href="publications.html"><i class="fas fa-book"></i> 学术成果</a>
+            <a href="projects.html"><i class="fas fa-project-diagram"></i> 科研项目</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> 团队</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> 教学</a>
+            <a href="index.html#contact"><i class="fas fa-envelope"></i> 联系方式</a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <section class="card">
+            <div class="news-timeline">
+                <h2>最新学术动态</h2>
+                <div class="news-item" id="tgcn-area5-editor">
+                    <div class="news-header">
+                        <h3 class="news-title">受聘担任 IEEE TGCN 第 5 领域编辑</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">期刊任职</div>
+                        <p>李启豪受聘担任 IEEE Transactions on Green Communications and Networking（TGCN）第 5 领域编辑。</p>
+                    </div>
+                </div>
+
+                <div class="news-item" id="icct2026-best-student-paper">
+                    <div class="news-header">
+                        <h3 class="news-title">IEEE ICCT 2026 最佳学生论文奖</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">团队获奖</div>
+                        <p>团队获得 IEEE ICCT 2026 最佳学生论文奖。</p>
+                    </div>
+                </div>
+
+                <div class="news-item" id="tongzhou-yang-national-scholarship">
+                    <div class="news-header">
+                        <h3 class="news-title">Tongzhou Yang 获得研究生国家奖学金</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">学生成果</div>
+                        <div class="news-tag">国家奖学金</div>
+                        <p>团队学生 Tongzhou Yang 获得研究生国家奖学金。</p>
+                    </div>
+                </div>
+
+                <div class="news-item" id="tongzhou-yang-cast-program">
+                    <div class="news-header">
+                        <h3 class="news-title">Tongzhou Yang 入选中国科协博士生专项计划</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">学生成果</div>
+                        <div class="news-tag">人才培养</div>
+                        <p>团队学生 Tongzhou Yang 入选中国科学技术协会（中国科协）青年科技人才培育工程博士生专项计划。</p>
+                        <a href="https://www.cast.org.cn/rc2/fwyfz/zgkxqnkjrcpygc/bsszxjh/xgtz/art/2026/art_552cec3bc26248d1a475b98727df804f.html" target="_blank" rel="noopener noreferrer" class="news-link">中国科协项目介绍 <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div class="news-item" id="vtc2026">
+                    <div class="news-header">
+                        <h3 class="news-title">组织 IEEE VTC 2026 研讨会</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">研讨会主席</div>
+                        <div class="news-tag">数字孪生</div>
+                        <div class="news-tag">泛在智能</div>
+                        <div class="news-tag">IoT/IoV</div>
+                        <p>担任 IEEE VTC 2026「第三届面向下一代物联网与车联网的数字孪生与泛在智能协同研讨会」技术程序联合主席。</p>
+                        <div class="news-meta">
+                            <span class="news-meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                活动：IEEE VTC 2026 研讨会
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-item" id="globecom2025">
+                    <div class="news-header">
+                        <h3 class="news-title">担任 IEEE GLOBECOM 2025 研讨会技术程序联合主席</h3>
+                        <span class="news-date">2025</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">研讨会主席</div>
+                        <div class="news-tag">数字孪生</div>
+                        <div class="news-tag">AI</div>
+                        <p>担任「面向下一代物联网的数字孪生与人工智能协同」研讨会技术程序联合主席。</p>
+                        <div class="news-meta">
+                            <span class="news-meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                研讨会日期：2025年12月12日
+                            </span>
+                            <span class="news-meta-item">
+                                <i class="fas fa-clock"></i>
+                                投稿截止：2025年7月15日
+                            </span>
+                        </div>
+                        <a href="../CFP/GLOBECOM_Workshop_CFP_Merged(2).pdf" target="_blank" class="news-link">
+                            查看征稿启事 <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="news-item" id="vtc2025fall">
+                    <div class="news-header">
+                        <h3 class="news-title">组织 IEEE VTC 2025 秋季研讨会</h3>
+                        <span class="news-date">2025</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">研讨会主席</div>
+                        <div class="news-tag">ISAC</div>
+                        <div class="news-tag">车联网</div>
+                        <p>担任「面向下一代车联网通感一体化的数字孪生与泛在智能协同技术」研讨会技术程序联合主席。</p>
+                        <div class="news-meta">
+                            <span class="news-meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                会议日期：2025年10月19-22日
+                            </span>
+                            <span class="news-meta-item">
+                                <i class="fas fa-clock"></i>
+                                投稿截止：2025年6月10日
+                            </span>
+                            <span class="news-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                地点：中国成都
+                            </span>
+                        </div>
+                        <a href="../CFP/CPF-VTC2025-Fall-WS(2).pdf" target="_blank" class="news-link">
+                            查看征稿启事 <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="news-item" id="mass2025">
+                    <div class="news-header">
+                        <h3 class="news-title">担任 IEEE MASS 2025 研讨会技术程序联合主席</h3>
+                        <span class="news-date">2025</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">研讨会主席</div>
+                        <div class="news-tag">泛在智能</div>
+                        <div class="news-tag">下一代无线通信</div>
+                        <p>担任「面向下一代无线系统感知、通信与计算的数字孪生和泛在智能」研讨会技术程序联合主席。</p>
+                        <div class="news-meta">
+                            <span class="news-meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                研讨会日期：2025年10月6日
+                            </span>
+                            <span class="news-meta-item">
+                                <i class="fas fa-clock"></i>
+                                投稿截止：2025年6月30日
+                            </span>
+                        </div>
+                        <a href="../CFP/MASS2025CFP(2).pdf" target="_blank" class="news-link">
+                            查看征稿启事 <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="news-item" id="vtc2025spring">
+                    <div class="news-header">
+                        <h3 class="news-title">组织 IEEE VTC 2025 春季研讨会</h3>
+                        <span class="news-date">2025</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">研讨会主席</div>
+                        <div class="news-tag">数字孪生</div>
+                        <div class="news-tag">泛在智能</div>
+                        <div class="news-tag">车联网</div>
+                        <p>担任「面向下一代车联网的先进数字孪生与泛在智能融合」研讨会技术程序联合主席。</p>
+                        <div class="news-meta">
+                            <span class="news-meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                会议日期：2025年6月17日
+                            </span>
+                            <span class="news-meta-item">
+                                <i class="fas fa-clock"></i>
+                                投稿截止：2025年2月27日
+                            </span>
+                            <span class="news-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                地点：挪威奥斯陆
+                            </span>
+                        </div>
+                        <a href="../CFP/VTC2025_W7_CFP.pdf" target="_blank" class="news-link">
+                            查看征稿启事 <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="news-item" id="science-technology-progress-award">
+                    <div class="news-header">
+                        <h3 class="news-title">科学进步奖</h3>
+                        <span class="news-date">2025</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">团队获奖</div>
+                        <p>团队获得2025年中国商业联合会科学进步奖。</p>
+                    </div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-header">
+                        <h3 class="news-title">学术任职</h3>
+                        <span class="news-date">2023</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">职业经历</div>
+                        <div class="news-tag">学术职位</div>
+                        <p>加入吉林大学通信工程学院，担任副教授。</p>
+                        <div class="news-meta">
+                            <span class="news-meta-item">
+                                <i class="fas fa-building"></i>
+                                通信工程学院
+                            </span>
+                            <span class="news-meta-item">
+                                <i class="fas fa-university"></i>
+                                吉林大学
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

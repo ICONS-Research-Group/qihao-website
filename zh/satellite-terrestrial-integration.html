@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星地融合 · 李启豪</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .topic-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .topic-hero {
+            display: block;
+        }
+
+        .topic-kicker {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .topic-lead {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--text-color);
+        }
+
+        .orbit-visual {
+            margin: 1.25rem 0 0;
+        }
+
+        .network-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 96 / 43;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .network-scene {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .signal-flow {
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 5 28;
+            animation: signalTravel 2s linear infinite;
+        }
+
+        .signal-ris {
+            animation-duration: 2.6s;
+        }
+
+        .ris-scan {
+            animation: phaseSweep 5s linear infinite;
+        }
+
+        .satellite-body {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: satelliteAttitude 8s ease-in-out infinite;
+        }
+
+        .orbit-visual.is-paused * {
+            animation-play-state: paused !important;
+        }
+
+        .network-label {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            line-height: 1.3;
+            pointer-events: none;
+        }
+
+        .label-satellite { left: 31.25%; top: 8%; }
+        .label-ris { left: 70%; top: 34%; color: #0f766e; }
+        .label-direct { left: 31.25%; top: 89%; }
+        .label-reflected { left: 73%; top: 89%; }
+
+        .network-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-top: 0.6rem;
+        }
+
+        .network-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem 1rem;
+            font-size: 0.75rem;
+            color: #475569;
+        }
+
+        .network-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .legend-line {
+            width: 18px;
+            height: 2px;
+            background: #2563eb;
+        }
+
+        .legend-line-reflected { background: #0f766e; }
+
+        .animation-toggle {
+            flex: 0 0 32px;
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            color: #475569;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .animation-toggle:hover,
+        .animation-toggle:focus-visible {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .section-block {
+            margin-top: 1.5rem;
+        }
+
+        .section-block h2 {
+            color: var(--primary-color);
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .concept-grid,
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .concept-card,
+        .paper-card,
+        .metric-card,
+        .insight-card {
+            background: rgba(37, 99, 235, 0.05);
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .concept-card h3,
+        .paper-card h3,
+        .metric-card h3,
+        .insight-card h3 {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .concept-card p,
+        .paper-card p,
+        .metric-card p,
+        .insight-card p {
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .paper-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.65rem 0;
+        }
+
+        .paper-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #475569;
+            background: #fff;
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            border-radius: 999px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .paper-card ul,
+        .insight-card ul {
+            margin: 0.65rem 0 0 1.1rem;
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .paper-card li,
+        .insight-card li {
+            margin-bottom: 0.35rem;
+        }
+
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .pipeline-step {
+            position: relative;
+            background: #fff;
+            border: 1px solid rgba(37, 99, 235, 0.16);
+            border-radius: 8px;
+            padding: 0.85rem;
+            min-height: 120px;
+            overflow: hidden;
+        }
+
+        .pipeline-step::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            animation: flowLine 3s linear infinite;
+        }
+
+        .pipeline-step strong {
+            display: block;
+            color: var(--primary-color);
+            margin-bottom: 0.4rem;
+            font-size: 0.88rem;
+        }
+
+        .pipeline-step p {
+            font-size: 0.84rem;
+            line-height: 1.4;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 1.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes satelliteAttitude {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        @keyframes signalTravel {
+            to { stroke-dashoffset: -66; }
+        }
+
+        @keyframes phaseSweep {
+            from { transform: translateX(-12px); }
+            to { transform: translateX(92px); }
+        }
+
+        @keyframes flowLine {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        @media (max-width: 900px) {
+            .concept-grid,
+            .metric-grid,
+            .pipeline {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .main-content {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .card { padding: 1rem; }
+            .topic-title { font-size: 1.6rem; }
+            .topic-kicker { font-size: 0.75rem; }
+            .network-stage { aspect-ratio: 4 / 3; }
+            .network-label { font-size: 0.7rem; }
+            .label-satellite,
+            .label-direct { left: 18.6%; }
+            .label-ris { left: 79.6%; }
+            .label-reflected { left: auto; right: 4%; transform: translateY(-50%); }
+            .network-legend { gap: 0.35rem 0.6rem; font-size: 0.7rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .orbit-visual:not(.motion-enabled) * {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1 class="site-heading"><span>李启豪</span><a class="language-switch" href="../satellite-terrestrial-integration.html" lang="en" hreflang="en">English</a></h1>
+        <nav>
+            <a href="index.html"><i class="fas fa-user"></i> 个人简介</a>
+            <a href="news.html"><i class="fas fa-newspaper"></i> 学术动态</a>
+            <a href="research.html" class="active"><i class="fas fa-microscope"></i> 研究方向</a>
+            <a href="publications.html"><i class="fas fa-book"></i> 学术成果</a>
+            <a href="projects.html"><i class="fas fa-project-diagram"></i> 科研项目</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> 团队</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> 教学</a>
+            <a href="index.html#contact"><i class="fas fa-envelope"></i> 联系方式</a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        <div class="topic-shell">
+            <section class="card">
+                <div class="topic-hero">
+                    <div>
+                        <div class="topic-kicker">空天地一体化网络</div>
+                        <h1 class="topic-title">基于 RIS 与数字孪生的星地融合</h1>
+                        <p class="topic-lead">
+                            本页解读基于数字孪生的 RIS 星地网络时空覆盖优化研究。论文探讨在低轨卫星快速移动、天气衰减、干扰耦合和部分可观测条件下，如何对低轨卫星系统、地面用户及可重构智能表面（RIS）进行联合优化。
+                        </p>
+                    </div>
+                    <figure class="orbit-visual" aria-label="RIS 辅助星地网络动画示意图">
+                        <div class="network-stage">
+                            <svg class="network-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="ris-scene-title ris-scene-description">
+                                <title id="ris-scene-title">卫星直连与 RIS 辅助覆盖</title>
+                                <desc id="ris-scene-description">低轨卫星通过蓝色直连链路服务一台地面终端；青绿色链路经楼顶的 RIS 反射后覆盖另一台终端。移动标记表示信号方向，RIS 上的扫描效果表示相位重配置。本图为概念示意，不代表仿真轨迹。</desc>
+                                <defs>
+                                    <pattern id="ris-scene-solar" width="12" height="12" patternUnits="userSpaceOnUse">
+                                        <rect width="12" height="12" fill="#2455a4"/>
+                                        <path d="M0 0H12V12" fill="none" stroke="#79a5df" stroke-width="0.7"/>
+                                    </pattern>
+                                    <pattern id="ris-scene-tiles" width="10" height="10" patternUnits="userSpaceOnUse">
+                                        <rect width="10" height="10" fill="#0f766e"/>
+                                        <rect x="1.5" y="1.5" width="7" height="7" rx="0.6" fill="#53b9a6"/>
+                                        <rect x="3.5" y="3.5" width="3" height="3" fill="#c6f0e3"/>
+                                    </pattern>
+                                    <pattern id="ris-scene-windows" width="14" height="16" patternUnits="userSpaceOnUse">
+                                        <rect x="4" y="4" width="4" height="6" fill="#a9bacb"/>
+                                    </pattern>
+                                    <clipPath id="ris-scene-face"><rect width="80" height="58" rx="1"/></clipPath>
+                                    <g id="ris-scene-building">
+                                        <path d="M0 0 40 -12 70 0 30 13Z" fill="#eef3f7" stroke="#c5d2dd"/>
+                                        <path d="M0 0 30 13 30 75 0 62Z" fill="#d7e1e9"/>
+                                        <path d="M30 13 70 0 70 62 30 75Z" fill="#bdcbd8"/>
+                                        <path d="M0 0 30 13 30 75 0 62Z" fill="url(#ris-scene-windows)" opacity="0.7"/>
+                                        <path d="M30 13 70 0 70 62 30 75Z" fill="url(#ris-scene-windows)" opacity="0.5"/>
+                                        <path d="M7 5V58M15 8V61M23 11V65" stroke="#f4f7fa" stroke-width="1"/>
+                                    </g>
+                                    <g id="ris-scene-terminal">
+                                        <ellipse cy="8" rx="23" ry="7" fill="#d8e2ea"/>
+                                        <path d="M-10 1H10L8 -22H-8Z" fill="#f8fafc" stroke="#73879b" stroke-width="1.2"/>
+                                        <rect x="-6" y="-19" width="12" height="13" rx="1" fill="#c0d6ed"/>
+                                        <path d="M0 -22V-33M-5 -30Q0 -35 5 -30M-9 -35Q0 -44 9 -35" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                        <path d="M-12 2H12" stroke="#73879b" stroke-width="2"/>
+                                    </g>
+                                </defs>
+
+                                <path d="M100 150Q190 90 300 90T820 120" fill="none" stroke="#b8c8d8" stroke-width="1.2" stroke-dasharray="5 7"/>
+                                <path d="m801 114 19 6-18 5" fill="none" stroke="#b8c8d8" stroke-width="1.2"/>
+                                <path d="M95 309 490 213 884 317 489 421Z" fill="#eaf0f3"/>
+                                <path d="M95 309 489 421V429L95 317Z" fill="#d5e0e7"/>
+                                <path d="M489 421 884 317V325L489 429Z" fill="#c7d6df"/>
+                                <path d="M160 309 493 230 812 316 489 399Z" fill="none" stroke="#d7e2e9" stroke-width="1"/>
+                                <path d="M240 276 643 385M353 249 756 359M178 333 563 240M294 366 677 273" fill="none" stroke="#fff" stroke-width="10"/>
+                                <path d="M240 276 643 385M353 249 756 359M178 333 563 240M294 366 677 273" fill="none" stroke="#cedbe4" stroke-width="0.8" stroke-dasharray="5 5"/>
+
+                                <path d="m180 300 67 -16 28 8-68 17Z" fill="#d4e7df"/>
+                                <path d="m706 320 60 -15 38 11-61 15Z" fill="#d4e7df"/>
+                                <path d="m394 371 52 -13 28 8-53 14Z" fill="#d4e7df"/>
+                                <use href="#ris-scene-building" transform="translate(155 260) scale(.8)"/>
+                                <use href="#ris-scene-building" transform="translate(215 235) scale(.7)"/>
+                                <use href="#ris-scene-building" transform="translate(409 210) scale(1.05)"/>
+                                <use href="#ris-scene-building" transform="translate(477 238) scale(.65)"/>
+                                <use href="#ris-scene-building" transform="translate(755 263) scale(.7)"/>
+                                <use href="#ris-scene-building" transform="translate(801 288) scale(.55)"/>
+
+                                <path d="M300 112 300 307" stroke="#2563eb" stroke-width="10" opacity="0.055"/>
+                                <path d="M300 112 630 202 700 307" fill="none" stroke="#0f766e" stroke-width="10" opacity="0.065" stroke-linejoin="round"/>
+                                <path d="M300 112 300 307" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.45"/>
+                                <path d="M300 112 630 202 700 307" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.45"/>
+                                <path class="signal-flow" d="M300 112 300 307" stroke="#2563eb"/>
+                                <path class="signal-flow signal-ris" d="M300 112 630 202 700 307" stroke="#0f766e"/>
+
+                                <g transform="translate(300 90)">
+                                    <g class="satellite-body">
+                                        <path d="M-30 -2H-17M17 -2H30" stroke="#8c9bac" stroke-width="4"/>
+                                        <path d="M-101 -21 -30 -13 -30 16 -101 8Z" fill="url(#ris-scene-solar)" stroke="#7596c3" stroke-width="1.2"/>
+                                        <path d="M30 -13 101 -21 101 8 30 16Z" fill="url(#ris-scene-solar)" stroke="#7596c3" stroke-width="1.2"/>
+                                        <path d="M-18 -17 5 -22 19 -12 -5 -7Z" fill="#f5e5b6" stroke="#b8a470"/>
+                                        <path d="M-18 -17 -5 -7 -5 17 -18 8Z" fill="#c6a96c"/>
+                                        <path d="M-5 -7 19 -12 19 10 -5 17Z" fill="#ead39c" stroke="#b8a470"/>
+                                        <path d="M-1 -2 13 -5V6L-1 10Z" fill="#f8fafc" stroke="#aebbc8"/>
+                                        <path d="M-8 13Q0 29 12 15" fill="#e3eaf0" stroke="#8294a7" stroke-width="1.3"/>
+                                        <path d="M2 22V27M19 -10 28 -25" stroke="#8294a7" stroke-width="1.3"/>
+                                    </g>
+                                </g>
+
+                                <g>
+                                    <path d="M578 272 644 252 685 268 620 290Z" fill="#d4dee6"/>
+                                    <path d="M578 272 620 290V326L578 308Z" fill="#c0ceda"/>
+                                    <path d="M620 290 685 268V304L620 326Z" fill="#aebfce"/>
+                                    <path d="M587 277V301M597 281V305M607 285V309M633 290V311M648 285V306M663 280V301" stroke="#edf3f7" stroke-width="2"/>
+                                    <path d="M613 235V271M651 224V259" stroke="#7c8f9d" stroke-width="4"/>
+                                    <path d="M590 185 670 160 676 164 596 189Z" fill="#93d1c2"/>
+                                    <path d="M670 160 676 164V222L670 218Z" fill="#065f55"/>
+                                    <g transform="matrix(1,-.3125,0,1,590,185)">
+                                        <rect width="80" height="58" rx="1" fill="url(#ris-scene-tiles)" stroke="#066457" stroke-width="1.5"/>
+                                        <g clip-path="url(#ris-scene-face)"><rect class="ris-scan" x="0" y="0" width="12" height="58" fill="#dbfff0" opacity="0.45"/></g>
+                                    </g>
+                                </g>
+
+                                <use href="#ris-scene-terminal" transform="translate(300 340)" color="#2563eb"/>
+                                <use href="#ris-scene-terminal" transform="translate(700 340)" color="#0f766e"/>
+                                <path d="M700 314v-7" stroke="#0f766e" stroke-width="1.5"/>
+                                <path d="M300 314v-7" stroke="#2563eb" stroke-width="1.5"/>
+                            </svg>
+                            <span class="network-label label-satellite">低轨卫星</span>
+                            <span class="network-label label-ris">RIS 阵列</span>
+                            <span class="network-label label-direct">直连用户</span>
+                            <span class="network-label label-reflected">RIS 辅助用户</span>
+                        </div>
+                        <figcaption class="network-caption">
+                            <div class="network-legend">
+                                <span><i class="legend-line" aria-hidden="true"></i>直连链路</span>
+                                <span><i class="legend-line legend-line-reflected" aria-hidden="true"></i>RIS 反射链路</span>
+                            </div>
+                            <button class="animation-toggle" type="button" aria-label="暂停动画" title="暂停动画" aria-pressed="false"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="section-block">
+                    <h2>核心思路</h2>
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <h3>RIS 辅助覆盖</h3>
+                            <p>通过时空覆盖粒度模型，统一描述低轨卫星直连下行链路和 RIS 反射链路，将可见窗口、路径损耗、天气衰减和反射信号增益纳入覆盖分析。</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3>数字孪生同步</h3>
+                            <p>数字孪生同步星历、信道状态、RIS 相位、用户移动性和干扰条件等场景参数，为优化提供高保真环境。</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3>约束学习</h3>
+                            <p>采用分散式部分可观测马尔可夫决策过程（Dec-POMDP）和集中训练、分散执行（CTDE）框架，实现卫星分散决策，同时满足功率预算、RIS 稳定性、避碰、切换连续性和干扰约束。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h2>论文解读</h2>
+                    <article class="paper-card">
+                        <h3>Coverage Optimization in RIS-enabled Satellite-Terrestrial Networks: A Digital Twin-based Spatial-Temporal Approach</h3>
+                        <div class="paper-meta">
+                            <span><i class="fas fa-calendar"></i>2026</span>
+                            <span><i class="fas fa-book"></i>IEEE Transactions on Cognitive Communications and Networking</span>
+                            <span><i class="fas fa-hashtag"></i>DOI: 10.1109/TCCN.2026.3678233</span>
+                        </div>
+                        <p>
+                            论文提出了基于数字孪生的 RIS 星地网络时空优化方法（DTST）。目标是在动态低轨环境中满足运行约束，并最大化时间平均覆盖概率。该方法在部分可观测及仿真与实网存在偏差的条件下，联合控制 RIS 相位配置与卫星功率分配。
+                        </p>
+                        <ul>
+                            <li>通过布尔并集运算，将卫星直连路径与 RIS 反射路径统一纳入覆盖模型。</li>
+                            <li>对低轨卫星几何关系、天气衰减、视距窗口、RIS 耦合、干扰和用户移动性等动态因素进行建模。</li>
+                            <li>基于多智能体近端策略优化（MAPPO），通过集中训练、分散执行学习卫星决策策略。</li>
+                            <li>引入保守价值学习和稀有事件回放，减少价值高估，并提高对仿真与实网偏差的鲁棒性。</li>
+                            <li>论文报告：在强降雨和同信道干扰条件下，采用 48 颗低轨卫星的 Ka 波段星座，覆盖概率超过 80%，预测准确率超过 90%。</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="section-block">
+                    <h2>优化流程</h2>
+                    <div class="pipeline">
+                        <div class="pipeline-step">
+                            <strong>1. 感知场景</strong>
+                            <p>采集卫星星历、地面用户（GBU）状态、天气衰减、RIS 相位状态及信道条件。</p>
+                        </div>
+                        <div class="pipeline-step">
+                            <strong>2. 构建孪生状态</strong>
+                            <p>将物理网络与时空数字孪生同步，用于覆盖预测。</p>
+                        </div>
+                        <div class="pipeline-step">
+                            <strong>3. 学习决策策略</strong>
+                            <p>在部分可观测条件下，通过 CTDE 和 MAPPO 训练卫星分散决策策略。</p>
+                        </div>
+                        <div class="pipeline-step">
+                            <strong>4. 校准风险</strong>
+                            <p>采用保守价值学习和稀有事件回放，减少价值估计偏差与约束违背。</p>
+                        </div>
+                        <div class="pipeline-step">
+                            <strong>5. 优化覆盖</strong>
+                            <p>联合调整卫星功率和 RIS 相位，保障服务连续性和覆盖鲁棒性。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h2>关键指标与约束</h2>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <h3>覆盖概率</h3>
+                            <p>在功率和干扰约束下，提高地面用户获得服务的概率。</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>运行安全</h3>
+                            <p>考虑功率预算、RIS 稳定性、视距窗口、避碰、切换连续性及干扰耦合等因素。</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>仿真到实网的鲁棒性</h3>
+                            <p>通过保守价值校准和稀有事件回放，缓解数字孪生与实际网络之间的模型偏差。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h2>研究启示</h2>
+                    <div class="insight-card">
+                        <h3>从静态覆盖到时空网络智能</h3>
+                        <p>
+                            该研究将星地融合覆盖视为数字孪生驱动的动态控制问题。DTST 框架不再仅依赖静态链路预算，而是将卫星轨道运动、天气、RIS 反射、干扰和切换连续性作为相互耦合的时空因素。这有助于空天地一体化网络为城市高楼间的街道、移动现场终端、物联网与车联网业务和应急通信提供弹性连接。
+                        </p>
+                        <ul>
+                            <li>架构：RIS 提供可控的无源孔径增益，补偿被遮挡或衰减的低轨卫星链路。</li>
+                            <li>控制：利用与数字孪生同步的学习机制，提前管理覆盖，而非仅在链路变化后被动调整。</li>
+                            <li>可靠性：利用稀有事件回放和保守价值学习，提高在严重衰减和同信道干扰下的稳定性。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a class="back-link" href="research.html#space-air-ground"><i class="fas fa-arrow-left"></i> 返回空天地一体化网络</a>
+            </section>
+        </div>
+    </main>
+    <script>
+        const networkVisual = document.querySelector('.orbit-visual');
+        const playbackButton = networkVisual.querySelector('.animation-toggle');
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function setPlayback(paused) {
+            networkVisual.classList.toggle('is-paused', paused);
+            networkVisual.classList.toggle('motion-enabled', !paused);
+            playbackButton.setAttribute('aria-pressed', String(paused));
+            playbackButton.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
+            playbackButton.title = paused ? '播放动画' : '暂停动画';
+            playbackButton.querySelector('i').className = paused ? 'fas fa-play' : 'fas fa-pause';
+        }
+
+        setPlayback(motionPreference.matches);
+        playbackButton.addEventListener('click', () => setPlayback(!networkVisual.classList.contains('is-paused')));
+        motionPreference.addEventListener('change', event => setPlayback(event.matches));
+    </script>
+</body>
+</html>

@@ -14,10 +14,7 @@
         }
 
         .topic-hero {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 1.5rem;
-            align-items: stretch;
+            display: block;
         }
 
         .topic-kicker {
@@ -25,7 +22,7 @@
             font-weight: 700;
             font-size: 0.9rem;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0;
             margin-bottom: 0.5rem;
         }
 
@@ -43,187 +40,110 @@
         }
 
         .network-visual {
+            margin: 1.25rem 0 0;
+        }
+
+        .factory-stage {
             position: relative;
-            min-height: 330px;
-            border-radius: 10px;
+            aspect-ratio: 12 / 5;
             overflow: hidden;
-            border: 1px solid rgba(37, 99, 235, 0.18);
-            background:
-                linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
-                linear-gradient(0deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
-                linear-gradient(135deg, #eef6ff 0%, #f8fbff 60%, #eff6ff 100%);
-            background-size: 36px 36px, 36px 36px, auto;
+            background: #f8fafc;
         }
 
-        .network-visual::before,
-        .network-visual::after {
-            content: "";
+        .factory-scene,
+        .paper-visual svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .field-flow {
+            fill: none;
+            stroke-linecap: round;
+            stroke-width: 3;
+            stroke-dasharray: 5 24;
+            animation: telemetryFlow 2.2s linear infinite;
+        }
+
+        .field-flow-control { animation-duration: 2.8s; }
+
+        .interference-wave {
+            animation: interferenceFade 3s ease-in-out infinite;
+        }
+
+        .gateway-led {
+            animation: gatewayActivity 2s steps(2, end) infinite;
+        }
+
+        .factory-label {
             position: absolute;
-            inset: 24px;
-            border: 1px dashed rgba(37, 99, 235, 0.22);
-            border-radius: 50%;
-            animation: radarPulse 4.5s ease-in-out infinite;
-        }
-
-        .network-visual::after {
-            inset: 64px;
-            animation-delay: 1.2s;
-        }
-
-        .factory-block {
-            position: absolute;
-            left: 28px;
-            bottom: 28px;
-            width: 135px;
-            height: 82px;
-            border-radius: 8px;
-            background: #1e3a5f;
-            box-shadow: 0 12px 22px rgba(30, 58, 95, 0.18);
-        }
-
-        .factory-block::before {
-            content: "";
-            position: absolute;
-            left: 16px;
-            top: -38px;
-            width: 32px;
-            height: 38px;
-            background: #315f8f;
-            border-radius: 6px 6px 0 0;
-            box-shadow: 42px 14px 0 #315f8f, 82px -4px 0 #315f8f;
-        }
-
-        .factory-window {
-            position: absolute;
-            width: 18px;
-            height: 14px;
-            border-radius: 3px;
-            background: #9dd3ff;
-            left: 18px;
-            top: 22px;
-            box-shadow: 30px 0 0 #9dd3ff, 60px 0 0 #9dd3ff, 90px 0 0 #9dd3ff, 15px 26px 0 #9dd3ff, 45px 26px 0 #9dd3ff, 75px 26px 0 #9dd3ff;
-            animation: windowBlink 2.8s ease-in-out infinite;
-        }
-
-        .sensor-node {
-            position: absolute;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: var(--primary-color);
-            box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.12);
-            z-index: 2;
-        }
-
-        .sensor-node::after {
-            content: attr(data-label);
-            position: absolute;
-            left: 50%;
-            top: 24px;
-            transform: translateX(-50%);
-            color: #1e3a5f;
-            font-size: 0.72rem;
-            font-weight: 700;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #334155;
             white-space: nowrap;
+            line-height: 1.3;
         }
 
-        .node-a { left: 205px; top: 62px; }
-        .node-b { right: 82px; top: 98px; animation-delay: 0.4s; }
-        .node-c { left: 235px; bottom: 60px; animation-delay: 0.8s; }
-        .node-d { right: 52px; bottom: 54px; animation-delay: 1.2s; }
+        .label-gateway { left: 61.5%; top: 17%; }
+        .label-sensor { left: 28%; top: 77%; }
+        .label-controller { left: 46%; top: 88%; }
+        .label-agv { left: 71.5%; top: 88%; }
+        .label-interference { left: 76%; top: 14%; color: #b45330; }
 
-        .link-line {
-            position: absolute;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.55), transparent);
-            transform-origin: left center;
-            z-index: 1;
-        }
-
-        .line-1 {
-            width: 190px;
-            left: 110px;
-            top: 118px;
-            transform: rotate(-18deg);
-        }
-
-        .line-2 {
-            width: 210px;
-            left: 145px;
-            top: 196px;
-            transform: rotate(12deg);
-        }
-
-        .line-3 {
-            width: 160px;
-            right: 76px;
-            top: 176px;
-            transform: rotate(83deg);
-        }
-
-        .packet {
-            position: absolute;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #16a34a;
-            box-shadow: 0 0 12px rgba(22, 163, 74, 0.7);
-            z-index: 3;
-            animation: packetMove 3.6s linear infinite;
-        }
-
-        .packet-1 { left: 150px; top: 115px; }
-        .packet-2 { left: 205px; top: 195px; animation-delay: 1.1s; }
-        .packet-3 { right: 96px; top: 155px; animation-delay: 2.1s; }
-
-        .interference {
-            position: absolute;
-            right: 120px;
-            top: 38px;
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            border: 2px solid rgba(239, 68, 68, 0.4);
-            animation: interferencePulse 2.4s ease-in-out infinite;
-        }
-
-        .interference::before,
-        .interference::after {
-            content: "";
-            position: absolute;
-            inset: 12px;
-            border-radius: 50%;
-            border: 2px solid rgba(239, 68, 68, 0.34);
-        }
-
-        .interference::after {
-            inset: 24px;
-            background: rgba(239, 68, 68, 0.52);
-        }
-
-        .visual-caption {
-            position: absolute;
-            left: 20px;
-            right: 20px;
-            top: 18px;
+        .network-caption {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             gap: 0.75rem;
-            color: #315f8f;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            margin-top: 0.6rem;
         }
 
-        .visual-chip {
+        .network-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem 1rem;
+            font-size: 0.75rem;
+            color: #475569;
+        }
+
+        .network-legend span {
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
-            background: rgba(255, 255, 255, 0.84);
-            border: 1px solid rgba(37, 99, 235, 0.16);
-            border-radius: 999px;
-            padding: 0.3rem 0.6rem;
+            gap: 0.4rem;
+        }
+
+        .legend-line {
+            width: 18px;
+            height: 2px;
+            background: #2563eb;
+        }
+
+        .legend-control { background: #0f766e; }
+        .legend-interference { background: #c96948; }
+
+        .animation-toggle {
+            flex: 0 0 32px;
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #fff;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .animation-toggle:hover,
+        .animation-toggle:focus-visible {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        body.animations-paused .animated-diagram * {
+            animation-play-state: paused !important;
         }
 
         .topic-summary-card {
@@ -268,114 +188,6 @@
             margin-bottom: 0.8rem;
         }
 
-        .visual-strip {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.75rem;
-            margin-top: 1rem;
-        }
-
-        .metric-tile {
-            position: relative;
-            min-height: 92px;
-            border-radius: 8px;
-            background: #fff;
-            border: 1px solid rgba(37, 99, 235, 0.14);
-            padding: 0.85rem;
-            overflow: hidden;
-        }
-
-        .metric-tile strong {
-            position: relative;
-            z-index: 1;
-            display: block;
-            color: var(--primary-color);
-            font-size: 0.85rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .metric-tile span {
-            position: relative;
-            z-index: 1;
-            color: #475569;
-            font-size: 0.78rem;
-            line-height: 1.35;
-        }
-
-        .mini-wave {
-            position: absolute;
-            left: -20px;
-            right: -20px;
-            bottom: 18px;
-            height: 28px;
-            background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(37, 99, 235, 0.18) 12px 18px);
-            clip-path: polygon(0 55%, 10% 20%, 20% 62%, 30% 32%, 40% 70%, 50% 18%, 60% 56%, 70% 35%, 80% 64%, 90% 25%, 100% 55%, 100% 100%, 0 100%);
-            animation: drift 4s linear infinite;
-        }
-
-        .mini-bars {
-            position: absolute;
-            left: 16px;
-            right: 16px;
-            bottom: 14px;
-            height: 34px;
-            display: flex;
-            align-items: flex-end;
-            gap: 5px;
-        }
-
-        .mini-bars i {
-            flex: 1;
-            display: block;
-            border-radius: 3px 3px 0 0;
-            background: rgba(37, 99, 235, 0.28);
-            animation: barRise 2.4s ease-in-out infinite;
-        }
-
-        .mini-bars i:nth-child(2) { animation-delay: 0.2s; }
-        .mini-bars i:nth-child(3) { animation-delay: 0.4s; }
-        .mini-bars i:nth-child(4) { animation-delay: 0.6s; }
-        .mini-bars i:nth-child(5) { animation-delay: 0.8s; }
-
-        .mini-tail {
-            position: absolute;
-            left: 12px;
-            right: 12px;
-            bottom: 16px;
-            height: 42px;
-            border-bottom: 2px solid rgba(37, 99, 235, 0.28);
-            border-left: 2px solid rgba(37, 99, 235, 0.28);
-        }
-
-        .mini-tail::after {
-            content: "";
-            position: absolute;
-            left: 2px;
-            right: 0;
-            bottom: 2px;
-            height: 30px;
-            background: rgba(22, 163, 74, 0.2);
-            clip-path: polygon(0 82%, 18% 68%, 35% 60%, 52% 42%, 70% 28%, 88% 16%, 100% 10%, 100% 100%, 0 100%);
-            animation: tailTame 3s ease-in-out infinite;
-        }
-
-        .mini-shield {
-            position: absolute;
-            right: 16px;
-            bottom: 14px;
-            width: 42px;
-            height: 48px;
-            background: rgba(37, 99, 235, 0.18);
-            clip-path: polygon(50% 0, 92% 18%, 84% 72%, 50% 100%, 16% 72%, 8% 18%);
-        }
-
-        .mini-shield::after {
-            content: "";
-            position: absolute;
-            inset: 14px 13px 12px;
-            background: rgba(22, 163, 74, 0.55);
-            clip-path: polygon(14% 52%, 38% 78%, 88% 18%, 100% 30%, 39% 96%, 0 62%);
-        }
 
         .synthesis-grid {
             display: grid;
@@ -446,67 +258,57 @@
 
         .paper-card {
             display: grid;
-            grid-template-columns: 82px 1fr;
-            gap: 0.95rem;
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 1.25rem;
             align-items: start;
         }
 
-        .paper-body {
-            min-width: 0;
-        }
+        .paper-body { min-width: 0; }
 
         .paper-visual {
-            width: 82px;
-            height: 82px;
-            border-radius: 8px;
-            background: #fff;
-            border: 1px solid rgba(37, 99, 235, 0.14);
-            position: relative;
-            overflow: hidden;
+            width: 100%;
+            max-width: 280px;
+            margin: 0;
+            padding-top: 0.25rem;
         }
 
-        .paper-visual::before {
-            content: "";
-            position: absolute;
-            inset: 11px;
-            border-radius: 50%;
-            border: 2px solid rgba(37, 99, 235, 0.22);
+        .paper-visual svg {
+            height: auto;
+            aspect-ratio: 24 / 17;
         }
 
-        .visual-security::after {
-            content: "";
-            position: absolute;
-            left: 27px;
-            top: 18px;
-            width: 28px;
-            height: 34px;
-            background: rgba(37, 99, 235, 0.32);
-            clip-path: polygon(50% 0, 92% 18%, 84% 72%, 50% 100%, 16% 72%, 8% 18%);
-            animation: shieldScan 2.6s ease-in-out infinite;
+        .paper-visual figcaption {
+            margin-top: 0.35rem;
+            text-align: center;
+            color: #475569;
+            font-size: 0.75rem;
+            line-height: 1.4;
         }
 
-        .visual-delay::after {
-            content: "";
-            position: absolute;
-            left: 13px;
-            right: 13px;
-            bottom: 18px;
-            height: 34px;
-            background: rgba(37, 99, 235, 0.26);
-            clip-path: polygon(0 78%, 18% 52%, 36% 66%, 54% 30%, 72% 48%, 100% 20%, 100% 100%, 0 100%);
-            animation: tailTame 2.8s ease-in-out infinite;
+        .paper-visual figcaption span {
+            display: block;
+            color: #64748b;
+            font-size: 0.65rem;
         }
 
-        .visual-tail::after {
-            content: "";
-            position: absolute;
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            background: #16a34a;
-            left: 15px;
-            top: 53px;
-            animation: dotPath 3s ease-in-out infinite;
+        .paper-meta span { max-width: 100%; }
+
+        .feature-scan {
+            animation: fingerprintScan 5.5s ease-in-out infinite;
+        }
+
+        .suspicious-identity {
+            animation: classifyIdentity 5.5s ease-in-out infinite;
+        }
+
+        .scheduled-packet {
+            animation: packetSchedule 6s ease-in-out infinite;
+        }
+
+        .controlled-tail {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            animation: tailReveal 6s ease-in-out infinite;
         }
 
         .flow {
@@ -563,52 +365,39 @@
             text-decoration: underline;
         }
 
-        @keyframes radarPulse {
-            0%, 100% { opacity: 0.25; transform: scale(0.92); }
-            50% { opacity: 0.65; transform: scale(1.03); }
+        @keyframes telemetryFlow {
+            to { stroke-dashoffset: -58; }
         }
 
-        @keyframes windowBlink {
-            0%, 100% { opacity: 0.75; }
+        @keyframes interferenceFade {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 0.95; }
+        }
+
+        @keyframes gatewayActivity {
+            0%, 100% { opacity: 0.45; }
             50% { opacity: 1; }
         }
 
-        @keyframes interferencePulse {
-            0%, 100% { transform: scale(0.86); opacity: 0.45; }
-            50% { transform: scale(1.08); opacity: 0.85; }
+        @keyframes fingerprintScan {
+            0%, 10% { transform: translateX(0); }
+            70%, 100% { transform: translateX(162px); }
         }
 
-        @keyframes packetMove {
-            0% { transform: translate(0, 0); opacity: 0; }
-            12% { opacity: 1; }
-            60% { opacity: 1; }
-            100% { transform: translate(135px, -36px); opacity: 0; }
+        @keyframes classifyIdentity {
+            0%, 45% { opacity: 0.5; }
+            65%, 100% { opacity: 1; }
         }
 
-        @keyframes drift {
-            from { transform: translateX(0); }
-            to { transform: translateX(36px); }
+        @keyframes packetSchedule {
+            0%, 15% { transform: translateX(0); }
+            35%, 55% { transform: translateX(72px); }
+            82%, 100% { transform: translateX(162px); }
         }
 
-        @keyframes barRise {
-            0%, 100% { height: 20%; }
-            50% { height: 92%; }
-        }
-
-        @keyframes tailTame {
-            0%, 100% { transform: scaleY(0.72); transform-origin: bottom; }
-            50% { transform: scaleY(1); transform-origin: bottom; }
-        }
-
-        @keyframes shieldScan {
-            0%, 100% { transform: translateY(0); opacity: 0.7; }
-            50% { transform: translateY(7px); opacity: 1; }
-        }
-
-        @keyframes dotPath {
-            0% { transform: translate(0, 0); opacity: 0.55; }
-            50% { transform: translate(22px, -28px); opacity: 1; }
-            100% { transform: translate(48px, -8px); opacity: 0.65; }
+        @keyframes tailReveal {
+            0%, 8% { stroke-dashoffset: 1; }
+            65%, 100% { stroke-dashoffset: 0; }
         }
 
         @keyframes flowLine {
@@ -617,15 +406,9 @@
         }
 
         @media (max-width: 900px) {
-            .topic-hero,
             .synthesis-grid,
-            .visual-strip,
             .flow {
                 grid-template-columns: 1fr;
-            }
-
-            .network-visual {
-                min-height: 260px;
             }
 
             .paper-card {
@@ -634,20 +417,42 @@
 
             .paper-visual {
                 width: 100%;
-                height: 78px;
+                justify-self: center;
             }
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .main-content { min-width: 0; width: 100%; }
+            .card { padding: 1rem; }
+            .topic-title { font-size: 1.6rem; }
+            .topic-kicker { font-size: 0.75rem; }
+            .factory-stage { aspect-ratio: 4 / 3; }
+            .factory-label { font-size: 0.65rem; }
+            .label-gateway { left: 70%; }
+            .label-sensor { left: 12%; }
+            .label-controller { left: 44%; }
+            .label-agv { left: auto; right: 6%; transform: translateY(-50%); }
+            .label-interference { left: auto; right: 3%; top: 38%; transform: translateY(-50%); }
+            .network-legend { font-size: 0.7rem; gap: 0.35rem 0.65rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body:not(.motion-enabled) .animated-diagram * { animation: none !important; }
         }
     </style>
 </head>
 <body>
     <div class="sidebar">
-        <h1>Qihao Li</h1>
+        <h1 class="site-heading"><span>Qihao Li</span><a class="language-switch" href="zh/industrial-wireless-field-networks.html" lang="zh-CN" hreflang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></h1>
         <nav>
             <a href="index.html"><i class="fas fa-user"></i> About</a>
             <a href="news.html"><i class="fas fa-newspaper"></i> News</a>
             <a href="research.html" class="active"><i class="fas fa-microscope"></i> Research</a>
             <a href="publications.html"><i class="fas fa-book"></i> Publications</a>
             <a href="projects.html"><i class="fas fa-project-diagram"></i> Projects</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> Team</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching</a>
             <a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a>
         </nav>
     </div>
@@ -663,24 +468,113 @@
                             This research line studies how harsh industrial wireless channels can be measured, modeled, and converted into protocol decisions for reliable field networking. Across the three papers, the common idea is to treat the channel as operational context: channel impulse responses, level crossing behavior, hidden channel states, and packet sojourn dynamics are used to improve security, delay control, and latency-tail performance in industrial WSN and IIoT systems.
                         </p>
                     </div>
-                    <div class="network-visual" aria-label="Animated industrial wireless network diagram">
-                        <div class="visual-caption">
-                            <span class="visual-chip"><i class="fas fa-industry"></i> Field network</span>
-                            <span class="visual-chip"><i class="fas fa-bolt"></i> Interference</span>
+                    <figure class="network-visual animated-diagram" aria-label="Animated industrial wireless network diagram">
+                        <div class="factory-stage">
+                            <svg class="factory-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="field-scene-title field-scene-description">
+                                <title id="field-scene-title">An industrial wireless sensor and control network</title>
+                                <desc id="field-scene-description">Field sensors and an automated guided vehicle send blue telemetry packets to an edge gateway. Teal control packets travel toward a machine controller. An orange radio source represents interference. This is a conceptual network illustration.</desc>
+                                <defs>
+                                    <pattern id="field-window" width="18" height="14" patternUnits="userSpaceOnUse"><rect x="4" y="3" width="9" height="6" fill="#c4d7e7"/></pattern>
+                                    <g id="field-sensor">
+                                        <rect x="-10" y="-16" width="20" height="28" rx="3" fill="#f8fafc" stroke="#7f95a9" stroke-width="1.2"/>
+                                        <rect x="-6" y="-11" width="12" height="12" rx="1" fill="#abcce7"/>
+                                        <circle cy="6" r="2" fill="#0f766e"/>
+                                        <path d="M0 -16V-24M-7 -23Q0 -30 7 -23" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                                    </g>
+                                </defs>
+                                <path d="M99 279 494 182 882 285 486 388Z" fill="#edf2f5"/>
+                                <path d="M99 279 486 388V396L99 287Z" fill="#d8e2e9"/>
+                                <path d="M486 388 882 285V293L486 396Z" fill="#c6d5df"/>
+                                <path d="M162 276 494 198 820 285 486 371Z" fill="none" stroke="#cfdce6"/>
+                                <path d="M240 246 629 351M350 220 740 324M180 301 573 207M300 334 692 239" stroke="#fff" stroke-width="9"/>
+                                <path d="M240 246 629 351M350 220 740 324M180 301 573 207M300 334 692 239" stroke="#c4d5e1" stroke-width=".8" stroke-dasharray="5 5"/>
+                                <path d="M350 295 456 269 591 305 483 333Z" fill="#d8e5ed" stroke="#bccfdd"/>
+                                <path d="M362 294 484 325 577 303" fill="none" stroke="#fff" stroke-width="7"/>
+                                <path d="M382 291 389 308M410 284 419 315M438 278 448 322M508 292 500 322M535 299 528 315" stroke="#a6bacb" stroke-width="2"/>
+
+                                <path d="M180 225V192L222 174V200L264 182V210L306 192 350 213V260Z" fill="#dce6ee" stroke="#adbfce"/>
+                                <path d="M180 225 350 260V309L180 274Z" fill="#c6d6e3"/>
+                                <path d="M350 260 399 239V289L350 309Z" fill="#afc4d5"/>
+                                <path d="M180 225 350 260V309L180 274Z" fill="url(#field-window)" opacity=".7"/>
+                                <path d="M211 239 241 245V280L211 273Z" fill="#8ea9bf"/>
+                                <path d="M214 243 237 248M214 250 237 255M214 257 237 262" stroke="#dce7ef"/>
+                                <path d="M187 193 220 179M230 200 262 187M273 210 305 197" stroke="#fff" stroke-width="3"/>
+                                <use href="#field-sensor" transform="translate(270 264)"/>
+
+                                <g transform="translate(440 292)">
+                                    <ellipse cy="10" rx="30" ry="9" fill="#c5d5df"/>
+                                    <path d="M-18 3 0 -3 20 3 1 11Z" fill="#8fa8bb"/>
+                                    <path d="M-13 2V-17H13V2L0 7Z" fill="#a8bdcc" stroke="#7f98ab"/>
+                                    <path d="M0 -19 -18 -53 8 -82 32 -65" fill="none" stroke="#a6542d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M0 -19 -18 -53 8 -82 32 -65" fill="none" stroke="#df9963" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cy="-19" r="7" fill="#d3dde5" stroke="#8c674d"/>
+                                    <circle cx="-18" cy="-53" r="7" fill="#d3dde5" stroke="#8c674d"/>
+                                    <circle cx="8" cy="-82" r="6" fill="#d3dde5" stroke="#8c674d"/>
+                                    <path d="m30 -67 11 10m-4 -4-3 9m7 -5 5 7" fill="none" stroke="#697d90" stroke-width="3"/>
+                                </g>
+                                <g transform="translate(440 244)">
+                                    <rect x="-11" y="-15" width="22" height="26" rx="2" fill="#fff" stroke="#8ca2b5"/>
+                                    <rect x="-7" y="-10" width="14" height="8" rx="1" fill="#aac8de"/>
+                                    <circle cx="-4" cy="5" r="2" fill="#0f766e"/>
+                                    <path d="M0 -15V-22" stroke="#0f766e" stroke-width="1.5"/>
+                                </g>
+
+                                <g transform="translate(680 282)">
+                                    <ellipse cy="13" rx="42" ry="12" fill="#cbd9e3"/>
+                                    <path d="M-36 -4 1 -15 37 -3 0 9Z" fill="#8db8bc" stroke="#638f96"/>
+                                    <path d="M-36 -4 0 9V21L-36 8Z" fill="#526e84"/>
+                                    <path d="M0 9 37 -3V10L0 21Z" fill="#385a72"/>
+                                    <ellipse cx="-23" cy="11" rx="6" ry="7" fill="#334155"/>
+                                    <ellipse cx="21" cy="13" rx="6" ry="7" fill="#334155"/>
+                                    <path d="M-19 -11 2 -17 20 -11-1 -5Z" fill="#e1c696"/>
+                                    <path d="M-19 -11-1 -5V6L-19 0Z" fill="#c9a779"/>
+                                    <path d="M-1 -5 20 -11V0L-1 6Z" fill="#b79466"/>
+                                    <path d="M0 -18V-28m-6 1q6 -7 12 0" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                                    <path d="M9 10 22 6" stroke="#90d7bd" stroke-width="2"/>
+                                </g>
+
+                                <g transform="translate(590 128)">
+                                    <path d="M-24 -30 7 -39 29 -29-3 -20Z" fill="#e5edf2" stroke="#a0b4c4"/>
+                                    <path d="M-24 -30-3 -20V37L-24 26Z" fill="#bfceda"/>
+                                    <path d="M-3 -20 29 -29V27L-3 37Z" fill="#96aec2"/>
+                                    <path d="M3 -13 24 -19V-6L3 0ZM3 5 24 -1V12L3 18Z" fill="#e5edf2" stroke="#7f99b0"/>
+                                    <path class="gateway-led" d="m7 -7 5 -1m-5 18 5 -1" stroke="#0f766e" stroke-width="2.5"/>
+                                    <path d="M-10 -33V-48m-7 4q7 -8 14 0" fill="none" stroke="#647f98" stroke-width="1.5"/>
+                                </g>
+
+                                <path d="M270 240 590 128M680 254 590 128" fill="none" stroke="#2563eb" stroke-width="8" opacity=".055"/>
+                                <path d="M590 128 440 222" fill="none" stroke="#0f766e" stroke-width="8" opacity=".06"/>
+                                <path d="M270 240 590 128M680 254 590 128" fill="none" stroke="#2563eb" stroke-width="1.3" opacity=".4"/>
+                                <path d="M590 128 440 222" fill="none" stroke="#0f766e" stroke-width="1.3" opacity=".4"/>
+                                <path class="field-flow" d="M270 240 590 128" stroke="#2563eb"/>
+                                <path class="field-flow" d="M680 254 590 128" stroke="#2563eb"/>
+                                <path class="field-flow field-flow-control" d="M590 128 440 222" stroke="#0f766e"/>
+
+                                <g transform="translate(710 90)">
+                                    <path d="m-10 31 10 -6 10 6-10 6Z" fill="#dac9c0"/>
+                                    <path d="M0 27V-4m-6 -3q6 -6 12 0" fill="none" stroke="#b56342" stroke-width="2"/>
+                                    <g class="interference-wave" fill="none" stroke="#cf896b" stroke-width="1.5">
+                                        <path d="M-14 -13Q-23 -4-14 5M14 -13Q23 -4 14 5"/>
+                                        <path d="M-21 -20Q-38 -4-21 12M21 -20Q38 -4 21 12" opacity=".6"/>
+                                    </g>
+                                </g>
+                                <path class="interference-wave" d="M710 124Q712 170 670 192" fill="none" stroke="#cf896b" stroke-width="1.4" stroke-dasharray="3 6"/>
+                            </svg>
+                            <span class="factory-label label-gateway">Edge gateway</span>
+                            <span class="factory-label label-sensor">Field sensor</span>
+                            <span class="factory-label label-controller">Machine control</span>
+                            <span class="factory-label label-agv">AGV</span>
+                            <span class="factory-label label-interference">Interference</span>
                         </div>
-                        <div class="interference"></div>
-                        <div class="link-line line-1"></div>
-                        <div class="link-line line-2"></div>
-                        <div class="link-line line-3"></div>
-                        <div class="factory-block"><span class="factory-window"></span></div>
-                        <div class="sensor-node node-a" data-label="SN"></div>
-                        <div class="sensor-node node-b" data-label="HC"></div>
-                        <div class="sensor-node node-c" data-label="AGV"></div>
-                        <div class="sensor-node node-d" data-label="Edge"></div>
-                        <div class="packet packet-1"></div>
-                        <div class="packet packet-2"></div>
-                        <div class="packet packet-3"></div>
-                    </div>
+                        <figcaption class="network-caption">
+                            <div class="network-legend">
+                                <span><i class="legend-line" aria-hidden="true"></i>Telemetry</span>
+                                <span><i class="legend-line legend-control" aria-hidden="true"></i>Control</span>
+                                <span><i class="legend-line legend-interference" aria-hidden="true"></i>Interference</span>
+                            </div>
+                            <button class="animation-toggle" type="button" aria-label="Pause animations" title="Pause animations" aria-pressed="false"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        </figcaption>
+                    </figure>
                 </div>
 
                 <div class="section-block">
@@ -699,35 +593,34 @@
                             <p>The resulting mechanisms target industrial constraints: low delay, bounded sojourn time, robustness to interference, and security without heavy authentication overhead.</p>
                         </div>
                     </div>
-                    <div class="visual-strip">
-                        <div class="metric-tile">
-                            <strong>Channel Features</strong>
-                            <span>Power gain, delay spread, fading duration</span>
-                            <div class="mini-wave"></div>
-                        </div>
-                        <div class="metric-tile">
-                            <strong>Access Dynamics</strong>
-                            <span>Back-off, queue state, channel sensing</span>
-                            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
-                        </div>
-                        <div class="metric-tile">
-                            <strong>Latency Tail</strong>
-                            <span>First passage probability and bounded sojourn time</span>
-                            <div class="mini-tail"></div>
-                        </div>
-                        <div class="metric-tile">
-                            <strong>Attack Detection</strong>
-                            <span>Physical-layer evidence for Sybil defense</span>
-                            <div class="mini-shield"></div>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="section-block">
                     <h2>Paper Synthesis</h2>
                     <div class="paper-grid">
                         <article class="paper-card">
-                            <div class="paper-visual visual-security" aria-hidden="true"></div>
+                            <figure class="paper-visual visual-security animated-diagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" role="img" aria-labelledby="fingerprint-title fingerprint-description">
+                                    <title id="fingerprint-title">Channel features distinguish genuine and suspicious identities</title>
+                                    <desc id="fingerprint-description">A schematic feature space with two benign clusters and a separate group of suspicious identities. A scanning line represents feature-based classification. The positions are illustrative, not experimental data.</desc>
+                                    <path d="M30 22V128H220" fill="none" stroke="#a6b6c5" stroke-width="1.2"/>
+                                    <path d="M31 47H218M31 74H218M31 101H218" stroke="#e2e8f0"/>
+                                    <path d="M77 23V127M124 23V127M171 23V127" stroke="#edf2f7"/>
+                                    <ellipse cx="78" cy="91" rx="34" ry="23" fill="#dcefeb" stroke="#83b8a9"/>
+                                    <ellipse cx="125" cy="55" rx="29" ry="22" fill="#e4edf8" stroke="#9ab6d9"/>
+                                    <g fill="#0f766e"><circle cx="58" cy="94" r="3"/><circle cx="73" cy="84" r="3"/><circle cx="84" cy="102" r="3"/><circle cx="95" cy="88" r="3"/><circle cx="78" cy="94" r="3"/></g>
+                                    <g fill="#386da9"><circle cx="111" cy="56" r="3"/><circle cx="123" cy="45" r="3"/><circle cx="135" cy="61" r="3"/><circle cx="127" cy="57" r="3"/><circle cx="142" cy="49" r="3"/></g>
+                                    <path d="M170 23 149 126" stroke="#c18e76" stroke-width="1.2" stroke-dasharray="4 4"/>
+                                    <g class="suspicious-identity" fill="#d58b67" stroke="#a85532" stroke-width="1">
+                                        <path d="m189 48 5 5-5 5-5 -5Z"/><path d="m202 70 5 5-5 5-5 -5Z"/><path d="m179 83 5 5-5 5-5 -5Z"/>
+                                    </g>
+                                    <g class="feature-scan"><rect x="34" y="24" width="12" height="103" fill="#2563eb" opacity=".06"/><path d="M46 24V127" stroke="#2563eb" stroke-width="1.2" opacity=".55"/></g>
+                                    <g fill="#64748b" font-size="10" font-family="inherit"><text x="123" y="143" text-anchor="middle">Power gain</text><text transform="translate(13 77) rotate(-90)" text-anchor="middle">Delay spread</text></g>
+                                    <circle cx="70" cy="158" r="3" fill="#0f766e"/><text x="78" y="161" fill="#475569" font-size="10">Benign</text>
+                                    <path d="m151 154 4 4-4 4-4 -4Z" fill="#c96948"/><text x="159" y="161" fill="#475569" font-size="10">Sybil</text>
+                                </svg>
+                                <figcaption>Channel fingerprints<span>Conceptual illustration</span></figcaption>
+                            </figure>
                             <div class="paper-body">
                                 <h3>Exploiting Dispersive Power Gain and Delay Spread for Sybil Detection in Industrial WSNs: A Multi-Kernel Approach</h3>
                                 <div class="paper-meta">
@@ -748,7 +641,30 @@
                         </article>
 
                         <article class="paper-card">
-                            <div class="paper-visual visual-delay" aria-hidden="true"></div>
+                            <figure class="paper-visual visual-delay animated-diagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" role="img" aria-labelledby="backoff-title backoff-description">
+                                    <title id="backoff-title">Channel-aware sensing, back-off, and transmission</title>
+                                    <desc id="backoff-description">The channel changes from busy to idle. A packet first waits, then advances into the transmission interval. This schematic illustrates an adaptive access decision without specifying a measured delay.</desc>
+                                    <text x="25" y="18" fill="#475569" font-size="11">Channel state</text>
+                                    <rect x="25" y="35" width="63" height="18" rx="2" fill="#f1d9cb"/>
+                                    <rect x="92" y="35" width="123" height="18" rx="2" fill="#cfe8df"/>
+                                    <text x="56" y="47" text-anchor="middle" fill="#9a552f" font-size="10">Busy</text>
+                                    <text x="153" y="47" text-anchor="middle" fill="#0f766e" font-size="10">Idle</text>
+                                    <path d="M25 65H216m-5 -4 5 4-5 4" fill="none" stroke="#9badbe"/>
+                                    <path d="M87 74V124M145 74V124" stroke="#c1ced9" stroke-dasharray="3 4"/>
+                                    <path d="M25 125H216" stroke="#b0bfcd"/>
+                                    <path d="M87 83H145V122H87Z" fill="#edf2f6"/>
+                                    <g fill="none" stroke="#b6c8db"><rect x="25" y="97" width="18" height="17" rx="2"/><rect x="49" y="97" width="18" height="17" rx="2"/></g>
+                                    <rect class="scheduled-packet" x="25" y="95" width="20" height="20" rx="2" fill="#2563eb"/>
+                                    <path d="M166 83H207" stroke="#83bda8" stroke-width="2"/>
+                                    <path d="m201 79 6 4-6 4" fill="none" stroke="#83bda8" stroke-width="2"/>
+                                    <text x="34" y="145" fill="#475569" font-size="10">Sense</text>
+                                    <text x="96" y="145" fill="#475569" font-size="10">Back-off</text>
+                                    <text x="166" y="145" fill="#0f766e" font-size="10">Transmit</text>
+                                    <path d="M64 141H82m-4 -3 4 3-4 3M143 141H156m-4 -3 4 3-4 3" fill="none" stroke="#9badbe"/>
+                                </svg>
+                                <figcaption>Adaptive channel access<span>Conceptual illustration</span></figcaption>
+                            </figure>
                             <div class="paper-body">
                                 <h3>Channel-based Optimal Back-off Delay Control in Delay-Constrained Industrial WSNs</h3>
                                 <div class="paper-meta">
@@ -769,7 +685,24 @@
                         </article>
 
                         <article class="paper-card">
-                            <div class="paper-visual visual-tail" aria-hidden="true"></div>
+                            <figure class="paper-visual visual-tail animated-diagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" role="img" aria-labelledby="tail-title tail-description">
+                                    <title id="tail-title">Reducing the probability of long packet delays</title>
+                                    <desc id="tail-description">A gray survival curve has a long tail. A teal schematic curve decays faster toward zero. The dashed deadline marks a delay threshold. Curves illustrate the concept and do not show experimental results.</desc>
+                                    <path d="M30 25V128H220" fill="none" stroke="#a6b6c5" stroke-width="1.2"/>
+                                    <path d="M31 49H218M31 75H218M31 101H218" stroke="#e2e8f0"/>
+                                    <path d="M155 34V127" stroke="#bc957d" stroke-width="1" stroke-dasharray="4 4"/>
+                                    <text x="155" y="23" text-anchor="middle" fill="#9a6345" font-size="10">Deadline</text>
+                                    <path d="M30 35C54 61 72 82 106 92S170 107 215 108" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+                                    <path d="M30 35C50 75 62 108 92 119S170 125 215 125V128H30Z" fill="#dcefe8" opacity=".8"/>
+                                    <path class="controlled-tail" pathLength="1" d="M30 35C50 75 62 108 92 119S170 125 215 125" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+                                    <text x="125" y="143" text-anchor="middle" fill="#64748b" font-size="10">Delay</text>
+                                    <text transform="translate(13 78) rotate(-90)" text-anchor="middle" fill="#64748b" font-size="10">Tail probability</text>
+                                    <path d="M47 158H61" stroke="#94a3b8" stroke-width="2"/><text x="66" y="161" fill="#475569" font-size="10">Long tail</text>
+                                    <path d="M130 158H144" stroke="#0f766e" stroke-width="2"/><text x="149" y="161" fill="#475569" font-size="10">Controlled</text>
+                                </svg>
+                                <figcaption>Latency-tail control<span>Conceptual illustration</span></figcaption>
+                            </figure>
                             <div class="paper-body">
                                 <h3>Channel-Aware Latency Tail Taming in Industrial IoT</h3>
                                 <div class="paper-meta">
@@ -832,5 +765,22 @@
             </section>
         </div>
     </main>
+    <script>
+        const playbackButton = document.querySelector('.animation-toggle');
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function setPlayback(paused) {
+            document.body.classList.toggle('animations-paused', paused);
+            document.body.classList.toggle('motion-enabled', !paused);
+            playbackButton.setAttribute('aria-pressed', String(paused));
+            playbackButton.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
+            playbackButton.title = paused ? 'Play animations' : 'Pause animations';
+            playbackButton.querySelector('i').className = paused ? 'fas fa-play' : 'fas fa-pause';
+        }
+
+        setPlayback(motionPreference.matches);
+        playbackButton.addEventListener('click', () => setPlayback(!document.body.classList.contains('animations-paused')));
+        motionPreference.addEventListener('change', event => setPlayback(event.matches));
+    </script>
 </body>
 </html>

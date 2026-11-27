@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业无线与现场网络 · 李启豪</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .topic-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .topic-hero {
+            display: block;
+        }
+
+        .topic-kicker {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .topic-lead {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--text-color);
+        }
+
+        .network-visual {
+            margin: 1.25rem 0 0;
+        }
+
+        .factory-stage {
+            position: relative;
+            aspect-ratio: 12 / 5;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .factory-scene,
+        .paper-visual svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .field-flow {
+            fill: none;
+            stroke-linecap: round;
+            stroke-width: 3;
+            stroke-dasharray: 5 24;
+            animation: telemetryFlow 2.2s linear infinite;
+        }
+
+        .field-flow-control { animation-duration: 2.8s; }
+
+        .interference-wave {
+            animation: interferenceFade 3s ease-in-out infinite;
+        }
+
+        .gateway-led {
+            animation: gatewayActivity 2s steps(2, end) infinite;
+        }
+
+        .factory-label {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #334155;
+            white-space: nowrap;
+            line-height: 1.3;
+        }
+
+        .label-gateway { left: 61.5%; top: 17%; }
+        .label-sensor { left: 28%; top: 77%; }
+        .label-controller { left: 46%; top: 88%; }
+        .label-agv { left: 71.5%; top: 88%; }
+        .label-interference { left: 76%; top: 14%; color: #b45330; }
+
+        .network-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.6rem;
+        }
+
+        .network-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem 1rem;
+            font-size: 0.75rem;
+            color: #475569;
+        }
+
+        .network-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .legend-line {
+            width: 18px;
+            height: 2px;
+            background: #2563eb;
+        }
+
+        .legend-control { background: #0f766e; }
+        .legend-interference { background: #c96948; }
+
+        .animation-toggle {
+            flex: 0 0 32px;
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #fff;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .animation-toggle:hover,
+        .animation-toggle:focus-visible {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        body.animations-paused .animated-diagram * {
+            animation-play-state: paused !important;
+        }
+
+        .topic-summary-card {
+            background: rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(37, 99, 235, 0.14);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .topic-summary-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+
+        .signal-list {
+            list-style: none;
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .signal-list li {
+            display: flex;
+            gap: 0.55rem;
+            align-items: flex-start;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .signal-list i {
+            color: var(--primary-color);
+            margin-top: 0.2rem;
+        }
+
+        .section-block {
+            margin-top: 1.5rem;
+        }
+
+        .section-block h2 {
+            color: var(--primary-color);
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+        }
+
+
+        .synthesis-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .synthesis-card,
+        .paper-card,
+        .insight-card {
+            background: rgba(37, 99, 235, 0.05);
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .synthesis-card h3,
+        .paper-card h3,
+        .insight-card h3 {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .synthesis-card p,
+        .paper-card p,
+        .insight-card p {
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .paper-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .paper-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.65rem 0;
+        }
+
+        .paper-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #475569;
+            background: #fff;
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            border-radius: 999px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .paper-card ul,
+        .insight-card ul {
+            margin: 0.65rem 0 0 1.1rem;
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        .paper-card li,
+        .insight-card li {
+            margin-bottom: 0.35rem;
+        }
+
+        .paper-card {
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .paper-body { min-width: 0; }
+
+        .paper-visual {
+            width: 100%;
+            max-width: 280px;
+            margin: 0;
+            padding-top: 0.25rem;
+        }
+
+        .paper-visual svg {
+            height: auto;
+            aspect-ratio: 24 / 17;
+        }
+
+        .paper-visual figcaption {
+            margin-top: 0.35rem;
+            text-align: center;
+            color: #475569;
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .paper-visual figcaption span {
+            display: block;
+            color: #64748b;
+            font-size: 0.65rem;
+        }
+
+        .paper-meta span { max-width: 100%; }
+
+        .feature-scan {
+            animation: fingerprintScan 5.5s ease-in-out infinite;
+        }
+
+        .suspicious-identity {
+            animation: classifyIdentity 5.5s ease-in-out infinite;
+        }
+
+        .scheduled-packet {
+            animation: packetSchedule 6s ease-in-out infinite;
+        }
+
+        .controlled-tail {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            animation: tailReveal 6s ease-in-out infinite;
+        }
+
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+
+        .flow-step {
+            position: relative;
+            background: #fff;
+            border: 1px solid rgba(37, 99, 235, 0.16);
+            border-radius: 8px;
+            padding: 0.85rem;
+            min-height: 125px;
+            overflow: hidden;
+        }
+
+        .flow-step::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            animation: flowLine 3s linear infinite;
+        }
+
+        .flow-step strong {
+            display: block;
+            color: var(--primary-color);
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .flow-step p {
+            font-size: 0.86rem;
+            line-height: 1.45;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 1.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes telemetryFlow {
+            to { stroke-dashoffset: -58; }
+        }
+
+        @keyframes interferenceFade {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 0.95; }
+        }
+
+        @keyframes gatewayActivity {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes fingerprintScan {
+            0%, 10% { transform: translateX(0); }
+            70%, 100% { transform: translateX(162px); }
+        }
+
+        @keyframes classifyIdentity {
+            0%, 45% { opacity: 0.5; }
+            65%, 100% { opacity: 1; }
+        }
+
+        @keyframes packetSchedule {
+            0%, 15% { transform: translateX(0); }
+            35%, 55% { transform: translateX(72px); }
+            82%, 100% { transform: translateX(162px); }
+        }
+
+        @keyframes tailReveal {
+            0%, 8% { stroke-dashoffset: 1; }
+            65%, 100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes flowLine {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        @media (max-width: 900px) {
+            .synthesis-grid,
+            .flow {
+                grid-template-columns: 1fr;
+            }
+
+            .paper-card {
+                grid-template-columns: 1fr;
+            }
+
+            .paper-visual {
+                width: 100%;
+                justify-self: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .main-content { min-width: 0; width: 100%; }
+            .card { padding: 1rem; }
+            .topic-title { font-size: 1.6rem; }
+            .topic-kicker { font-size: 0.75rem; }
+            .factory-stage { aspect-ratio: 4 / 3; }
+            .factory-label { font-size: 0.65rem; }
+            .label-gateway { left: 70%; }
+            .label-sensor { left: 12%; }
+            .label-controller { left: 44%; }
+            .label-agv { left: auto; right: 6%; transform: translateY(-50%); }
+            .label-interference { left: auto; right: 3%; top: 38%; transform: translateY(-50%); }
+            .network-legend { font-size: 0.7rem; gap: 0.35rem 0.65rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body:not(.motion-enabled) .animated-diagram * { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1 class="site-heading"><span>李启豪</span><a class="language-switch" href="../industrial-wireless-field-networks.html" lang="en" hreflang="en">English</a></h1>
+        <nav>
+            <a href="index.html"><i class="fas fa-user"></i> 个人简介</a>
+            <a href="news.html"><i class="fas fa-newspaper"></i> 学术动态</a>
+            <a href="research.html" class="active"><i class="fas fa-microscope"></i> 研究方向</a>
+            <a href="publications.html"><i class="fas fa-book"></i> 学术成果</a>
+            <a href="projects.html"><i class="fas fa-project-diagram"></i> 科研项目</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> 团队</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> 教学</a>
+            <a href="index.html#contact"><i class="fas fa-envelope"></i> 联系方式</a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        <div class="topic-shell">
+            <section class="card">
+                <div class="topic-hero">
+                    <div>
+                        <div class="topic-kicker">工业物联网专题</div>
+                        <h1 class="topic-title">工业无线与现场网络</h1>
+                        <p class="topic-lead">
+                            本方向研究如何通过测量和建模，利用复杂工业无线信道的特征来制定可靠的组网协议。三篇论文的共同思路是让协议感知信道：利用信道冲激响应、电平穿越特性、隐含信道状态和分组驻留过程，提升工业无线传感器网络与工业物联网的安全性、时延控制能力和长尾时延性能。
+                        </p>
+                    </div>
+                    <figure class="network-visual animated-diagram" aria-label="工业无线网络动画示意图">
+                        <div class="factory-stage">
+                            <svg class="factory-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="field-scene-title field-scene-description">
+                                <title id="field-scene-title">工业无线传感与控制网络</title>
+                                <desc id="field-scene-description">现场传感器与自动导引车以蓝色数据包向边缘网关发送遥测数据，青绿色控制数据包发往设备控制器，橙色射频源表示干扰。本图为概念示意。</desc>
+                                <defs>
+                                    <pattern id="field-window" width="18" height="14" patternUnits="userSpaceOnUse"><rect x="4" y="3" width="9" height="6" fill="#c4d7e7"/></pattern>
+                                    <g id="field-sensor">
+                                        <rect x="-10" y="-16" width="20" height="28" rx="3" fill="#f8fafc" stroke="#7f95a9" stroke-width="1.2"/>
+                                        <rect x="-6" y="-11" width="12" height="12" rx="1" fill="#abcce7"/>
+                                        <circle cy="6" r="2" fill="#0f766e"/>
+                                        <path d="M0 -16V-24M-7 -23Q0 -30 7 -23" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                                    </g>
+                                </defs>
+                                <path d="M99 279 494 182 882 285 486 388Z" fill="#edf2f5"/>
+                                <path d="M99 279 486 388V396L99 287Z" fill="#d8e2e9"/>
+                                <path d="M486 388 882 285V293L486 396Z" fill="#c6d5df"/>
+                                <path d="M162 276 494 198 820 285 486 371Z" fill="none" stroke="#cfdce6"/>
+                                <path d="M240 246 629 351M350 220 740 324M180 301 573 207M300 334 692 239" stroke="#fff" stroke-width="9"/>
+                                <path d="M240 246 629 351M350 220 740 324M180 301 573 207M300 334 692 239" stroke="#c4d5e1" stroke-width=".8" stroke-dasharray="5 5"/>
+                                <path d="M350 295 456 269 591 305 483 333Z" fill="#d8e5ed" stroke="#bccfdd"/>
+                                <path d="M362 294 484 325 577 303" fill="none" stroke="#fff" stroke-width="7"/>
+                                <path d="M382 291 389 308M410 284 419 315M438 278 448 322M508 292 500 322M535 299 528 315" stroke="#a6bacb" stroke-width="2"/>
+
+                                <path d="M180 225V192L222 174V200L264 182V210L306 192 350 213V260Z" fill="#dce6ee" stroke="#adbfce"/>
+                                <path d="M180 225 350 260V309L180 274Z" fill="#c6d6e3"/>
+                                <path d="M350 260 399 239V289L350 309Z" fill="#afc4d5"/>
+                                <path d="M180 225 350 260V309L180 274Z" fill="url(#field-window)" opacity=".7"/>
+                                <path d="M211 239 241 245V280L211 273Z" fill="#8ea9bf"/>
+                                <path d="M214 243 237 248M214 250 237 255M214 257 237 262" stroke="#dce7ef"/>
+                                <path d="M187 193 220 179M230 200 262 187M273 210 305 197" stroke="#fff" stroke-width="3"/>
+                                <use href="#field-sensor" transform="translate(270 264)"/>
+
+                                <g transform="translate(440 292)">
+                                    <ellipse cy="10" rx="30" ry="9" fill="#c5d5df"/>
+                                    <path d="M-18 3 0 -3 20 3 1 11Z" fill="#8fa8bb"/>
+                                    <path d="M-13 2V-17H13V2L0 7Z" fill="#a8bdcc" stroke="#7f98ab"/>
+                                    <path d="M0 -19 -18 -53 8 -82 32 -65" fill="none" stroke="#a6542d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M0 -19 -18 -53 8 -82 32 -65" fill="none" stroke="#df9963" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cy="-19" r="7" fill="#d3dde5" stroke="#8c674d"/>
+                                    <circle cx="-18" cy="-53" r="7" fill="#d3dde5" stroke="#8c674d"/>
+                                    <circle cx="8" cy="-82" r="6" fill="#d3dde5" stroke="#8c674d"/>
+                                    <path d="m30 -67 11 10m-4 -4-3 9m7 -5 5 7" fill="none" stroke="#697d90" stroke-width="3"/>
+                                </g>
+                                <g transform="translate(440 244)">
+                                    <rect x="-11" y="-15" width="22" height="26" rx="2" fill="#fff" stroke="#8ca2b5"/>
+                                    <rect x="-7" y="-10" width="14" height="8" rx="1" fill="#aac8de"/>
+                                    <circle cx="-4" cy="5" r="2" fill="#0f766e"/>
+                                    <path d="M0 -15V-22" stroke="#0f766e" stroke-width="1.5"/>
+                                </g>
+
+                                <g transform="translate(680 282)">
+                                    <ellipse cy="13" rx="42" ry="12" fill="#cbd9e3"/>
+                                    <path d="M-36 -4 1 -15 37 -3 0 9Z" fill="#8db8bc" stroke="#638f96"/>
+                                    <path d="M-36 -4 0 9V21L-36 8Z" fill="#526e84"/>
+                                    <path d="M0 9 37 -3V10L0 21Z" fill="#385a72"/>
+                                    <ellipse cx="-23" cy="11" rx="6" ry="7" fill="#334155"/>
+                                    <ellipse cx="21" cy="13" rx="6" ry="7" fill="#334155"/>
+                                    <path d="M-19 -11 2 -17 20 -11-1 -5Z" fill="#e1c696"/>
+                                    <path d="M-19 -11-1 -5V6L-19 0Z" fill="#c9a779"/>
+                                    <path d="M-1 -5 20 -11V0L-1 6Z" fill="#b79466"/>
+                                    <path d="M0 -18V-28m-6 1q6 -7 12 0" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                                    <path d="M9 10 22 6" stroke="#90d7bd" stroke-width="2"/>
+                                </g>
+
+                                <g transform="translate(590 128)">
+                                    <path d="M-24 -30 7 -39 29 -29-3 -20Z" fill="#e5edf2" stroke="#a0b4c4"/>
+                                    <path d="M-24 -30-3 -20V37L-24 26Z" fill="#bfceda"/>
+                                    <path d="M-3 -20 29 -29V27L-3 37Z" fill="#96aec2"/>
+                                    <path d="M3 -13 24 -19V-6L3 0ZM3 5 24 -1V12L3 18Z" fill="#e5edf2" stroke="#7f99b0"/>
+                                    <path class="gateway-led" d="m7 -7 5 -1m-5 18 5 -1" stroke="#0f766e" stroke-width="2.5"/>
+                                    <path d="M-10 -33V-48m-7 4q7 -8 14 0" fill="none" stroke="#647f98" stroke-width="1.5"/>
+                                </g>
+
+                                <path d="M270 240 590 128M680 254 590 128" fill="none" stroke="#2563eb" stroke-width="8" opacity=".055"/>
+                                <path d="M590 128 440 222" fill="none" stroke="#0f766e" stroke-width="8" opacity=".06"/>
+                                <path d="M270 240 590 128M680 254 590 128" fill="none" stroke="#2563eb" stroke-width="1.3" opacity=".4"/>
+                                <path d="M590 128 440 222" fill="none" stroke="#0f766e" stroke-width="1.3" opacity=".4"/>
+                                <path class="field-flow" d="M270 240 590 128" stroke="#2563eb"/>
+                                <path class="field-flow" d="M680 254 590 128" stroke="#2563eb"/>
+                                <path class="field-flow field-flow-control" d="M590 128 440 222" stroke="#0f766e"/>
+
+                                <g transform="translate(710 90)">
+                                    <path d="m-10 31 10 -6 10 6-10 6Z" fill="#dac9c0"/>
+                                    <path d="M0 27V-4m-6 -3q6 -6 12 0" fill="none" stroke="#b56342" stroke-width="2"/>
+                                    <g class="interference-wave" fill="none" stroke="#cf896b" stroke-width="1.5">
+                                        <path d="M-14 -13Q-23 -4-14 5M14 -13Q23 -4 14 5"/>
+                                        <path d="M-21 -20Q-38 -4-21 12M21 -20Q38 -4 21 12" opacity=".6"/>
+                                    </g>
+                                </g>
+                                <path class="interference-wave" d="M710 124Q712 170 670 192" fill="none" stroke="#cf896b" stroke-width="1.4" stroke-dasharray="3 6"/>
+                            </svg>
+                            <span class="factory-label label-gateway">边缘网关</span>
+                            <span class="factory-label label-sensor">现场传感器</span>
+                            <span class="factory-label label-controller">设备控制</span>
+                            <span class="factory-label label-agv">AGV</span>
+                            <span class="factory-label label-interference">干扰</span>
+                        </div>
+                        <figcaption class="network-caption">
+                            <div class="network-legend">
+                                <span><i class="legend-line" aria-hidden="true"></i>遥测链路</span>
+                                <span><i class="legend-line legend-control" aria-hidden="true"></i>控制链路</span>
+                                <span><i class="legend-line legend-interference" aria-hidden="true"></i>干扰</span>
+                            </div>
+                            <button class="animation-toggle" type="button" aria-label="暂停动画" title="暂停动画" aria-pressed="false"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="section-block">
+                    <h2>研究综述</h2>
+                    <div class="synthesis-grid">
+                        <div class="synthesis-card">
+                            <h3>以信道特征为依据</h3>
+                            <p>功率增益、时延扩展、电平穿越率及隐含衰落持续时间，有助于了解物理环境、设备行为和信道可用性。</p>
+                        </div>
+                        <div class="synthesis-card">
+                            <h3>以模型辅助控制</h3>
+                            <p>通过多核学习、相位型半马尔可夫模型及隐半马尔可夫模型，将信道观测用于检测、退避和时延长尾控制。</p>
+                        </div>
+                        <div class="synthesis-card">
+                            <h3>恶劣环境下的可靠通信</h3>
+                            <p>这些机制旨在满足低时延、驻留时长受限、抗干扰和低认证开销等工业通信要求。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h2>论文解读</h2>
+                    <div class="paper-grid">
+                        <article class="paper-card">
+                            <figure class="paper-visual visual-security animated-diagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" role="img" aria-labelledby="fingerprint-title fingerprint-description">
+                                    <title id="fingerprint-title">利用信道特征区分正常与可疑身份</title>
+                                    <desc id="fingerprint-description">示意特征空间中，两个正常身份簇与一组可疑身份分离。扫描线表示基于特征的分类过程，点的位置不代表实验数据。</desc>
+                                    <path d="M30 22V128H220" fill="none" stroke="#a6b6c5" stroke-width="1.2"/>
+                                    <path d="M31 47H218M31 74H218M31 101H218" stroke="#e2e8f0"/>
+                                    <path d="M77 23V127M124 23V127M171 23V127" stroke="#edf2f7"/>
+                                    <ellipse cx="78" cy="91" rx="34" ry="23" fill="#dcefeb" stroke="#83b8a9"/>
+                                    <ellipse cx="125" cy="55" rx="29" ry="22" fill="#e4edf8" stroke="#9ab6d9"/>
+                                    <g fill="#0f766e"><circle cx="58" cy="94" r="3"/><circle cx="73" cy="84" r="3"/><circle cx="84" cy="102" r="3"/><circle cx="95" cy="88" r="3"/><circle cx="78" cy="94" r="3"/></g>
+                                    <g fill="#386da9"><circle cx="111" cy="56" r="3"/><circle cx="123" cy="45" r="3"/><circle cx="135" cy="61" r="3"/><circle cx="127" cy="57" r="3"/><circle cx="142" cy="49" r="3"/></g>
+                                    <path d="M170 23 149 126" stroke="#c18e76" stroke-width="1.2" stroke-dasharray="4 4"/>
+                                    <g class="suspicious-identity" fill="#d58b67" stroke="#a85532" stroke-width="1">
+                                        <path d="m189 48 5 5-5 5-5 -5Z"/><path d="m202 70 5 5-5 5-5 -5Z"/><path d="m179 83 5 5-5 5-5 -5Z"/>
+                                    </g>
+                                    <g class="feature-scan"><rect x="34" y="24" width="12" height="103" fill="#2563eb" opacity=".06"/><path d="M46 24V127" stroke="#2563eb" stroke-width="1.2" opacity=".55"/></g>
+                                    <g fill="#64748b" font-size="10" font-family="inherit"><text x="123" y="143" text-anchor="middle">功率增益</text><text transform="translate(13 77) rotate(-90)" text-anchor="middle">时延扩展</text></g>
+                                    <circle cx="70" cy="158" r="3" fill="#0f766e"/><text x="78" y="161" fill="#475569" font-size="10">正常</text>
+                                    <path d="m151 154 4 4-4 4-4 -4Z" fill="#c96948"/><text x="159" y="161" fill="#475569" font-size="10">Sybil</text>
+                                </svg>
+                                <figcaption>信道指纹<span>概念示意</span></figcaption>
+                            </figure>
+                            <div class="paper-body">
+                                <h3>Exploiting Dispersive Power Gain and Delay Spread for Sybil Detection in Industrial WSNs: A Multi-Kernel Approach</h3>
+                                <div class="paper-meta">
+                                    <span><i class="fas fa-calendar"></i>2019</span>
+                                    <span><i class="fas fa-book"></i>IEEE Transactions on Wireless Communications</span>
+                                    <span><i class="fas fa-shield-alt"></i>安全</span>
+                                </div>
+                                <p>
+                                    该研究针对工业无线传感器网络中的 Sybil 攻击，不增加传输帧认证开销。方法从信道冲激响应的功率增益和时延扩展中提取信道向量，再用多核期望最大化方法区分恶意分组与正常分组。
+                                </p>
+                                <ul>
+                                    <li>利用信道多样性和空间差异构建物理层指纹。</li>
+                                    <li>优化多核组合权重，以适应工业传播环境。</li>
+                                    <li>使用 Gap 统计量和 EM 算法估计并细化恶意身份的数量。</li>
+                                    <li>在噪声、干扰和 Sybil 攻击者数量增加的条件下表现出较好的鲁棒性。</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="paper-card">
+                            <figure class="paper-visual visual-delay animated-diagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" role="img" aria-labelledby="backoff-title backoff-description">
+                                    <title id="backoff-title">信道感知、退避与传输</title>
+                                    <desc id="backoff-description">信道从忙碌变为空闲，分组先等待，再进入传输阶段。该示意图用于说明自适应接入决策，不代表实测时延。</desc>
+                                    <text x="25" y="18" fill="#475569" font-size="11">信道状态</text>
+                                    <rect x="25" y="35" width="63" height="18" rx="2" fill="#f1d9cb"/>
+                                    <rect x="92" y="35" width="123" height="18" rx="2" fill="#cfe8df"/>
+                                    <text x="56" y="47" text-anchor="middle" fill="#9a552f" font-size="10">忙碌</text>
+                                    <text x="153" y="47" text-anchor="middle" fill="#0f766e" font-size="10">空闲</text>
+                                    <path d="M25 65H216m-5 -4 5 4-5 4" fill="none" stroke="#9badbe"/>
+                                    <path d="M87 74V124M145 74V124" stroke="#c1ced9" stroke-dasharray="3 4"/>
+                                    <path d="M25 125H216" stroke="#b0bfcd"/>
+                                    <path d="M87 83H145V122H87Z" fill="#edf2f6"/>
+                                    <g fill="none" stroke="#b6c8db"><rect x="25" y="97" width="18" height="17" rx="2"/><rect x="49" y="97" width="18" height="17" rx="2"/></g>
+                                    <rect class="scheduled-packet" x="25" y="95" width="20" height="20" rx="2" fill="#2563eb"/>
+                                    <path d="M166 83H207" stroke="#83bda8" stroke-width="2"/>
+                                    <path d="m201 79 6 4-6 4" fill="none" stroke="#83bda8" stroke-width="2"/>
+                                    <text x="34" y="145" fill="#475569" font-size="10">侦听</text>
+                                    <text x="96" y="145" fill="#475569" font-size="10">退避</text>
+                                    <text x="166" y="145" fill="#0f766e" font-size="10">传输</text>
+                                    <path d="M64 141H82m-4 -3 4 3-4 3M143 141H156m-4 -3 4 3-4 3" fill="none" stroke="#9badbe"/>
+                                </svg>
+                                <figcaption>自适应信道接入<span>概念示意</span></figcaption>
+                            </figure>
+                            <div class="paper-body">
+                                <h3>Channel-based Optimal Back-off Delay Control in Delay-Constrained Industrial WSNs</h3>
+                                <div class="paper-meta">
+                                    <span><i class="fas fa-calendar"></i>2020</span>
+                                    <span><i class="fas fa-book"></i>IEEE Transactions on Wireless Communications</span>
+                                    <span><i class="fas fa-stopwatch"></i>时延控制</span>
+                                </div>
+                                <p>
+                                    该研究为有时延约束的工业无线传感器网络提出最优退避时延控制方案。方案以接收信号的电平穿越率衡量信道损伤，并采用相位型半马尔可夫模型描述分组退避时延。
+                                </p>
+                                <ul>
+                                    <li>建立复杂工业信道行为与分组在传感器节点中的驻留时间之间的联系。</li>
+                                    <li>利用排队理论和 KL 散度，使时延分布适应分组到达负荷。</li>
+                                    <li>在时延约束下逐轮更新目标函数。</li>
+                                    <li>随节点密度和信道电平穿越特性的变化自适应调整，缩短分组在传感器节点中的总驻留时间。</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="paper-card">
+                            <figure class="paper-visual visual-tail animated-diagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" role="img" aria-labelledby="tail-title tail-description">
+                                    <title id="tail-title">降低分组出现长时延的概率</title>
+                                    <desc id="tail-description">灰色尾概率曲线具有长尾，青绿色曲线更快趋近于零。虚线标示时延阈值。曲线仅作概念示意，不代表实验结果。</desc>
+                                    <path d="M30 25V128H220" fill="none" stroke="#a6b6c5" stroke-width="1.2"/>
+                                    <path d="M31 49H218M31 75H218M31 101H218" stroke="#e2e8f0"/>
+                                    <path d="M155 34V127" stroke="#bc957d" stroke-width="1" stroke-dasharray="4 4"/>
+                                    <text x="155" y="23" text-anchor="middle" fill="#9a6345" font-size="10">时限</text>
+                                    <path d="M30 35C54 61 72 82 106 92S170 107 215 108" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+                                    <path d="M30 35C50 75 62 108 92 119S170 125 215 125V128H30Z" fill="#dcefe8" opacity=".8"/>
+                                    <path class="controlled-tail" pathLength="1" d="M30 35C50 75 62 108 92 119S170 125 215 125" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+                                    <text x="125" y="143" text-anchor="middle" fill="#64748b" font-size="10">时延</text>
+                                    <text transform="translate(13 78) rotate(-90)" text-anchor="middle" fill="#64748b" font-size="10">尾概率</text>
+                                    <path d="M47 158H61" stroke="#94a3b8" stroke-width="2"/><text x="66" y="161" fill="#475569" font-size="10">长尾</text>
+                                    <path d="M130 158H144" stroke="#0f766e" stroke-width="2"/><text x="149" y="161" fill="#475569" font-size="10">控制后</text>
+                                </svg>
+                                <figcaption>时延长尾控制<span>概念示意</span></figcaption>
+                            </figure>
+                            <div class="paper-body">
+                                <h3>Channel-Aware Latency Tail Taming in Industrial IoT</h3>
+                                <div class="paper-meta">
+                                    <span><i class="fas fa-calendar"></i>2023</span>
+                                    <span><i class="fas fa-book"></i>IEEE Transactions on Wireless Communications</span>
+                                    <span><i class="fas fa-chart-area"></i>时延长尾</span>
+                                </div>
+                                <p>
+                                    该研究不仅关注平均时延，也关注分组驻留时间分布的尾部。所提出的最优传输时延长尾控制方案利用隐半马尔可夫模型学习信道隐状态，再依据时间敏感模型选择分组的退避驻留时长。
+                                </p>
+                                <ul>
+                                    <li>将衰落持续时间建模为信道隐状态的驻留时间。</li>
+                                    <li>通过 EM 参数学习改进对信道隐状态的检测。</li>
+                                    <li>将首次通过概率与给定退避时长下的成功交付概率联系起来。</li>
+                                    <li>在时变工业信道中，将时延长尾控制在可量化的范围内。</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h2>研究方法与流程</h2>
+                    <div class="flow">
+                        <div class="flow-step">
+                            <strong>1. 观测信道</strong>
+                            <p>采集信道冲激响应、功率增益、时延扩展、电平穿越行为及信道忙闲状态。</p>
+                        </div>
+                        <div class="flow-step">
+                            <strong>2. 推断隐含状态</strong>
+                            <p>利用核学习、半马尔可夫结构或隐半马尔可夫模型推断安全状态、信道状态或时延行为。</p>
+                        </div>
+                        <div class="flow-step">
+                            <strong>3. 优化接入决策</strong>
+                            <p>根据信道和队列的动态变化，调整检测边界、退避时延或传输时机。</p>
+                        </div>
+                        <div class="flow-step">
+                            <strong>4. 保障现场运行</strong>
+                            <p>提高工业感知和控制回路的可靠性，约束时延，并增强恶意分组识别能力。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h2>研究启示</h2>
+                    <div class="insight-card">
+                        <h3>从信道感知到现场智能</h3>
+                        <p>
+                            三篇论文共同说明，信道变化不仅是工业无线系统的干扰因素，也能为安全、调度和低时延控制提供可测量的信息。这对工厂、流程自动化及关键任务感知尤其重要，因为重传时延、信道接入失败和身份伪造可能直接影响安全与生产连续性。
+                        </p>
+                        <ul>
+                            <li>安全：基于信道向量的学习支持 Sybil 攻击检测，无需高开销的帧级认证。</li>
+                            <li>协议控制：基于信道的退避优化可控制分组在传感器节点中的驻留时间。</li>
+                            <li>时延保障：信道隐状态学习与首次通过概率有助于约束长尾时延。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a class="back-link" href="research.html#iot"><i class="fas fa-arrow-left"></i> 返回工业物联网</a>
+            </section>
+        </div>
+    </main>
+    <script>
+        const playbackButton = document.querySelector('.animation-toggle');
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function setPlayback(paused) {
+            document.body.classList.toggle('animations-paused', paused);
+            document.body.classList.toggle('motion-enabled', !paused);
+            playbackButton.setAttribute('aria-pressed', String(paused));
+            playbackButton.setAttribute('aria-label', paused ? '播放动画' : '暂停动画');
+            playbackButton.title = paused ? '播放动画' : '暂停动画';
+            playbackButton.querySelector('i').className = paused ? 'fas fa-play' : 'fas fa-pause';
+        }
+
+        setPlayback(motionPreference.matches);
+        playbackButton.addEventListener('click', () => setPlayback(!document.body.classList.contains('animations-paused')));
+        motionPreference.addEventListener('change', event => setPlayback(event.matches));
+    </script>
+</body>
+</html>

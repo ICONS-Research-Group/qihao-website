@@ -9,65 +9,52 @@
     <link rel="stylesheet" href="styles.css">
     <style>
         .news-timeline {
-            position: relative;
-            max-width: 900px;
+            max-width: 780px;
             margin: 0 auto;
-            padding: 1rem;
+        }
+
+        .news-timeline > h2 {
+            margin-bottom: 1.25rem;
         }
 
         .news-item {
-            position: relative;
-            padding: 2rem;
+            padding: 1.125rem 1.375rem;
             background: var(--card-background);
-            border-radius: 12px;
-            margin-bottom: 2rem;
+            border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            border-left: 4px solid var(--primary-color);
-            animation: slideIn 0.5s ease-out forwards;
-            opacity: 0;
+            border-left: 3px solid var(--primary-color);
+            scroll-margin-top: 1rem;
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        .news-item + .news-item {
+            margin-top: 1rem;
         }
 
-        .news-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+        .news-item:target {
+            outline: 1px solid var(--primary-color);
         }
-
-        .news-item:nth-child(1) { animation-delay: 0.1s; }
-        .news-item:nth-child(2) { animation-delay: 0.2s; }
-        .news-item:nth-child(3) { animation-delay: 0.3s; }
-        .news-item:nth-child(4) { animation-delay: 0.4s; }
-        .news-item:nth-child(5) { animation-delay: 0.5s; }
 
         .news-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
         }
 
         .news-title {
-            font-size: 1.25rem;
+            font-size: 1.125rem;
+            line-height: 1.4;
             color: var(--primary-color);
             font-weight: 600;
             margin: 0;
         }
 
         .news-date {
+            flex: none;
             background: var(--primary-color);
             color: white;
-            padding: 0.5rem 1rem;
+            padding: 0.2rem 0.65rem;
             border-radius: 20px;
             font-size: 0.9rem;
             font-weight: 500;
@@ -79,15 +66,16 @@
         }
 
         .news-content p {
-            margin: 0.5rem 0;
+            margin: 0.375rem 0 0;
             font-size: 1rem;
         }
 
         .news-meta {
             display: flex;
-            gap: 1.5rem;
-            margin-top: 1rem;
-            padding-top: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            margin-top: 0.75rem;
+            padding-top: 0.625rem;
             border-top: 1px solid rgba(37, 99, 235, 0.1);
             font-size: 0.9rem;
             color: #666;
@@ -110,29 +98,40 @@
             color: var(--primary-color);
             text-decoration: none;
             font-weight: 500;
-            margin-top: 1rem;
-            transition: all 0.3s ease;
+            margin-top: 0.625rem;
         }
 
         .news-link:hover {
-            transform: translateX(5px);
+            text-decoration: underline;
         }
 
         .news-tag {
             display: inline-block;
-            padding: 0.25rem 0.75rem;
+            padding: 0.125rem 0.625rem;
             background: rgba(37, 99, 235, 0.1);
             color: var(--primary-color);
             border-radius: 15px;
             font-size: 0.85rem;
             font-weight: 500;
-            margin-right: 0.5rem;
-            margin-bottom: 0.5rem;
+            margin-right: 0.375rem;
         }
 
         @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .main-content {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
             .news-item {
-                padding: 1.5rem;
+                padding: 1rem;
             }
 
             .news-header {
@@ -150,20 +149,69 @@
 </head>
 <body>
     <div class="sidebar">
-        <h1>Qihao Li</h1>
+        <h1 class="site-heading"><span>Qihao Li</span><a class="language-switch" href="zh/news.html" lang="zh-CN" hreflang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></h1>
         <nav>
             <a href="index.html"><i class="fas fa-user"></i> About</a>
             <a href="news.html" class="active"><i class="fas fa-newspaper"></i> News</a>
             <a href="research.html"><i class="fas fa-microscope"></i> Research</a>
             <a href="publications.html"><i class="fas fa-book"></i> Publications</a>
             <a href="projects.html"><i class="fas fa-project-diagram"></i> Projects</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> Team</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching</a>
             <a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a>
         </nav>
     </div>
     <div class="main-content">
         <section class="card">
-            <h2>Latest News & Updates</h2>
             <div class="news-timeline">
+                <h2>Latest News & Updates</h2>
+                <div class="news-item" id="tgcn-area5-editor">
+                    <div class="news-header">
+                        <h3 class="news-title">Appointed as an Editor for IEEE TGCN Area 5</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">Editorial Appointment</div>
+                        <p>Qihao Li has joined IEEE Transactions on Green Communications and Networking (TGCN) as an editor in Area 5.</p>
+                    </div>
+                </div>
+
+                <div class="news-item" id="icct2026-best-student-paper">
+                    <div class="news-header">
+                        <h3 class="news-title">Best Student Paper Award at IEEE ICCT 2026</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">Team Award</div>
+                        <p>Our team received the Best Student Paper Award at IEEE ICCT 2026.</p>
+                    </div>
+                </div>
+
+                <div class="news-item" id="tongzhou-yang-national-scholarship">
+                    <div class="news-header">
+                        <h3 class="news-title">Tongzhou Yang Receives the National Scholarship for Graduate Students</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">Student Achievement</div>
+                        <div class="news-tag">National Scholarship</div>
+                        <p>Our student Tongzhou Yang received the National Scholarship for Graduate Students.</p>
+                    </div>
+                </div>
+
+                <div class="news-item" id="tongzhou-yang-cast-program">
+                    <div class="news-header">
+                        <h3 class="news-title">Tongzhou Yang Selected for the CAST Doctoral Student Special Program</h3>
+                        <span class="news-date">2026</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">Student Achievement</div>
+                        <div class="news-tag">Talent Development</div>
+                        <p>Our student Tongzhou Yang was selected for the Doctoral Student Special Program of the Young Science and Technology Talent Cultivation Project, organized by the China Association for Science and Technology (CAST).</p>
+                        <a href="https://www.cast.org.cn/rc2/fwyfz/zgkxqnkjrcpygc/bsszxjh/xgtz/art/2026/art_552cec3bc26248d1a475b98727df804f.html" target="_blank" rel="noopener noreferrer" class="news-link">About the CAST program <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
                 <div class="news-item" id="vtc2026">
                     <div class="news-header">
                         <h3 class="news-title">IEEE VTC 2026 Workshop Organization</h3>
@@ -210,32 +258,6 @@
                     </div>
                 </div>
 
-                <div class="news-item" id="mass2025">
-                    <div class="news-header">
-                        <h3 class="news-title">IEEE MASS 2025 Workshop Leadership</h3>
-                        <span class="news-date">2025</span>
-                    </div>
-                    <div class="news-content">
-                        <div class="news-tag">Workshop Chair</div>
-                        <div class="news-tag">Pervasive Intelligence</div>
-                        <div class="news-tag">Next-Gen Wireless</div>
-                        <p>Selected as Technical Program Co-Chair for the workshop on "Digital Twin and Pervasive Intelligence for Sensing, Communication, and Computing in Next-Generation Wireless Systems."</p>
-                        <div class="news-meta">
-                            <span class="news-meta-item">
-                                <i class="fas fa-calendar-alt"></i>
-                                Workshop Date: October 6, 2025
-                            </span>
-                            <span class="news-meta-item">
-                                <i class="fas fa-clock"></i>
-                                Submission Deadline: June 30, 2025
-                            </span>
-                        </div>
-                        <a href="CFP/MASS2025CFP(2).pdf" target="_blank" class="news-link">
-                            View Call for Papers <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-
                 <div class="news-item" id="vtc2025fall">
                     <div class="news-header">
                         <h3 class="news-title">IEEE VTC-Fall 2025 Workshop Organization</h3>
@@ -261,6 +283,32 @@
                             </span>
                         </div>
                         <a href="CFP/CPF-VTC2025-Fall-WS(2).pdf" target="_blank" class="news-link">
+                            View Call for Papers <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="news-item" id="mass2025">
+                    <div class="news-header">
+                        <h3 class="news-title">IEEE MASS 2025 Workshop Leadership</h3>
+                        <span class="news-date">2025</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">Workshop Chair</div>
+                        <div class="news-tag">Pervasive Intelligence</div>
+                        <div class="news-tag">Next-Gen Wireless</div>
+                        <p>Selected as Technical Program Co-Chair for the workshop on "Digital Twin and Pervasive Intelligence for Sensing, Communication, and Computing in Next-Generation Wireless Systems."</p>
+                        <div class="news-meta">
+                            <span class="news-meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                Workshop Date: October 6, 2025
+                            </span>
+                            <span class="news-meta-item">
+                                <i class="fas fa-clock"></i>
+                                Submission Deadline: June 30, 2025
+                            </span>
+                        </div>
+                        <a href="CFP/MASS2025CFP(2).pdf" target="_blank" class="news-link">
                             View Call for Papers <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -294,6 +342,17 @@
                         <a href="CFP/VTC2025_W7_CFP.pdf" target="_blank" class="news-link">
                             View Call for Papers <i class="fas fa-arrow-right"></i>
                         </a>
+                    </div>
+                </div>
+
+                <div class="news-item" id="science-technology-progress-award">
+                    <div class="news-header">
+                        <h3 class="news-title">Science and Technology Progress Award</h3>
+                        <span class="news-date">2025</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-tag">Team Award</div>
+                        <p>Our team received the 2025 Science and Technology Progress Award from the China General Chamber of Commerce.</p>
                     </div>
                 </div>
 

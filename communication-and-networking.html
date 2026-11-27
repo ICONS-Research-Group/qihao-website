@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication and Networks - Qihao Li</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="info-body">
+    <div class="sidebar">
+        <h1 class="site-heading"><span>Qihao Li</span><a class="language-switch" href="zh/communication-and-networking.html" lang="zh-CN" hreflang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></h1>
+        <nav>
+            <a href="index.html"><i class="fas fa-user"></i> About</a>
+            <a href="news.html"><i class="fas fa-newspaper"></i> News</a>
+            <a href="research.html"><i class="fas fa-microscope"></i> Research</a>
+            <a href="publications.html"><i class="fas fa-book"></i> Publications</a>
+            <a href="projects.html"><i class="fas fa-project-diagram"></i> Projects</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> Team</a>
+            <a href="teaching.html" class="active"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching</a>
+            <a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a>
+        </nav>
+    </div>
+    <main class="main-content">
+        <article class="card info-page teaching-page">
+            <a href="teaching.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Teaching</a>
+            <h1>Communication and Networks</h1>
+            <p class="info-meta">Undergraduate course · College of Communication Engineering, Jilin University</p>
+            <p>How is a communication network built, how are its routes and capacity planned, and how can its performance be evaluated? This course connects network architecture with graph theory, queueing, traffic analysis, and the technologies used in core and broadband access networks.</p>
+            <dl class="course-facts">
+                <div><dt>Course type</dt><dd>Required major course</dd></div>
+                <div><dt>Credits</dt><dd>3</dd></div>
+                <div><dt>Class hours</dt><dd>56, including 8 lab hours</dd></div>
+            </dl>
+            <section>
+                <h2>Chapters and Key Topics</h2>
+                <ol class="course-outline">
+                    <li>
+                        <details open>
+                            <summary><span>01</span><strong>Introduction to Communication Networks</strong></summary>
+                            <div class="chapter-browser" id="chapter-one">
+                                <nav class="chapter-map" id="ch1-map" aria-label="Chapter 1 study path">
+                                    <div class="chapter-map-heading">
+                                        <div><h3>Chapter 1 Knowledge Map</h3><p>16 topics</p></div>
+                                        <a href="#ch1-review" class="chapter-map-review">Examples and review</a>
+                                    </div>
+                                    <ol class="chapter-stages">
+                                        <li class="chapter-stage">
+                                            <div class="chapter-stage-heading">
+                                                <div class="chapter-stage-label"><span>1</span><h4>Concepts and architecture</h4></div>
+                                                <p>What is a network, and how do its parts work together?</p>
+                                            </div>
+                                            <ol class="chapter-stage-topics" start="1">
+                                                <li><a href="#ch1-system"><span class="chapter-node-number" aria-hidden="true">01</span><span class="chapter-node-title">Concept of a Communication Network</span></a></li>
+                                                <li><a href="#ch1-components"><span class="chapter-node-number" aria-hidden="true">02</span><span class="chapter-node-title">Components of Communication</span></a></li>
+                                                <li><a href="#ch1-architecture"><span class="chapter-node-number" aria-hidden="true">03</span><span class="chapter-node-title">Overall Network Architecture</span></a></li>
+                                                <li><a href="#ch1-vertical"><span class="chapter-node-number" aria-hidden="true">04</span><span class="chapter-node-title">Vertical Description: By Function</span></a></li>
+                                                <li><a href="#ch1-horizontal"><span class="chapter-node-number" aria-hidden="true">05</span><span class="chapter-node-title">Horizontal Description: Along the Connection</span></a></li>
+                                            </ol>
+                                        </li>
+                                        <li class="chapter-stage">
+                                            <div class="chapter-stage-heading">
+                                                <div class="chapter-stage-label"><span>2</span><h4>Network topology</h4></div>
+                                                <p>Once the parts are clear, choose how to connect them.</p>
+                                            </div>
+                                            <ol class="chapter-stage-topics" start="6">
+                                                <li><a href="#ch1-topology"><span class="chapter-node-number" aria-hidden="true">06</span><span class="chapter-node-title">Basic Topology: Full Mesh</span></a></li>
+                                                <li><a href="#ch1-star"><span class="chapter-node-number" aria-hidden="true">07</span><span class="chapter-node-title">Basic Topology: Star</span></a></li>
+                                                <li><a href="#ch1-ring"><span class="chapter-node-number" aria-hidden="true">08</span><span class="chapter-node-title">Basic Topology: Ring</span></a></li>
+                                                <li><a href="#ch1-bus"><span class="chapter-node-number" aria-hidden="true">09</span><span class="chapter-node-title">Basic Topology: Bus</span></a></li>
+                                                <li><a href="#ch1-composite"><span class="chapter-node-number" aria-hidden="true">10</span><span class="chapter-node-title">Composite and Other Topologies</span></a></li>
+                                            </ol>
+                                        </li>
+                                        <li class="chapter-stage">
+                                            <div class="chapter-stage-heading">
+                                                <div class="chapter-stage-label"><span>3</span><h4>Quality requirements</h4></div>
+                                                <p>Judge whether the chosen design can meet the service requirements.</p>
+                                            </div>
+                                            <ol class="chapter-stage-topics" start="11">
+                                                <li><a href="#ch1-quality"><span class="chapter-node-number" aria-hidden="true">11</span><span class="chapter-node-title">General Network Quality Requirements</span></a></li>
+                                                <li><a href="#ch1-fixed"><span class="chapter-node-number" aria-hidden="true">12</span><span class="chapter-node-title">Fixed Telephone Network Quality</span></a></li>
+                                                <li><a href="#ch1-mobile"><span class="chapter-node-number" aria-hidden="true">13</span><span class="chapter-node-title">Mobile Network Quality</span></a></li>
+                                                <li><a href="#ch1-data"><span class="chapter-node-number" aria-hidden="true">14</span><span class="chapter-node-title">Computer Network Quality</span></a></li>
+                                                <li><a href="#ch1-availability"><span class="chapter-node-number" aria-hidden="true">15</span><span class="chapter-node-title">Other Quality Requirements</span></a></li>
+                                            </ol>
+                                        </li>
+                                        <li class="chapter-stage">
+                                            <div class="chapter-stage-heading">
+                                                <div class="chapter-stage-label"><span>4</span><h4>Network evolution</h4></div>
+                                                <p>See how new services change the architecture and its trade-offs.</p>
+                                            </div>
+                                            <ol class="chapter-stage-topics" start="16">
+                                                <li><a href="#ch1-evolution"><span class="chapter-node-number" aria-hidden="true">16</span><span class="chapter-node-title">Trends in Network Evolution</span></a></li>
+                                            </ol>
+                                        </li>
+                                    </ol>
+                                </nav>
+                                <details class="chapter-drawer" id="ch1-system" name="chapter-one-topic" open>
+                                    <summary><span>01</span><strong>Concept of a Communication Network</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>A point-to-point system explains how two endpoints exchange information. A communication network solves the bigger problem: how can many users and devices communicate without a dedicated line between every pair? Nodes and transmission links are organized so that multiple sessions can share resources, with signaling and protocols coordinating the exchange.</p>
+                                        <p>Not everything carried by a network is user traffic. Voice, images, and data are user information; signaling or routing messages control how traffic moves; alarms and counters help operators manage the network. To see how the pieces fit together, start with a single connection.</p>
+                                        <h4>Shared Links and Packet Forwarding</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/network.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>Several endpoints share the link between two forwarding nodes.</figcaption>
+                                        </figure>
+                                        <p>Consider two buildings connected by one uplink. Several calls and downloads can travel over that same link rather than using a separate cable for each conversation. In a circuit-switched system, resources are assigned to a connection for its lifetime; in a packet network, packets from different conversations take turns using a link. Sharing saves infrastructure, but excess demand can cause waiting or loss.</p>
+                                        <p>A router does not need a direct link to the receiver. It uses the packet destination and its forwarding information to select an outgoing interface or next hop. Ask which nodes make the forwarding decisions and which links carry the signal; this distinction leads to the next topic on the parts of a communication system.</p>
+                                        <h4>Network, Internet, and the Web</h4>
+                                        <p>A communication network can carry telephone calls, broadcast content, or data. The Internet interconnects independently operated networks using the TCP/IP protocol suite; the Web is an application system that runs on top of it. HTTP is a Web application protocol, not another name for the Internet. A campus network can carry local printing traffic even while its Internet uplink is down.</p>
+                                        <p>A useful abstraction is the graph G(t) = (V(t), E(t)): vertices represent people’s terminals, devices, or communication endpoints, and edges represent available links at time t. The graph describes potential connectivity; protocols, forwarding rules, and resource allocation determine what communication actually takes place. Ordinary best-effort IP does not by itself guarantee a delivery deadline or minimum rate.</p>
+                                        <p>The slides’ historical router and Internet maps illustrate two distinct forms of growth: individual equipment can forward faster as designs move from general-purpose software to specialized hardware, while a network can expand through more interconnected operators and access networks. Rate and geographic reach are separate engineering dimensions. Sharing links and switching reduces the need to dedicate a physical line to every possible pair.</p>
+                                        <p class="chapter-source">Course slides: 6–28.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4">RFC 1812</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-components" name="chapter-one-topic">
+                                    <summary><span>02</span><strong>Components of Communication</strong></summary>
+                                    <div class="chapter-reading">
+                                        <ol class="signal-path" aria-label="Signal path">
+                                            <li>Source</li><li>Transmitter</li><li>Channel</li><li>Receiver</li><li>Destination</li>
+                                        </ol>
+                                        <p>In a single connection, the source produces information. A transmitting converter turns it into a signal suitable for the channel. The signal travels through the channel, where noise and interference may distort it. A receiving converter recovers information and delivers it to the destination.</p>
+                                        <p>In an actual network, terminals provide access, switches and routers forward traffic, and transmission systems carry the signals. Time-, frequency-, and wavelength-division multiplexing let several signals share a physical link. Protocols and signaling tell the equipment how to cooperate; the overall architecture tells us where those functions sit.</p>
+                                        <h4>Multiplexing Is Not Switching</h4>
+                                        <p>Follow a voice sample: a microphone turns sound into an electrical signal; subsequent encoding and modulation prepare the signal for the link. The receiver performs the corresponding demodulation and decoding, then a loudspeaker produces sound. Noise enters the physical transmission process; it is not another destination on the route.</p>
+                                        <p>For example, four digital sources producing 2 Mbit/s each can share a time-division link if it carries at least 8 Mbit/s of payload. The actual line rate must also accommodate any framing overhead. Multiplexing answers how signals share one link; switching answers which outgoing path the traffic takes at a node.</p>
+                                        <h4>Six Elements and Three Equipment Roles</h4>
+                                        <p>The five blocks in the signal path plus the equivalent noise source are the six elements of the course model. The noise source is drawn as an input to the channel, not a sixth block after the destination. In a narrow sense, the channel is the transmission medium; a broader channel model can include parts of the transmit and receive chain, depending on where its boundaries are measured. Wired versus wireless describes the medium; analog versus digital describes the signal or information representation. The diagram shows one direction: bidirectional communication may share a medium using time or frequency separation.</p>
+                                        <p>Terminals handle user input and output, signal conversion, and access protocols. Switching and routing equipment select outgoing paths; supporting software can handle signaling, control, and charging. Transmission systems include optical, copper, and radio equipment: examples in the slides are WDM, SDH/MSTP, PTN, OTN, and PON. MDF, DDF, and ODF are distribution frames used to terminate or cross-connect lines, not switching protocols; Ethernet hubs and bridges are other kinds of interconnection equipment.</p>
+                                        <p>Either endpoint can be a person or a device: a meter sending readings to a server is machine-to-machine communication, while a visual alarm is machine-to-person. Access and trunk links both connect nodes but differ in role: access serves endpoints; trunks aggregate traffic between network nodes.</p>
+                                        <p class="chapter-source">Course slides: 29–54.</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-architecture" name="chapter-one-topic">
+                                    <summary><span>03</span><strong>Overall Network Architecture</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>A campus user first connects through a local network and an access link. Metro and backbone transport networks carry traffic over longer distances. An operator may use an IP bearer network to carry traffic with specific service requirements. The core provides connection control, user management, and bearer services; the service network provides the applications the user actually consumes.</p>
+                                        <p>Operations support and network security run across these parts rather than forming another hop in the user's path. A real network diagram can therefore be read in two ways: by the functions it provides or by the order in which a connection passes through it.</p>
+                                        <h4>Trace a Campus Connection</h4>
+                                        <p>Trace a laptop joining an online class: the laptop and its local Wi-Fi belong to the campus network; the uplink connects the campus to its provider; the provider carries traffic through aggregation and transport to other networks or a data center. The meeting service runs at the application end. The exact boundaries depend on who operates each segment.</p>
+                                        <p>An outage and a service outage do not necessarily occur at the same point. If Wi-Fi works and the laptop can reach other sites but the classroom fails, the application or a path specific to it may be at fault. Management systems can collect alerts throughout the network without sitting in every user-data path.</p>
+                                        <h4>Transport, Bearer, Core, and Operations</h4>
+                                        <p>Access can be wired or wireless, for example PON or WLAN. The course transport diagram distinguishes metro, intra-provincial, and inter-provincial facilities. An IP bearer network can include metro and backbone segments. In operator VPN terminology, CE is Customer Edge and PE is Provider Edge. Synchronization can distribute frequency and, where required, phase or time; it is a support function rather than a user-data hop.</p>
+                                        <p>The slides distinguish circuit-switched (CS), packet-switched (PS), and IMS service-control functions in historical telecom architectures. In GPRS, SGSN serves mobile users and GGSN provides a gateway to external packet networks. In LTE SAE/EPC, MME handles mobility and session-control signaling, while S-GW and P-GW handle user traffic and gateway functions. These examples illustrate control and forwarding roles; they are not required modules in every later network. OSS, BSS, and MSS support operations, business such as billing, and enterprise management respectively; security spans the system.</p>
+                                        <h4>Softswitch: Separate Call Control from Media</h4>
+                                        <p>An application server provides service logic; a softswitch handles call control while the packet network transports traffic. A signaling gateway interconnects signaling systems. Access media gateways adapt access-side media, while trunk media gateways interconnect trunks and convert media when needed. Integrated access equipment aggregates services such as voice, data, and video. Separating these functions explains how a packet network can interwork with a legacy telephone network.</p>
+                                        <p class="chapter-source">Course slides: 44–51, 55–63.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.rfc-editor.org/rfc/rfc4364.html#section-1.2">RFC 4364</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-vertical" name="chapter-one-topic">
+                                    <summary><span>04</span><strong>Vertical Description: By Function</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>The vertical description separates services, control and bearer functions, and physical transport. The transport network supplies transmission infrastructure; the core uses that infrastructure to manage connections and carry services; the service network presents applications to users. Support systems monitor and manage operation across all three.</p>
+                                        <p>For example, delivering a call requires a service, connection-control functions, and transmission facilities. These are functional levels of an operator network; they are not a one-to-one mapping to the seven OSI protocol layers. To locate the same functions along a concrete connection, use the horizontal view.</p>
+                                        <h4>Separate Service, Control, and Transport</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/layers.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>Services depend on core functions and transport; operations support spans all three levels.</figcaption>
+                                        </figure>
+                                        <p>In a voice service, dialing and ringing are visible to the user; call setup and teardown require the network to make control decisions; the media still needs transmission infrastructure. A call can be signaled successfully while its media path is impaired. Treat that as two observations instead of assuming that successful setup proves good audio.</p>
+                                        <p>The same physical fiber may support several services. Conversely, a service may continue after the transport network selects a backup route. The vertical view explains these dependencies; it is not a drawing of the order in which a particular cable or device is encountered.</p>
+                                        <h4>A Transport Network Is Not the Transport Layer</h4>
+                                        <p>In the course diagrams, physical transport and the IP bearer above it can share infrastructure across many service networks. A fiber cut at the transport level can affect otherwise independent services. Conversely, a fault in a single service controller may leave the shared bearer working. The OSI transport layer refers instead to communication functions between protocol endpoints, such as those provided by TCP.</p>
+                                        <p class="chapter-source">Course slides: 64–66, 69–70.</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-horizontal" name="chapter-one-topic">
+                                    <summary><span>05</span><strong>Horizontal Description: Along the Connection</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>Follow the connection from the customer premises network (CPN), through the access network, to the core. The user-network interface (UNI) marks the customer-facing boundary; the service-node interface (SNI) marks the boundary on the service-node side. The access network between them is commonly called the last mile.</p>
+                                        <p>A campus LAN and an operator backbone differ in scope as well as in function. LAN, MAN, and WAN describe geographic scope; wireless and wired describe the medium. Neither classification tells us how individual nodes are connected. That is what topology describes.</p>
+                                        <h4>Recognize the Interfaces</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/access.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>The access network lies between the UNI at the customer side and the SNI at the service-node side.</figcaption>
+                                        </figure>
+                                        <p>In a fixed-access example, an optical network terminal at the premises connects through a distribution network to an operator optical line terminal. A passive optical splitter can let multiple premises share part of the fiber plant. This example shows how the access segment joins customer-side equipment to operator-side service infrastructure; the precise interface location depends on the deployment.</p>
+                                        <p>An access network can use different internal topologies. The label access tells us its role in the end-to-end connection; a topology such as a tree tells us how its nodes and links are arranged.</p>
+                                        <h4>One Network, Several Classifications</h4>
+                                        <p>Networks can be classified by service (telephone, data, or broadcast), medium (wired or wireless), signal form (analog or digital), and geographic scope (LAN, MAN, or WAN). They can also be described by who can use them (public or private), whether they support mobile users (fixed or mobile), and their network role (access, core, transport, or support). These are independent axes: a campus WLAN can be both a private LAN and a wireless access network.</p>
+                                        <p>A customer premises network can be as small as a home phone and its wiring or as large as an enterprise campus. Local, long-distance, and international are another way to describe service scope, especially for traditional telephony. Use Core Network for the core in this context.</p>
+                                        <p class="chapter-source">Course slides: 67–73.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network">ITU-T L.250</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-topology" name="chapter-one-topic">
+                                    <summary><span>06</span><strong>Basic Topology: Full Mesh</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>In a full mesh, each pair of nodes has one direct bidirectional link. N nodes have N(N − 1)/2 distinct pairs, so six nodes need 15 links. With at least three nodes and forwarding available, a single failed link can be bypassed through another node.</p>
+                                        <p>The benefit is path diversity; the cost is rapidly increasing cabling, equipment ports, and maintenance. If most nodes only need to communicate with a central service point, a star can greatly reduce the number of links.</p>
+                                        <h4>Count Links and Check Fault Domains</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/mesh.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>Full mesh: every pair of nodes is directly connected.</figcaption>
+                                        </figure>
+                                        <p>Each node has N − 1 neighbors, but summing over all nodes counts each link twice. Dividing by two gives the full-mesh formula. At 10 nodes, the count is 45 links, and adding the eleventh needs 10 more. The marginal cost grows with the network.</p>
+                                        <p>Physical redundancy is only useful if alternate paths can actually carry traffic. Two logical links routed through the same conduit may fail together. A full mesh is most attractive for a small set of important nodes, or as part of a larger hybrid topology.</p>
+                                        <h4>Check What the Link Count Assumes</h4>
+                                        <p>The formula counts one undirected link for each distinct node pair. It does not count ports, cable length, or capacity. For example, N nodes need N(N − 1) link endpoints if each pair uses dedicated ports. A graph with missing direct links may still be connected and resilient, but it is a partial mesh, not a full mesh.</p>
+                                        <p class="chapter-source">Course slides: 74–81.</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-star" name="chapter-one-topic">
+                                    <summary><span>07</span><strong>Basic Topology: Star</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>A star links each peripheral node to one hub. N nodes including the hub need N − 1 links. For six buildings with one acting as the hub, that is five links instead of the 15 used by a full mesh.</p>
+                                        <p>A peripheral link failure normally isolates only its own endpoint. A hub failure, however, cuts communication between peripheral nodes, and high traffic can overload that hub. A ring is one alternative when a single central point is undesirable.</p>
+                                        <h4>Separate Edge Faults from Hub Faults</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/star.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>Star: edge nodes connect through one central node.</figcaption>
+                                        </figure>
+                                        <p>For a campus building with five access segments, a failed branch normally affects only the users on that branch. If the central switch loses power, all branches that rely on it lose service. Although the cabling is simple, the hub, its power supply, and its uplink must be sized for aggregated traffic.</p>
+                                        <p>Dual hubs or a backup uplink can reduce this single-point risk. That improves fault tolerance at the cost of extra links and coordination. Once these links exist, the design is no longer a pure single-hub star.</p>
+                                        <h4>Active Hub Versus Passive Branching</h4>
+                                        <p>A switched Ethernet star has an active switch at the center. In infrastructure Wi-Fi, stations normally use an access point for access. An optical access network can also branch from an OLT through a passive splitter to several ONUs. This is a point-to-multipoint star or tree arrangement, but the splitter distributes optical power rather than forwarding packets as a switch would.</p>
+                                        <p class="chapter-source">Course slides: 82–85.</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-ring" name="chapter-one-topic">
+                                    <summary><span>08</span><strong>Basic Topology: Ring</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>A ring connects each node to its two neighbors. Closing the last link distinguishes a ring from a line. A protected bidirectional ring can reroute traffic around a single break, whereas a line can be split into two parts.</p>
+                                        <p>A ring uses far fewer links than a full mesh, but some routes must traverse more intermediate nodes. Its resilience depends on the forwarding and protection mechanisms, not only on the diagram.</p>
+                                        <h4>A Loop Needs a Protection Mechanism</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/ring.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>Protected ring: a single break leaves a possible route around the other side.</figcaption>
+                                        </figure>
+                                        <p>In an ideal five-node ring there are five links. Breaking one leaves a connected chain, but that alone does not guarantee service restoration: forwarding must change to use the remaining direction. The alternate path can also be longer and face a different bottleneck.</p>
+                                        <p>Ethernet ring protection is one engineering example. It normally blocks a ring path to prevent a forwarding loop and reconfigures the ring after a failure. Seeing a ring on a diagram is therefore not enough to infer its recovery behavior.</p>
+                                        <h4>Compare a Chain, a Ring, and Its Protection</h4>
+                                        <p>A simple closed ring with N ≥ 3 nodes uses N links, one more than a chain with the same nodes. Ring layouts have been used in SDH transport and in Ethernet. Their restoration depends on the type of protection, the available capacity on the alternate path, and how many faults occur. Do not infer a recovery time from the topology alone.</p>
+                                        <p class="chapter-source">Course slides: 86–90.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.itu.int/rec/T-REC-G.8032-202003-I/en">ITU-T G.8032</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-bus" name="chapter-one-topic">
+                                    <summary><span>09</span><strong>Basic Topology: Bus</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>In a bus network, many nodes attach to one common transmission medium. Adding a node is simpler than wiring it to every other node. Because the medium is shared, an access mechanism is needed to coordinate transmissions.</p>
+                                        <p>When many nodes contend at once, waiting and collisions can increase delay or reduce useful throughput, depending on the protocol. A fault on the shared medium can disrupt many nodes. This shows that a topology and its access protocol must be evaluated together.</p>
+                                        <h4>Understand the Shared Medium</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/bus.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>Bus: taps connect stations to one common medium with two ends.</figcaption>
+                                        </figure>
+                                        <p>In a classic coaxial Ethernet bus, the signal from one station propagates along the shared cable. Other stations can observe the frame, but normally only the addressed station accepts an ordinary unicast frame. Termination at both ends reduces signal reflections in this classic arrangement.</p>
+                                        <p>When stations share the medium in half-duplex mode, CSMA/CD detects collisions and stations back off before retrying. This is different from modern full-duplex switched links, which do not share a collision domain in the same way. A historical bus diagram should not be applied to all Ethernet networks.</p>
+                                        <h4>Check the Size of the Shared Fault Domain</h4>
+                                        <p>A bus is economical where many nearby stations can share one medium, but its usable length and station count depend on the physical system. Disconnecting one station’s tap need not affect the others; breaking or improperly terminating the backbone is different. The short path in a bus diagram does not eliminate contention for airtime or cable access.</p>
+                                        <p class="chapter-source">Course slides: 91–94.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.ieee802.org/3/maint/email/msg00511.html">IEEE 802.3 Working Group</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-composite" name="chapter-one-topic">
+                                    <summary><span>10</span><strong>Composite and Other Topologies</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>A tree extends a star into several levels and is convenient for hierarchical access, but a failure near the root may disconnect an entire branch. A composite design can use stars at the edge and link aggregation centers in a partial mesh. A grid keeps selected bypass routes without paying for a direct link between every pair.</p>
+                                        <p>Cellular organization divides the service area into cells so radio resources can be reused where interference permits. Different layouts therefore solve different problems: cabling and aggregation, failure recovery, or area coverage and capacity. To choose among them, first specify the quality the service needs.</p>
+                                        <h4>Choose Different Topologies at Different Levels</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/hybrid.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>Hybrid example: star access branches connect to a backbone with alternate paths.</figcaption>
+                                        </figure>
+                                        <p>A campus can use star or tree wiring inside buildings, then connect building distribution nodes via a ring or partial mesh. The local wiring stays simple; backbone links provide alternative routes for traffic between buildings. A regional fiber access design may also combine point-to-multipoint access with ring structures elsewhere.</p>
+                                        <p>Before choosing a design, mark failure domains, expected traffic, and coverage needs. If all building uplinks still pass through one device or conduit, the hybrid drawing may look redundant while the actual service still has a single point of failure.</p>
+                                        <h4>Tree, Grid, and Cellular Layouts Solve Different Problems</h4>
+                                        <p>A tree aggregates traffic through parent nodes and may be easy to extend, but branches share the capacity and failure risk of upstream links. The grid example in the slides keeps selected alternative routes rather than wiring every pair. In a cellular network, frequency reuse can raise area capacity, but nearby transmissions can interfere; the regular hexagons in diagrams represent a planning model, not actual coverage boundaries.</p>
+                                        <p>The slides use Zigbee to illustrate hierarchical and hybrid layouts, and clock distribution as another use of a tree. More relay stages can add delay, but suitability for real-time traffic depends on the complete delay and loss budget, not the number of layers alone.</p>
+                                        <p class="chapter-source">Course slides: 95–104.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network">ITU-T L.250</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-quality" name="chapter-one-topic">
+                                    <summary><span>11</span><strong>General Network Quality Requirements</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>A network should let users reach the users or services they need without excessive setup delay, deliver a usable rate and consistent quality, and remain reliable and economical. Coverage matters even when equipment capacity is sufficient: a user in a tunnel or a building may be unable to reach the network at all.</p>
+                                        <p>The design choices made earlier affect those outcomes. Insufficient capacity can increase blocking and queueing, while poorly chosen topology can force extra hops or remove alternate routes. Macro cells, smaller cells, and distributed antenna systems address different coverage needs. The next three topics compare how fixed, mobile, and data networks measure quality.</p>
+                                        <h4>Start from the Service, Then Choose Metrics</h4>
+                                        <p>A live voice class and a background file download can use the same link but tolerate different impairments. The class is sensitive to delayed or irregular arrivals; the download can wait and retry but benefits from higher sustained throughput. A single speed-test number cannot characterize both.</p>
+                                        <p>Use the service demand to define measurement points and conditions: which endpoints, what time of day, what offered load, and whether the user is stationary or moving. For example, stable outdoor throughput cannot establish that an indoor route has continuous coverage. Keep coverage, capacity, and delivery quality as separate checks.</p>
+                                        <h4>Turn the Four Requirements into Design Checks</h4>
+                                        <p>Check reachability and setup time; rate and consistency; reliability and total cost; and continuous coverage. Consistency is a design objective within the intended service area, not a claim that distance and propagation have no effect. Total cost includes equipment, construction, operation, and maintenance; redundancy that improves reliability has a cost.</p>
+                                        <p>Macro cells serve wide areas but may not penetrate deep indoors. Micro cells cover smaller areas and can absorb local traffic. A distributed antenna system carries radio signals from signal sources to several coverage points, suitable for complex buildings or tunnels. For road and railway corridors, check coverage and continuity along the route, not just at isolated measurement points.</p>
+                                        <p class="chapter-source">Course slides: 106–112.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.itu.int/rec/T-REC-G.1000-200111-I">ITU-T G.1000</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-fixed" name="chapter-one-topic">
+                                    <summary><span>12</span><strong>Fixed Telephone Network Quality</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>Separate call setup from the quality of the conversation. Call loss and setup delay describe whether the connection can be established promptly. Once it is established, loudness, intelligibility, and fidelity describe the received speech.</p>
+                                        <p>A subscriber who cannot get through at busy times has a different problem from one whose call connects promptly but sounds muffled. Do not use the second symptom as evidence of call blocking.</p>
+                                        <h4>Interpret a Call Record</h4>
+                                        <p>Suppose 100 attempts are offered to a test line group, and 5 cannot be connected because no circuit is available. The observed blocking proportion for this test is 5%. If a call rings but the called party does not answer, do not count that as the same kind of network blocking.</p>
+                                        <p>After the call connects, network indicators and listening tests answer different questions. Setup timing and connection results describe the call process; listening tests assess perceived quality. Record the reason for a failed attempt rather than lumping busy users, unavailable circuits, and poor speech into one metric.</p>
+                                        <h4>Connection Quality and Speech Quality</h4>
+                                        <p>Record call loss, equipment or service faults, and connection delay separately. Loudness is how strong the received speech sounds; intelligibility is how readily words can be understood; fidelity is how well the original voice characteristics are preserved. A loud call may still be unintelligible, so listening quality cannot be inferred from loudness alone.</p>
+                                        <p class="chapter-source">Course slides: 113–115.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.itu.int/rec/T-REC-E.425">ITU-T E.425</a> · <a href="https://www.itu.int/rec/T-REC-P.800">ITU-T P.800</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-mobile" name="chapter-one-topic">
+                                    <summary><span>13</span><strong>Mobile Network Quality</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>Access success describes getting connected; dropped-call rate describes unexpected interruption after connection; handover success describes maintaining service while moving between cells. High access success does not rule out drops during movement. The mean opinion score (MOS) captures perceived voice quality rather than connection success.</p>
+                                        <p>Radio resource utilization compares carried traffic with the available traffic capacity. Signal fading, interference, and the load in neighboring cells can affect mobility performance. At the transmission level, symbol error rate and bit error rate count errors over transmitted symbols and bits respectively; neither is a dropped-call rate.</p>
+                                        <h4>Access, Retention, and Mobility Are Different</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/handover.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>Illustrative handover: a moving terminal transfers service between two cells.</figcaption>
+                                        </figure>
+                                        <p>For a trip across two cells, there are at least three events: establishing service in the first cell, maintaining it while in that cell, and transferring it to the next cell. Mobility procedures prepare and execute the transfer. A failed transfer can interrupt service even if the initial radio access worked.</p>
+                                        <p>In an illustrative sample, 98 successful access attempts out of 100 give a 98% access success rate. If 2 of 20 attempted handovers fail, the handover success rate is 90%, not 98%. Keep denominators explicit and look at each cell rather than relying only on a network-wide average.</p>
+                                        <h4>Interpret Counters by Radio Technology</h4>
+                                        <p>GSM measures access through signaling-channel (SDCCH) and traffic-channel (TCH) assignment; WCDMA measures RRC connection and RAB setup; LTE measures RRC connection and E-RAB setup. Use the defined attempt and success counters for each stage. An abnormal release from rapid fading, co-channel or adjacent-channel interference, or failed handover counts toward retention rather than initial access. Handover diagnosis also checks equipment, neighbor configuration, load, and radio conditions. The slides’ worst-cell example uses traffic per channel (0.12 Erl), dropped calls (3%), and TCH blocking (5%); these are example screening thresholds, not universal requirements.</p>
+                                        <p>In the classic listening-quality test, MOS averages five-point ratings from 1 (bad) to 5 (excellent). State the test method with the result rather than treating the slides’ satisfaction bands as universal. SER divides erroneous symbols by tested symbols; BER divides erroneous bits by tested bits. A symbol may represent several bits, so the two fractions are not interchangeable; neither has one universal acceptance threshold.</p>
+                                        <h4>Advanced: End-to-End Reliability Budget</h4>
+                                        <p>Define failure E as a specified packet not being delivered within its deadline. If E is covered by the modeled failure events Eᵢ, the union bound gives P(E) ≤ ΣP(Eᵢ), with no independence assumption. For a target of 99.999% delivery, the total failure budget is 10⁻⁵; an illustrative allocation is (3 + 3 + 2 + 2) × 10⁻⁶ across physical, link, routing, and application factors. Count residual failure modes consistently: a recoverable first-attempt error is not, by itself, final failure.</p>
+                                        <p>Physical layer: in the ideal single-branch quasi-static Rayleigh model, instantaneous SNR is exponential with mean γ̄ (linear units). A spectral efficiency R in bit/s/Hz gives β = 2ᴿ − 1. Outage is 1 − exp(−β/γ̄), so outage ≤ ε requires γ̄ ≥ β/[−ln(1 − ε)] ≈ β/ε for small ε. Outage compares the instantaneous channel limit with the target rate; it is not the measured packet error rate of a finite code.</p>
+                                        <p>Diversity: with M independent equal-mean Rayleigh branches and ideal maximal-ratio combining, let x = β/γ̄. Exact outage is 1 − exp(−x) Σₖ₌₀ᴹ⁻¹ xᵏ/k!, with high-SNR leading term xᴹ/M!. For β = 3 and γ̄ = 10, M = 6 gives about 1.0125 × 10⁻⁶ by the approximation, so the approximation cannot certify the 10⁻⁶ target. The exact outage is about 7.835 × 10⁻⁷ for M = 6 versus 1.579 × 10⁻⁵ for M = 5: six branches are sufficient in this model. Spatial, time, and frequency diversity require suitably distinct fading conditions.</p>
+                                        <p>Link and routing: with identical independent per-attempt error probability p, an initial attempt and at most r retries fail together with probability p^(r+1). For p = 10⁻³ and r = 3 the toy result is 10⁻¹². Correlated errors or HARQ combining require conditional failure probabilities, and retries must fit the deadline. With duplicated traffic, both paths must fail: the joint probability equals p₁p₂ only under independence and is always at most min(p₁, p₂). Shared power, fiber, or radio interference can defeat apparent redundancy.</p>
+                                        <p>Delay tails: for nonnegative delay D and deadline d₀ &gt; 0, Markov gives P(D &gt; d₀) ≤ E[D]/d₀. If the exponential moment exists, Chernoff gives P(D &gt; d₀) ≤ exp(−θd₀) E[exp(θD)] for θ &gt; 0. Traffic admission, burst limits, and service curves can be modeled with network calculus; no delay guarantee follows without assumptions about arrival and service. End-to-end union bounds add covered failure risks rather than multiplying unrelated layer budgets.</p>
+                                        <p class="chapter-source">Course slides: 116–123.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://portal.3gpp.org/DesktopModules/CRs/CrDetails.aspx?CrId=480109">3GPP TS 38.300 handover context</a> · <a href="https://www.itu.int/rec/T-REC-P.800">ITU-T P.800</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-data" name="chapter-one-topic">
+                                    <summary><span>14</span><strong>Computer Network Quality</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>Channel capacity is an upper limit under the assumed channel conditions; throughput is the observed delivery rate. End-to-end delay includes transmission, propagation, processing, and queueing. Sending L bits onto a link at R bits per second takes L/R seconds, while propagation depends on distance and signal speed.</p>
+                                        <p>Jitter is variation in delay, not the same as a large average delay. In a campus online class, good throughput can coexist with uneven audio. If 1,000 packets are sent and 990 arrive within the observation window, measured loss is 1%; that number does not tell us whether the 990 arrivals were evenly spaced.</p>
+                                        <h4>Work Through a Delay Budget</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/delay.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>The illustrated 10 ms budget combines transmission, propagation, processing, and queueing.</figcaption>
+                                        </figure>
+                                        <p>An illustrative 1,200-byte packet on a 12 Mbit/s link takes 0.8 ms to transmit. If propagation, processing, and queueing take 5 ms, 0.2 ms, and 4 ms respectively, the four components sum to 10 ms for this example. Upgrading the link rate helps the transmission term; it does not directly change path length or propagation speed.</p>
+                                        <p>For delay variation, RFC 3393 defines a metric based on the difference between one-way delays of selected packets. Packets with delays of 10 and 14 ms differ by 4 ms even if both arrive. To compare measurements, keep the endpoints, packet selection, and observation conditions consistent.</p>
+                                        <h4>Bandwidth, Throughput, and Measurement Scope</h4>
+                                        <p>Channel capacity is the maximum reliably achievable information rate under a channel model and input constraints. For a discrete memoryless channel it is obtained by maximizing mutual information over allowed input distributions, measured in bits per channel use; conversion to bit/s requires a channel-use rate. Spectral bandwidth is measured in hertz. In networking, link bandwidth often means nominal bit rate; measured throughput is delivered bits per unit time at a specified layer; goodput counts application payload, excluding protocol overhead and duplicate retransmissions. Broadband benchmarks in the slides are historical examples and change with time and jurisdiction.</p>
+                                        <p>Compute packet loss as the number of unmatched sent packets divided by the number sent, using a defined endpoint pair and observation window. Do not count a duplicate as a new success, and specify how late arrivals are treated. For a multi-hop store-and-forward path, the basic delay budget sums the terms encountered along the path. Higher link rate reduces serialization time but does not shorten propagation.</p>
+                                        <p>Application tolerance depends on the service and its measurement method, not a universal delay threshold. Long delay can make an existing echo more disruptive; delay does not itself generate echo. A jitter buffer can smooth uneven arrivals at the cost of extra playout delay. On a non-preemptive link, a voice packet may have to wait for a large packet already being sent even if voice has higher queue priority.</p>
+                                        <p class="chapter-source">Course slides: 124–129.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.rfc-editor.org/rfc/rfc3393">RFC 3393</a> · <a href="https://www.itu.int/rec/T-REC-Y.1540">ITU-T Y.1540</a> · <a href="https://www.rfc-editor.org/info/rfc5136/">RFC 5136</a> · <a href="https://www.itu.int/rec/T-REC-G.114">ITU-T G.114</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-availability" name="chapter-one-topic">
+                                    <summary><span>15</span><strong>Other Quality Requirements</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>Stable service depends on how often equipment fails and how quickly it recovers. For a repairable system alternating between operation and repair, long-run availability is A = MTBF / (MTBF + MTTR). MTBF is the mean operating time between failures; MTTR is the mean time to restore service.</p>
+                                        <p>With an MTBF of 990 hours and an MTTR of 10 hours, availability is 99%. If MTTR falls to 5 hours with the same MTBF, it is about 99.5%. Improving recovery can therefore improve availability even if faults occur just as frequently per hour of operation.</p>
+                                        <h4>Distinguish Availability from Failure-Free Operation</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="images/course-ch1/availability.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>An illustrative timeline alternates between operating intervals and repair intervals.</figcaption>
+                                        </figure>
+                                        <p>Reliability concerns completing a mission without failure over a specified interval; availability is the fraction of time a repairable system can provide the required service. A system can fail relatively often yet recover quickly. High availability alone does not prove that an uninterrupted operation will last for a given duration.</p>
+                                        <p>The complementary unavailable fraction is U = 1 − A under the same operating-and-repair model. In practice, define what counts as a service outage and what ends it. Restoring equipment power is not necessarily the same as restoring end-to-end service.</p>
+                                        <h4>Failure and Repair Rates Have Time Units</h4>
+                                        <p>Failure rate λ(t) is the conditional rate of failure near time t given survival up to t, with units such as per hour; it is not a probability. When operating time is exponentially distributed with constant failure rate λ, its mean is 1/λ. For a nonrepairable component this first-failure mean is MTTF. If repair duration is exponential with constant rate μ, MTTR = 1/μ. These reciprocals do not describe arbitrary time-varying rates.</p>
+                                        <p>The stated availability formula uses MTBF to mean mean uptime in an alternating uptime and downtime model with well-defined finite cycle averages. In that model, U = MTTR/(MTBF + MTTR). Neither quantity is the probability that an individual packet reaches its deadline; the unit of observation is service time, not packets.</p>
+                                        <p class="chapter-source">Course slides: 130–132.</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-evolution" name="chapter-one-topic">
+                                    <summary><span>16</span><strong>Trends in Network Evolution</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>Traditional fixed telephone, broadcast television, and data networks grew around different services. Packet transport made it possible for voice, data, and video to share IP infrastructure. The next-generation network (NGN) model separates service functions from the underlying transport so a service can be delivered over different access technologies.</p>
+                                        <p>Mobile Internet brings services to moving users. Ad hoc networks and wireless sensor networks show how devices can cooperate without fixed infrastructure or report observations through intermediate nodes. IoT and vehicle networking extend connectivity to sensors, controllers, and vehicles. Network evolution therefore involves convergence, management, security, and service quality as well as higher rates.</p>
+                                        <h4>Follow the Problems That Stay the Same</h4>
+                                        <p>The slides use the NGN model to explain convergence rather than to claim that every modern network has one identical architecture. Packet transport can be shared, while service control and existing network interworking still need their own functions. Different access methods can lead into a common service without becoming the same link technology.</p>
+                                        <p>A moving terminal, a battery-powered sensor, and a home video stream place different demands on access, capacity, delay, and management. The first chapter therefore closes where network planning begins: decide which nodes and links are needed, what resources they share, and which metrics will show whether the design works.</p>
+                                        <h4>From Separate Service Networks to Convergence</h4>
+                                        <p>A traditional fixed telephone network includes local, long-distance, and international segments. Mobile communication includes terrestrial cellular and satellite systems, as well as historical cordless telephone and paging services. It must address mobility, varying propagation, interference, and spectrum efficiency. Broadcast television distributes content widely; interactive services on a cable network require a return path in addition to the broadcast path. The Internet interconnects networks using TCP/IP and packet forwarding; the OSI model is a reference framework, not the Internet protocol suite.</p>
+                                        <p>Mobile Internet comprises terminals, software platforms, and applications such as video, location services, commerce, and payments. The slides also discuss ad hoc, wireless sensor, wireless mesh, and hybrid networks: ad hoc nodes can organize without fixed infrastructure; sensors can report via one hop or several; mesh nodes relay traffic; a hybrid can combine direct access and relaying. ICN (Information-Centric Networking) explores networking around named information; NDN (Named Data Networking) is one architecture in this family.</p>
+                                        <p>IoT connects people, sensors, controllers, and machines for data collection, coordination, and control. The slides’ last-100-meters example illustrates dense local device access, not a distance limit. Vehicle networking spans in-vehicle networks as well as links from vehicles to other vehicles, roadside infrastructure, and network services. C-V2X is an example of vehicular connectivity technology, not a synonym for all vehicle networking.</p>
+                                        <h4>NGN and Ubiquitous Networks</h4>
+                                        <p>The NGN model describes packet-based delivery, service and transport separation, QoS-capable broadband transport, choice of providers, and generalized mobility. The softswitch example separates the application, call controller, and media gateways. Open interfaces and interworking gateways enable diverse terminals and access technologies and connect legacy PSTN and public land mobile networks (PLMN) where needed.</p>
+                                        <p>Ubiquitous networking is a design vision: heterogeneous access and bearer integration, spectrum sharing, context awareness, integrated data and service management, and large-scale information processing. Its six development themes in the slides are interworking and convergence, intelligent management, security, service diversification, personalization, and higher transmission rates. Fiber access and optical switching raise wired capacity; wider usable spectrum and multi-antenna techniques can raise wireless capacity. These are technical directions, not guarantees of rate, reach, or security.</p>
+                                        <p class="chapter-source">Course slides: 133–150.</p>
+                                        <p class="chapter-source">Further reading: <a href="https://www.itu.int/osg/csd/wtpf/wtpf2009/ngn.html">ITU-T Y.2001 overview</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-review" name="chapter-one-topic">
+                                    <summary><span aria-hidden="true">+</span><strong>Examples and review</strong></summary>
+                                    <div class="chapter-reading">
+                                        <aside class="chapter-example">
+                                            <h4>Worked Example: A Campus Online Class</h4>
+                                            <p>Traffic travels from a laptop through campus Wi-Fi and switches to the Internet and the conferencing service. A speed test can show good throughput while speech still cuts out: packets may arrive at uneven intervals or be lost. Measuring delay, jitter, and loss together helps distinguish timing and delivery problems from a simple lack of bandwidth.</p>
+                                            <p>For example, if 1,000 packets are sent and 990 arrive within the observation window, the measured loss is (1,000 − 990)/1,000 = 1% for that test. The loss measurement alone says nothing about the arrival intervals of the other 990 packets.</p>
+                                        </aside>
+                                        <h4>Check Your Understanding</h4>
+                                        <ol class="chapter-review">
+                                            <li>What different questions do the vertical and horizontal views answer when describing a campus network?</li>
+                                            <li>Six buildings can be interconnected in a full mesh or through one building as a star hub. How many links are required, and what happens after one link fails?</li>
+                                            <li>Two systems have an MTBF of 990 hours. One takes 10 hours to repair on average, and the other takes 5. Which is more available?</li>
+                                        </ol>
+                                        <details class="chapter-answers">
+                                            <summary>Reference Answers</summary>
+                                            <ol class="chapter-review">
+                                                <li>The vertical view assigns functions to service, core, and transport networks; the horizontal view traces the connection from customer premises through access to the core.</li>
+                                                <li>The mesh uses 15 links and remains connected after any single link fails. The star uses 5 links and loses the peripheral building on the failed link. If the hub fails, the remaining peripheral buildings lose connectivity with one another.</li>
+                                                <li>The first has 99% availability. The second has 990/(990 + 5), or about 99.5%, because it recovers faster.</li>
+                                            </ol>
+                                        </details>
+                                        <h4>Chapter Assignment from the Slides</h4>
+                                        <p>The slides suggest a short paper of around 3,000 Chinese characters on a communications-network topic, such as 5G, IoT, AI in communication networks, or an introduction to 6G. The assignment calls for A4 format, a Chinese abstract, an English abstract, the main text, a conclusion, and references. Cite sources and write independently.</p>
+                                        <p>For journal articles, record authors, title, journal, volume and issue, year, and pages. For books, give authors, title, publisher, and year. For theses, give author, title, institution, and year. For conference papers, give authors, title, conference, year, and location as shown in the slides.</p>
+                                        <p class="chapter-source">Course slides: 150–151.</p>
+                                    </div>
+                                </details>
+                                <nav class="chapter-pager" aria-label="Chapter 1 study path" hidden>
+                                    <a class="chapter-previous" href="#ch1-map"><span>Previous Topic</span><strong></strong></a>
+                                    <a class="chapter-map-return" href="#ch1-map">Back to Knowledge Map</a>
+                                    <a class="chapter-next" href="#ch1-map"><span>Next Topic</span><strong></strong></a>
+                                </nav>
+                            </div>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary><span>02</span><strong>Network Planning and Design</strong></summary>
+                            <p>Model a network as a graph and use the model to choose links, routes, and traffic allocations.</p>
+                            <ul>
+                                <li>Graph representation, connectivity and cut sets; spanning trees and the Kruskal and Prim algorithms.</li>
+                                <li>Dijkstra and Floyd shortest paths, and the K-th shortest path problem.</li>
+                                <li>Maximum flow by labeling, the max-flow min-cut theorem, and minimum-cost flow for traffic allocation.</li>
+                                <li>Reliability of series, parallel, and composite systems; engineering reliability measures.</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary><span>03</span><strong>Queueing Theory and Its Applications</strong></summary>
+                            <p>Relate the offered load and available capacity to delay, blocking, and throughput.</p>
+                            <ul>
+                                <li>Arrival and service processes, Poisson arrivals, birth-death models, and performance measures.</li>
+                                <li>Compare M/M/1, M/M/m(n), and M/M/m(m) systems by waiting time and blocking probability.</li>
+                                <li>Offered traffic, grade of service, Erlang B and Erlang C, cellular call handling, and ways to improve resource utilization.</li>
+                                <li>Random access: pure and slotted ALOHA, carrier sensing (CSMA), and throughput under contention.</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary><span>04</span><strong>Core Networks</strong></summary>
+                            <p>Distinguish connection control from traffic transport, then trace how services cross the circuit, packet, and IMS domains.</p>
+                            <ul>
+                                <li>Core network architecture, signaling, protocol layering, and the OSI reference model.</li>
+                                <li>Circuit switching and softswitching; packet switching, routers, and all-IP evolution.</li>
+                                <li>IMS architecture and session control, including an IMS-to-PSTN call example.</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary><span>+</span><strong>Broadband Access Networks</strong><small>Supplement</small></summary>
+                            <p>Compare how wireless, optical, and IP-based access carry traffic from the edge toward the core.</p>
+                            <ul>
+                                <li>Telecom and IP access networks: roles, classifications, and topologies.</li>
+                                <li>WLAN architecture and standards; fiber access topologies, PON, GPON, and AON.</li>
+                                <li>IP RAN transport, including PTN, MPLS, equipment architecture, and deployment examples.</li>
+                            </ul>
+                        </details>
+                    </li>
+                </ol>
+            </section>
+            <section>
+                <h2>Textbook</h2>
+                <p>Wenxiao Shi et al., <cite>Communication Network Theory and Applications</cite>, 2nd edition, Publishing House of Electronics Industry, 2018.</p>
+            </section>
+            <section>
+                <h2>Teaching Record</h2>
+                <p>Mar. 2024 - Jul. 2024, Sep. 2024 - Jan. 2025</p>
+            </section>
+        </article>
+    </main>
+    <script src="course-chapter.js" defer></script>
+</body>
+</html>

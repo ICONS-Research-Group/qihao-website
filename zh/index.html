@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李启豪的个人主页</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --background-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-background: #ffffff;
+            --sidebar-color: #1e293b;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .sidebar {
+            background: var(--sidebar-color);
+            color: #fff;
+            width: var(--sidebar-width);
+            padding: 1.25rem;
+            position: fixed;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 0.7rem 0.9rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .sidebar nav a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 1.5rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .avatar {
+            width: 200px;
+            height: 260px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 4px solid var(--card-background);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .avatar:hover {
+            transform: scale(1.02);
+        }
+
+        .about-container {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .card {
+            background: var(--card-background);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin: 1.5rem 0;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            margin: 1rem 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .fancy-card {
+            background: var(--card-background);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .fancy-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .fancy-card-content {
+            padding: 1.5rem;
+        }
+
+        .fancy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .publication-item {
+            padding: 0.5rem 0.75rem;
+            border-left: 2px solid var(--primary-color);
+            margin: 0.5rem 0;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 0 6px 6px 0;
+            transition: var(--transition);
+        }
+
+        .publication-item:hover {
+            transform: translateX(5px);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .publication-item h3 {
+            font-size: 1.1rem;
+            margin: 0 0 0.3rem 0 !important;
+            color: var(--primary-color);
+        }
+
+        .publication-item p {
+            font-size: 0.9rem;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .publication-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .publication-category {
+            margin-bottom: 0.75rem;
+        }
+
+        .publication-category-title {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .pub-authors {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 0.2rem;
+        }
+
+        .pub-venue {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--primary-color);
+        }
+
+        .pub-year {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            margin-right: 0.3rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 0 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            min-width: 0;
+            padding: 0.85rem 0;
+            color: var(--text-color);
+            text-decoration: none;
+            grid-column: 2;
+            border-left: 0;
+        }
+
+        .contact-item:first-child {
+            grid-column: 1;
+            grid-row: 1 / 3;
+        }
+
+        .contact-item:last-child {
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .contact-item > i {
+            display: grid;
+            place-items: center;
+            flex: 0 0 32px;
+            width: 32px;
+            height: 32px;
+            background: #f0fdfa;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #0f766e;
+        }
+
+        .contact-details {
+            min-width: 0;
+        }
+
+        #contact .contact-label {
+            margin: 0 0 0.4rem !important;
+            font-size: 0.75rem !important;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #475569;
+        }
+
+        .contact-details p {
+            margin: 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-email {
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 0.75rem 2rem 0.75rem 0;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .contact-email > i {
+            color: var(--primary-color);
+            background: #eff6ff;
+        }
+
+        .contact-email p {
+            color: var(--primary-color);
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a.contact-item:hover p,
+        a.contact-item:focus-visible p {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .contact-label i {
+            margin-left: 0.35rem;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 950px) {
+            .contact-info {
+                grid-template-columns: minmax(0, 1fr);
+                padding-top: 0;
+            }
+
+            .contact-item,
+            .contact-item:first-child,
+            .contact-item:last-child {
+                padding: 1rem 0;
+                border-left: 0;
+                border-right: 0;
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .contact-email {
+                flex-direction: row;
+                justify-content: flex-start;
+            }
+
+            .contact-email p {
+                font-size: 1.1rem;
+            }
+
+            .contact-item + .contact-item {
+                border-top: 1px solid #e2e8f0;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--sidebar-color);
+            color: #fff;
+            position: relative;
+            margin-top: 2rem;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+                min-width: 0;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fancy-card img {
+                height: 150px;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .avatar {
+                width: 200px;
+                height: 260px;
+                margin: 0 auto;
+            }
+        }
+
+        /* 添加一些动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+        section:nth-child(5) { animation-delay: 0.4s; }
+        section:nth-child(6) { animation-delay: 0.5s; }
+
+        .timeline {
+            position: relative;
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background: var(--primary-color);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 1.2rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 2px solid var(--background-color);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .timeline-date {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            font-size: 0.9rem;
+        }
+
+        #about .profile-timeline {
+            max-width: 880px;
+            margin-inline: auto;
+            padding-block: 0.875rem;
+        }
+
+        .research-interests {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .research-topic {
+            padding: 1rem;
+            background: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .research-topic:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .research-topic i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .research-topic h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .research-topic p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .academic-service {
+            background: var(--card-background);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .service-item {
+            padding: 0.5rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .service-item:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: translateX(5px);
+        }
+
+        .service-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-header {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr) 260px;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--card-background);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-info {
+            min-width: 0;
+        }
+
+        .profile-focus {
+            display: grid;
+            gap: 0.3rem;
+            margin-top: 0.75rem;
+            padding-top: 0.65rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.875rem;
+            line-height: 1.45;
+            text-align: start;
+        }
+
+        .profile-focus dt {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .profile-focus a,
+        .course-link {
+            color: var(--secondary-color);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.18em;
+        }
+
+        .profile-header .avatar {
+            width: 180px;
+            height: 234px;
+        }
+
+        .profile-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .scholar-panel {
+            min-width: 0;
+            border-left: 1px solid #e2e8f0;
+            padding-left: 1rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .scholar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .scholar-link:hover,
+        .scholar-link:focus-visible {
+            text-decoration: underline;
+        }
+
+        .scholar-link .fa-external-link-alt {
+            margin-left: auto;
+            font-size: 0.75rem;
+        }
+
+        .scholar-total {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+            margin: 0.15rem 0;
+            font-size: 0.75rem;
+            color: #475569;
+        }
+
+        .scholar-total strong {
+            font-size: 1.6rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+        }
+
+        .scholar-metrics {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7rem;
+        }
+
+        .scholar-metrics th,
+        .scholar-metrics td {
+            padding: 0.1rem 0;
+            text-align: right;
+            font-weight: 400;
+        }
+
+        .scholar-metrics th:first-child {
+            text-align: left;
+        }
+
+        .scholar-metrics thead {
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .scholar-panel time {
+            display: block;
+            margin-top: 0.3rem;
+            font-size: 0.65rem;
+            color: #64748b;
+        }
+
+        .scholar-history {
+            margin: 0.4rem 0 0;
+        }
+
+        .scholar-history figcaption {
+            font-size: 0.7rem;
+            color: #475569;
+        }
+
+        .citation-chart {
+            position: relative;
+            height: 125px;
+            margin-top: 0.25rem;
+        }
+
+        .citation-grid {
+            position: absolute;
+            inset: 16px 32px 26px 0;
+            border-bottom: 1px solid #cbd5e1;
+            background: linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+            background-size: 100% 25%;
+        }
+
+        .citation-bars {
+            position: absolute;
+            inset: 16px 32px 0 0;
+            display: grid;
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+            gap: 0.3rem;
+            list-style: none;
+        }
+
+        .citation-bars li {
+            min-width: 0;
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) 18px;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .citation-column {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        .citation-bar {
+            position: relative;
+            width: 100%;
+            max-width: 22px;
+            height: calc(var(--citations) / var(--citation-max, 280) * 100%);
+            background: #64748b;
+            border-radius: 2px 2px 0 0;
+        }
+
+        .citation-bars li:last-child .citation-bar {
+            background: var(--primary-color);
+        }
+
+        .citation-bar span {
+            position: absolute;
+            bottom: calc(100% + 3px);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.6rem;
+            line-height: 1;
+            color: #475569;
+        }
+
+        .citation-year {
+            font-size: 0.6rem;
+            color: #64748b;
+        }
+
+        .citation-axis {
+            position: absolute;
+            inset: 10px 0 21px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.6rem;
+            color: #64748b;
+        }
+
+        @media (min-width: 769px) and (max-width: 1200px) {
+            .profile-header {
+                grid-template-columns: 180px minmax(0, 1fr);
+            }
+
+            .scholar-panel {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 1.5rem;
+                border-left: 0;
+                border-top: 1px solid #e2e8f0;
+                padding: 1rem 0 0;
+            }
+
+            .scholar-history {
+                margin-top: 0;
+            }
+        }
+
+        .profile-title {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-subtitle {
+            font-size: 1rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-description {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 980px) {
+            .research-interests {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .teaching-section .timeline-item > div:first-child {
+                flex-wrap: wrap;
+                gap: 0.25rem;
+            }
+
+            .teaching-section .timeline-date {
+                width: 100%;
+                white-space: normal !important;
+                margin-left: 0 !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: center;
+                text-align: center;
+                padding: 0.75rem;
+            }
+
+            .profile-heading {
+                flex-direction: column;
+            }
+
+            .scholar-panel {
+                width: 100%;
+                border-left: 0;
+                border-top: 1px solid #e2e8f0;
+                padding: 1rem 0 0;
+                text-align: left;
+            }
+
+            .research-interests {
+                grid-template-columns: 1fr;
+            }
+
+            .service-list,
+            .main-content .research-card,
+            .main-content .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .avatar {
+                width: 180px;
+                height: 234px;
+            }
+
+        }
+
+        h3 {
+            margin: 1rem 0 0.5rem !important;
+            font-size: 1.2rem !important;
+        }
+
+        .award-section {
+            margin-top: 1rem;
+            background: var(--card-background);
+            border-radius: 6px;
+            padding: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .award-list {
+            display: grid;
+            gap: 0.35rem;
+            margin-top: 0.35rem;
+        }
+
+        .award-item {
+            padding: 0.5rem 0.75rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 4px;
+            transition: var(--transition);
+            border-left: 2px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .award-item:hover {
+            transform: translateX(3px);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .award-title {
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            flex: 1;
+            padding-right: 1rem;
+        }
+
+        .award-year {
+            font-size: 0.8rem;
+            color: #000000;
+            opacity: 0.9;
+            white-space: nowrap;
+        }
+
+        .award-section h3 {
+            color: var(--primary-color) !important;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .news-section {
+            margin-top: 0.5rem;
+        }
+
+        .news-item {
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 8px;
+            transition: var(--transition);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .news-item:hover {
+            transform: translateX(5px);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .news-content {
+            flex: 1;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            padding-right: 1rem;
+            line-height: 1.4;
+        }
+
+        .news-content a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .news-content a:hover {
+            text-decoration: underline;
+        }
+
+        .news-date {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .research-card {
+            margin-top: 0.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .research-item {
+            background: var(--card-background);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .research-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .research-item img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .research-content {
+            padding: 0.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .research-content h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin: 0 0 0.5rem 0 !important;
+        }
+
+        .research-content p {
+            font-size: 0.9rem;
+            color: #000000;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .research-points {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            font-size: 0.85rem;
+            color: #000000;
+        }
+
+        .research-points li {
+            margin-bottom: 0.25rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .research-points li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+
+        .project-card {
+            margin-top: 0.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .project-item {
+            background: var(--card-background);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-content {
+            padding: 0.75rem;
+            flex: 1;
+        }
+
+        .project-content h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin: 0 0 0.5rem 0 !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-content i {
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+
+        .project-content p {
+            font-size: 0.9rem;
+            color: #000000;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .project-meta {
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .project-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .project-summary {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project-summary a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .project-summary a:hover,
+        .project-summary a:focus-visible {
+            text-decoration: underline;
+        }
+
+        .project-meta i {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+        }
+
+        .publication-section {
+            margin-top: 0.5rem;
+            margin-bottom: 0;
+        }
+
+        .publication-category {
+            margin-bottom: 0.85rem;
+        }
+
+        .publication-category-title {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin: 0.75rem 0 0.4rem !important;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .publication-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .publication-item {
+            margin: 0;
+            padding: 0.45rem 0.65rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 4px;
+            border-left: 2px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .publication-item:hover {
+            transform: translateX(3px);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .pub-title {
+            font-size: 0.95rem;
+            color: #000000;
+            margin-bottom: 0.1rem;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .pub-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .pub-title a:hover,
+        .pub-title a:focus-visible {
+            text-decoration: underline;
+        }
+
+        .pub-authors {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.05rem;
+            line-height: 1.25;
+        }
+
+        .pub-authors strong {
+            color: var(--primary-color);
+        }
+
+        .pub-venue {
+            font-size: 0.85rem;
+            color: #000000;
+            font-style: italic;
+            line-height: 1.25;
+        }
+
+        .pub-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.15rem 0.65rem;
+            margin-top: 0.1rem;
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        .pub-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .pub-meta i {
+            color: var(--primary-color);
+        }
+
+        .view-all-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .view-all-link:hover {
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1 class="site-heading"><span>李启豪</span><a class="language-switch" href="../index.html" lang="en" hreflang="en">English</a></h1>
+        <nav>
+            <a href="index.html" class="active"><i class="fas fa-user"></i> 个人简介</a>
+            <a href="news.html"><i class="fas fa-newspaper"></i> 学术动态</a>
+            <a href="research.html"><i class="fas fa-microscope"></i> 研究方向</a>
+            <a href="publications.html"><i class="fas fa-book"></i> 学术成果</a>
+            <a href="projects.html"><i class="fas fa-project-diagram"></i> 科研项目</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> 团队</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> 教学</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> 联系方式</a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <section id="about" class="card">
+            <div class="profile-header">
+                <img src="../profile/head-photo-web.jpg" alt="李启豪" class="avatar" width="440" height="613" loading="eager" fetchpriority="high" decoding="async">
+                <div class="profile-info">
+                    <div class="profile-heading">
+                        <h1 class="profile-title">李启豪</h1>
+                    </div>
+                    <p class="profile-subtitle">吉林大学通信工程学院副教授</p>
+                    <p class="profile-description">我主要研究面向工业场景和下一代网络的可靠无线连接，关注从低功耗感知、无线接入到网络协同与智能控制的关键技术。</p>
+                    <dl class="profile-focus">
+                        <dt>研究方向</dt>
+                        <dd>工业与环境物联网、无线组网、空天地一体化网络、智能体通信、可重构全息表面。</dd>
+                        <dt>教学与团队</dt>
+                        <dd><a href="teaching.html">教学</a> · <a href="team.html">ICONS Research Group</a></dd>
+                    </dl>
+                </div>
+                <aside class="scholar-panel" aria-label="Google 学术引用统计">
+                    <div class="scholar-overview">
+                        <a class="scholar-link" href="https://scholar.google.com/citations?hl=en&amp;user=xzebx3MAAAAJ&amp;sortby=pubdate&amp;view_op=list_works&amp;gmla=AERr9JG2p0ifVj-R9XUFfb9J-i18Gb3-FD5-ws3-1rgJMuAojV9ZSI3RAnnMqcY_WZjsmIN_ZWaWtzugLAKolXF25uS-NMvb2Xk9ug" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i> Google 学术
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                        <p class="scholar-total"><strong>645</strong> 次引用</p>
+                        <table class="scholar-metrics" aria-label="引用指标">
+                            <thead><tr><th scope="col">指标</th><th scope="col">全部</th><th scope="col">自2021年起</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">引用次数</th><td>645</td><td>548</td></tr>
+                                <tr><th scope="row">h 指数</th><td>14</td><td>14</td></tr>
+                                <tr><th scope="row">i10 指数</th><td>18</td><td>16</td></tr>
+                            </tbody>
+                        </table>
+                        <time datetime="2026-10-24">更新于2026年10月24日</time>
+                    </div>
+                    <figure class="scholar-history">
+                        <figcaption>年度引用</figcaption>
+                        <div class="citation-chart">
+                            <div class="citation-grid" aria-hidden="true"></div>
+                            <ol class="citation-bars" aria-label="2019至2026年各年度引用次数">
+                                <li title="2019年：24次引用" aria-label="2019年：24次引用"><span class="citation-column"><span class="citation-bar" style="--citations: 24"><span>24</span></span></span><span class="citation-year">2019</span></li>
+                                <li title="2020年：26次引用" aria-label="2020年：26次引用"><span class="citation-column"><span class="citation-bar" style="--citations: 26"><span>26</span></span></span><span class="citation-year">2020</span></li>
+                                <li title="2021年：22次引用" aria-label="2021年：22次引用"><span class="citation-column"><span class="citation-bar" style="--citations: 22"><span>22</span></span></span><span class="citation-year">2021</span></li>
+                                <li title="2022年：28次引用" aria-label="2022年：28次引用"><span class="citation-column"><span class="citation-bar" style="--citations: 28"><span>28</span></span></span><span class="citation-year">2022</span></li>
+                                <li title="2023年：46次引用" aria-label="2023年：46次引用"><span class="citation-column"><span class="citation-bar" style="--citations: 46"><span>46</span></span></span><span class="citation-year">2023</span></li>
+                                <li title="2024年：68次引用" aria-label="2024年：68次引用"><span class="citation-column"><span class="citation-bar" style="--citations: 68"><span>68</span></span></span><span class="citation-year">2024</span></li>
+                                <li title="2025年：113次引用" aria-label="2025年：113次引用"><span class="citation-column"><span class="citation-bar" style="--citations: 113"><span>113</span></span></span><span class="citation-year">2025</span></li>
+                                <li title="2026年：270次引用" aria-label="2026年：270次引用"><span class="citation-column"><span class="citation-bar" style="--citations: 270"><span>270</span></span></span><span class="citation-year">2026</span></li>
+                            </ol>
+                            <div class="citation-axis" aria-hidden="true"><span>280</span><span>210</span><span>140</span><span>70</span><span>0</span></div>
+                        </div>
+                    </figure>
+                </aside>
+            </div>
+
+            <div class="timeline profile-timeline">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">教育经历</h3>
+                <div class="timeline-item">
+                    <div class="timeline-date">2019</div>
+                    <p><strong>信息学博士</strong></p>
+                    <p>挪威奥斯陆大学信息学系</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2016</div>
+                    <p><strong>访问学者</strong></p>
+                    <p>加拿大滑铁卢大学电气与计算机工程系</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2015</div>
+                    <p><strong>通信专业硕士</strong></p>
+                    <p>挪威阿哥德大学信息与通信技术系</p>
+                </div>
+            </div>
+
+            <div class="timeline profile-timeline">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">工作经历</h3>
+                <div class="timeline-item">
+                    <div class="timeline-date">2023年至今</div>
+                    <p><strong>副教授</strong></p>
+                    <p>中国吉林大学通信工程学院</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2022-2023</div>
+                    <p><strong>助理研究员</strong></p>
+                    <p>中国东莞理工学院电信工程与智能化学院</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2020-2022</div>
+                    <p><strong>博士后研究员</strong></p>
+                    <p>加拿大滑铁卢大学电气与计算机工程系</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary-color); margin: 2rem 0 1rem;">研究兴趣</h3>
+            <div class="research-interests">
+                <a href="research.html#iot" class="research-topic" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-microchip"></i>
+                    <h4>物联网（IoT）</h4>
+                    <p>工业无线传感器网络、MAC 协议设计与优化、定位，以及女巫（Sybil）攻击识别、检测与分类。</p>
+                </a>
+                <a href="research.html#ambient-iot" class="research-topic" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <h4>环境物联网</h4>
+                    <p>面向下一代网络的超低功耗与无源连接、反向散射与能量采集、超材料无源物联网、大规模感知及环境智能。</p>
+                </a>
+                <a href="research.html#wireless" class="research-topic" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-cubes"></i>
+                    <h4>无线组网</h4>
+                    <p>面向下一代网络的无线接入网切片、传输协议设计、网络虚拟化及移动性管理。</p>
+                </a>
+                <a href="research.html#space-air-ground" class="research-topic" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-satellite"></i>
+                    <h4>空天地一体化网络</h4>
+                    <p>空天地一体化组网、卫星与无人机辅助通信、泛在覆盖及智能资源编排。</p>
+                </a>
+                <a href="research.html#agents" class="research-topic" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-network-wired"></i>
+                    <h4>智能体通信与组网</h4>
+                    <p>数字孪生与联邦学习。</p>
+                </a>
+                <a href="research.html#rhs" class="research-topic" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-border-all" aria-hidden="true"></i>
+                    <h4>可重构全息表面（RHS）</h4>
+                    <p>面向 6G 的全息波束赋形、超表面天线设计与近场通信。</p>
+                </a>
+            </div>
+
+            <div class="academic-service">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">学术服务</h3>
+
+                <p style="margin-bottom: 0.75rem; color: var(--primary-color); font-weight: 500;">期刊编委</p>
+                <div class="service-list">
+                    <div class="service-item">
+                        <h4><a class="course-link" href="https://www.comsoc.org/publications/journals/ieee-ojcoms/ieee-open-journal-communications-society-editorial-board">IEEE Open Journal of the Communications Society</a></h4>
+                        <p>副编辑</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE Transactions on Green Communications and Networking（TGCN）</h4>
+                        <p>第 5 领域编辑</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE Internet of Things</h4>
+                        <p>副编辑</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>Future Internet Journal</h4>
+                        <p>特邀编辑</p>
+                    </div>
+                </div>
+
+                <p style="margin: 1rem 0 0.75rem; color: var(--primary-color); font-weight: 500;">技术程序委员会主席</p>
+                <div class="service-list">
+                    <div class="service-item">
+                        <h4>IEEE VTC 2027-Spring</h4>
+                        <p>面向下一代物联网与车联网的数字孪生与泛在智能融合</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE VTC 2026</h4>
+                        <p>第三届面向下一代物联网与车联网的数字孪生与泛在智能协同研讨会</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE MASS 2025</h4>
+                        <p>研讨会</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE VTC 2025</h4>
+                        <p>春季与秋季研讨会</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE Globecom 2025</h4>
+                        <p>研讨会</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE Globecom 2024</h4>
+                        <p>面向下一代无线网络的泛在网络智能研讨会</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE/CIC ICCC 2024</h4>
+                        <p>6G 网络中的数字孪生与泛在智能协同研讨会</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE/CIC ICCC 2023</h4>
+                        <p>面向 6G 网络的边缘智能研讨会</p>
+                    </div>
+                </div>
+
+                <p style="margin: 1rem 0 0.75rem; color: var(--primary-color); font-weight: 500;">技术程序委员会委员</p>
+                <div class="service-list">
+                    <div class="service-item">
+                        <h4>IEEE GLOBECOM</h4>
+                        <p>2017-2024</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE ICC</h4>
+                        <p>2018-2025</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE/CIC ICCC</h4>
+                        <p>2017-2024</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>BDEC-SmartCity</h4>
+                        <p>2018, 2019</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>IEEE VTC</h4>
+                        <p>2019年秋季、2024年春季</p>
+                    </div>
+                    <div class="service-item">
+                        <h4>3ICT</h4>
+                        <p>2020</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-section">
+                <h3 style="color: var(--primary-color); margin: 0 0 0.5rem 0;">奖励与荣誉</h3>
+                <div class="award-list">
+                    <div class="award-item">
+                        <div class="award-title">IEEE ICCT 最佳学生论文奖</div>
+                        <div class="award-year">2026</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-title">中国商业联合会科学进步奖</div>
+                        <div class="award-year">2025</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-title">IEEE ICCT 青年科学家奖</div>
+                        <div class="award-year">2025</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-title">IEEE/CIC ICCC 最佳论文奖</div>
+                        <div class="award-year">2024</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-title">吉林大学“唐敖庆”青年学者</div>
+                        <div class="award-year">2023</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-title">“未来论坛 NetInfo”最佳候选人</div>
+                        <div class="award-year">2023</div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-title">东莞市战略科学家团队成员</div>
+                        <div class="award-year">2023</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news" class="card">
+            <h2>近期动态</h2>
+            <div class="news-section">
+                <div class="news-item">
+                    <div class="news-content">
+                        <a href="news.html#tgcn-area5-editor">受聘担任 IEEE TGCN 第 5 领域编辑</a>
+                    </div>
+                    <div class="news-date">2026</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        团队获得 <a href="news.html#icct2026-best-student-paper">IEEE ICCT 2026 最佳学生论文奖</a>。
+                    </div>
+                    <div class="news-date">2026</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        团队学生 <strong>Tongzhou Yang</strong> 获得 <a href="news.html#tongzhou-yang-national-scholarship">研究生国家奖学金</a>。
+                    </div>
+                    <div class="news-date">2026</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        团队学生 <strong>Tongzhou Yang</strong> 入选 <a href="news.html#tongzhou-yang-cast-program">中国科协青年科技人才培育工程博士生专项计划</a>。
+                    </div>
+                    <div class="news-date">2026</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        担任 <a href="news.html#vtc2026" target="_blank">IEEE VTC 2026 研讨会</a> 技术程序联合主席。主题：第三届面向下一代物联网与车联网的数字孪生与泛在智能协同研讨会。
+                        <div style="font-size: 0.85rem; margin-top: 0.25rem; color: #666;">
+                            <i class="fas fa-calendar-alt" style="color: var(--primary-color);"></i> 研讨会：IEEE VTC 2026
+                        </div>
+                    </div>
+                    <div class="news-date">2026</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        受邀担任 <a href="news.html#globecom2025" target="_blank">IEEE GLOBECOM 2025 研讨会</a> 技术程序联合主席。主题：面向下一代物联网的数字孪生与人工智能协同。
+                        <div style="font-size: 0.85rem; margin-top: 0.25rem; color: #666;">
+                            <i class="fas fa-calendar-alt" style="color: var(--primary-color);"></i> 研讨会：2025年12月12日
+                            <span style="margin-left: 1rem;"><i class="fas fa-clock" style="color: var(--primary-color);"></i> 投稿截止：2025年7月15日</span>
+                        </div>
+                    </div>
+                    <div class="news-date">2025</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        担任 <a href="news.html#vtc2025fall" target="_blank">IEEE VTC 2025 秋季研讨会</a> 技术程序联合主席。主题：面向下一代车联网通感一体化的数字孪生与泛在智能协同技术。
+                        <div style="font-size: 0.85rem; margin-top: 0.25rem; color: #666;">
+                            <i class="fas fa-calendar-alt" style="color: var(--primary-color);"></i> 会议日期：2025年10月19日至22日（成都）
+                            <span style="margin-left: 1rem;"><i class="fas fa-clock" style="color: var(--primary-color);"></i> 投稿截止：2025年6月10日</span>
+                        </div>
+                    </div>
+                    <div class="news-date">2025</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        担任 <a href="news.html#mass2025" target="_blank">IEEE MASS 2025 研讨会</a> 技术程序联合主席。主题：面向感知、通信与计算的数字孪生和泛在智能。
+                        <div style="font-size: 0.85rem; margin-top: 0.25rem; color: #666;">
+                            <i class="fas fa-calendar-alt" style="color: var(--primary-color);"></i> 研讨会：2025年10月6日
+                            <span style="margin-left: 1rem;"><i class="fas fa-clock" style="color: var(--primary-color);"></i> 投稿截止：2025年6月30日</span>
+                        </div>
+                    </div>
+                    <div class="news-date">2025</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        担任 <a href="news.html#vtc2025spring" target="_blank">IEEE VTC 2025 春季研讨会</a> 技术程序联合主席。主题：面向下一代车联网的先进数字孪生与泛在智能融合。
+                        <div style="font-size: 0.85rem; margin-top: 0.25rem; color: #666;">
+                            <i class="fas fa-calendar-alt" style="color: var(--primary-color);"></i> 会议日期：2025年6月17日（奥斯陆）
+                            <span style="margin-left: 1rem;"><i class="fas fa-clock" style="color: var(--primary-color);"></i> 投稿截止：2025年2月27日</span>
+                        </div>
+                    </div>
+                    <div class="news-date">2025</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-content">
+                        团队获得 <a href="news.html#science-technology-progress-award">中国商业联合会科学进步奖</a>。
+                    </div>
+                    <div class="news-date">2025</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="research" class="card">
+            <h2>研究方向</h2>
+            <div class="research-card">
+                <a href="research.html#iot" class="research-item" style="text-decoration: none;">
+                    <img src="../images/iot.jpg" alt="物联网">
+                    <div class="research-content">
+                        <h3> 工业物联网</h3>
+                        <p>工业无线传感器网络、MAC 协议设计与优化、定位，以及女巫（Sybil）攻击识别、检测与分类。</p>
+                        <ul class="research-points">
+                            <li>工业无线传感器网络与协议设计</li>
+                            <li>MAC 协议优化</li>
+                            <li>网络安全与攻击检测</li>
+                        </ul>
+                    </div>
+                </a>
+                <a href="research.html#ambient-iot" class="research-item" style="text-decoration: none;">
+                    <img src="../images/ambient-iot.png" alt="环境物联网">
+                    <div class="research-content">
+                        <h3>环境物联网</h3>
+                        <p>面向下一代网络的超低功耗与无源连接、反向散射与能量采集、超材料无源物联网、大规模感知及环境智能。</p>
+                        <ul class="research-points">
+                            <li>超低功耗、能量采集与无源链路</li>
+                            <li>反向散射、环境射频与超材料无源物联网</li>
+                            <li>大规模部署与既有系统共存</li>
+                        </ul>
+                    </div>
+                </a>
+                <a href="research.html#wireless" class="research-item" style="text-decoration: none;">
+                    <img src="../images/wireless-networking.jpg" alt="由网络切片连接的蜂窝基站、边缘服务器与终端" width="1000" height="400" loading="lazy" decoding="async">
+                    <div class="research-content">
+                        <h3>无线组网</h3>
+                        <p>面向下一代网络的无线接入网切片、传输协议设计、网络虚拟化及移动性管理。</p>
+                        <ul class="research-points">
+                            <li>无线接入网切片与协议设计</li>
+                            <li>网络虚拟化</li>
+                            <li>移动性管理</li>
+                        </ul>
+                    </div>
+                </a>
+                <a href="research.html#space-air-ground" class="research-item" style="text-decoration: none;">
+                    <img src="../images/wireless.jpg" alt="空天地一体化网络">
+                    <div class="research-content">
+                        <h3>空天地一体化网络</h3>
+                        <p>融合卫星、空中和地面网络，实现无缝覆盖、弹性连接与智能资源编排。</p>
+                        <ul class="research-points">
+                            <li>星地融合</li>
+                            <li>无人机辅助组网</li>
+                            <li>跨层资源编排</li>
+                        </ul>
+                    </div>
+                </a>
+                <a href="research.html#agents" class="research-item" style="text-decoration: none;">
+                    <img src="../images/agents.jpg" alt="智能体">
+                    <div class="research-content">
+                        <h3>智能体通信</h3>
+                        <p>面向智能体系统的数字孪生、联邦学习和组网技术。</p>
+                        <ul class="research-points">
+                            <li>数字孪生构建</li>
+                            <li>联邦学习系统</li>
+                            <li>智能体组网</li>
+                        </ul>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="publications" class="card">
+            <h2>代表性学术成果</h2>
+            <div class="publication-section">
+                <div class="publication-category">
+                    <h3 class="publication-category-title">近期学术期刊论文</h3>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <div class="pub-title">Coverage Optimization in RIS-enabled Satellite-Ground Networks: A Digital Twin-based Spatial-Temporal Approach</div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, H. Wu, F. Hu</div>
+                            <div class="pub-venue">IEEE Trans. on Cognit. Commun. & Netw., 2026</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-calendar"></i>待刊</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title">Delay-Trajectory-Accuracy Trilemma Optimization for Non-IID Mitigation in UAV-Cooperative Federated Learning IoT</div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, T. Yang, Q. Ye, N. Cheng, F. Hu</div>
+                            <div class="pub-venue">IEEE Trans. on Mobile Comput., 2025</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-calendar"></i>待刊</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title">Cooperation-based Federated Learning and Communication Optimization Under Intermittent Device Participation in Industrial IoT</div>
+                            <div class="pub-authors">T. Yang, <strong>Q. Li</strong>, N. Zhang, W. Zhang, F. Hu</div>
+                            <div class="pub-venue">IEEE Trans. on Commun., 2025</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-calendar"></i>待刊</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title">Digital-Twin-Enabled Industrial IoT: Vision, Framework, and Future Directions</div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, N. Zhang, W. Zhang, F. Hu</div>
+                            <div class="pub-venue">IEEE Wireless Communications Magazine, 2024</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-calendar"></i>在线优先发表</span>
+                                <span><i class="fas fa-book"></i>DOI: 10.1109/MCOM.003.2400515</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title">Channel-Aware Latency Tail Taming in Industrial IoT</div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, J. Chen, M. Cheffena, X. Shen</div>
+                            <div class="pub-venue">IEEE Transactions on Wireless Communications</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-calendar"></i>2023</span>
+                                <span><i class="fas fa-layer-group"></i>第22卷，第9期</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title">Channel-based Optimal Back-off Delay Control in Delay-Constrained Industrial WSNs</div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, N. Zhang, M. Cheffena, X. Shen</div>
+                            <div class="pub-venue">IEEE Transactions on Wireless Communications</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-calendar"></i>2020</span>
+                                <span><i class="fas fa-layer-group"></i>第19卷，第1期</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="publication-category">
+                    <h3 class="publication-category-title">近期学术会议论文</h3>
+                    <div class="publication-list">
+                        <div class="publication-item">
+                            <div class="pub-title"><a href="publications.html#conference-edge-computing-2026">Edge Computing Assisted Effective Coverage Optimization for Meta-Material Industrial IoT</a></div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, H. Peng and F. Hu</div>
+                            <div class="pub-venue">IEEE/CIC ICCC 2026</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>中国武汉</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title"><a href="publications.html#conference-vtc-2025">Digital-Twin-Enabled Channel Access and Power Control for Smart Grids in Communication Networks</a></div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye and F. Hu</div>
+                            <div class="pub-venue">IEEE VTC 2025</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-check-circle" aria-hidden="true"></i>已录用，待刊</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title"><a href="publications.html#conference-icct-2025">Coverage Optimization in RIS-enabled Satellite-Ground Networks: A Digital Twin-based Spatial-Temporal Approach</a></div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, T. Yang, Q. Ye, H. Wu and F. Hu</div>
+                            <div class="pub-venue">IEEE ICCT 2025</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-check-circle" aria-hidden="true"></i>已录用，待刊</span>
+                                <span><i class="fas fa-award" aria-hidden="true"></i>青年学者奖</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title">Digital Twin-enabled Channel Access Control in Industrial IoT</div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, F. Hu</div>
+                            <div class="pub-venue">IEEE/CIC ICCC 2024</div>
+                            <div class="pub-meta">
+                                <span><i class="fas fa-award"></i>最佳论文奖</span>
+                            </div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title">Digital twin-enabled Channel Access and Power Control Optimization in Industrial IoT</div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, M. Li, N. Zhang, F. Hu</div>
+                            <div class="pub-venue">IEEE Globecom 2024</div>
+                        </div>
+                        <div class="publication-item">
+                            <div class="pub-title">Digital twin-based Intrusion Detection in Smart Grid: A Multi-kernel Knowledge Replay Approach</div>
+                            <div class="pub-authors"><strong>Q. Li</strong>, M. Li, J. Kang, F. Hu</div>
+                            <div class="pub-venue">IEEE Globecom 2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="publications.html" class="view-all-link">
+                    查看全部学术成果 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="card" id="projects">
+            <h2>相关科研项目</h2>
+            <div class="timeline" style="margin: 0.25rem 0; padding-left: 1.25rem;">
+                <div class="timeline-item" style="padding: 0.35rem; margin-bottom: 0.35rem;">
+                    <div class="timeline-date" style="font-size: 0.85rem; margin-bottom: 0.15rem;">2026 - 2028</div>
+                    <div class="project-summary">
+                        <h3 style="font-size: 1rem !important; margin: 0 0 0.15rem !important; line-height: 1.3;"><a href="projects.html#metasurface-6g">面向 6G 的智能超表面相控阵通信系统研究与评估验证</a></h3>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.2;">国家科技重大专项</p>
+                    </div>
+                    <strong>课题负责人</strong>
+                </div>
+
+                <div class="timeline-item" style="padding: 0.35rem; margin-bottom: 0.35rem;">
+                    <div class="timeline-date" style="font-size: 0.85rem; margin-bottom: 0.15rem;">2027 - 2030</div>
+                    <div class="project-summary">
+                        <h3 style="font-size: 1rem !important; margin: 0 0 0.15rem !important; line-height: 1.3;"><a href="projects.html#passive-iot-nsfc">面向高密集超材料无源物联网的多维协同可靠组网技术研究</a></h3>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.2;">国家自然科学基金面上项目</p>
+                    </div>
+                    <strong>项目负责人</strong>
+                </div>
+
+                <div class="timeline-item" style="padding: 0.35rem; margin-bottom: 0.35rem;">
+                    <div class="timeline-date" style="font-size: 0.85rem; margin-bottom: 0.15rem;">2023年1月 - 2025年12月</div>
+                    <h3 style="font-size: 1rem !important; margin: 0 0 0.15rem !important; line-height: 1.3;">数字孪生驱动的工业互联网机器类端到端传输可靠性和网络资源优化</h3>
+                    <p style="font-size: 0.85rem; margin: 0 0 0.1rem; line-height: 1.2;">项目负责人</p>
+                    <p style="font-size: 0.85rem; margin: 0; line-height: 1.2;">国家自然科学基金资助</p>
+                </div>
+
+                <div class="timeline-item" style="padding: 0.35rem; margin-bottom: 0.35rem;">
+                    <div class="timeline-date" style="font-size: 0.85rem; margin-bottom: 0.15rem;">2023年1月 - 2025年12月</div>
+                    <h3 style="font-size: 1rem !important; margin: 0 0 0.15rem !important; line-height: 1.3;">智能孪生赋能的工业互联网高可靠传输技术研究</h3>
+                    <p style="font-size: 0.85rem; margin: 0 0 0.1rem; line-height: 1.2;">项目负责人</p>
+                    <p style="font-size: 0.85rem; margin: 0; line-height: 1.2;">国家自然科学基金资助</p>
+                </div>
+
+                <div class="timeline-item" style="padding: 0.35rem; margin-bottom: 0;">
+                    <div class="timeline-date" style="font-size: 0.85rem; margin-bottom: 0.15rem;">2024年7月 - 2028年7月</div>
+                    <h3 style="font-size: 1rem !important; margin: 0 0 0.15rem !important; line-height: 1.3;">泛在智能化人车路城全景虚实协同系统和应用</h3>
+                    <p style="font-size: 0.85rem; margin: 0 0 0.1rem; line-height: 1.2;">子课题负责人</p>
+                    <p style="font-size: 0.85rem; margin: 0; line-height: 1.2;">东莞市科学技术局资助</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="teaching" class="card">
+            <h2 style="margin-bottom: 0.75rem;">教学经历</h2>
+
+            <div class="teaching-section">
+                <h3 style="color: var(--primary-color); margin: 1.5rem 0 1rem; font-size: 1.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(37, 99, 235, 0.2);">
+                    研究生课程
+                </h3>
+                <div class="timeline" style="margin: 0; padding-left: 1rem;">
+                    <div class="timeline-item" style="padding: 0.4rem 0.5rem; margin-bottom: 0.35rem; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+                            <h3 style="font-size: 0.95rem !important; margin: 0 !important; line-height: 1.3;">DSP 原理与应用 <span style="color: var(--primary-color);"><i class="fas fa-users" style="margin: 0 0.25rem;"></i>40名学生</span></h3>
+                            <div class="timeline-date" style="font-size: 0.85rem; color: var(--primary-color); font-weight: 500; white-space: nowrap; margin-left: 0.75rem;">2025年5月 - 2025年6月</div>
+                        </div>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.3;">吉林大学通信工程学院</p>
+                    </div>
+
+                    <div class="timeline-item" style="padding: 0.4rem 0.5rem; margin-bottom: 0.35rem; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+                            <h3 style="font-size: 0.95rem !important; margin: 0 !important; line-height: 1.3;">短距离无线通信技术基础 <span style="color: var(--primary-color);"><i class="fas fa-users" style="margin: 0 0.25rem;"></i>20名学生</span></h3>
+                            <div class="timeline-date" style="font-size: 0.85rem; color: var(--primary-color); font-weight: 500; white-space: nowrap; margin-left: 0.75rem;">2025年5月 - 2025年6月</div>
+                        </div>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.3;">吉林大学通信工程学院</p>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary-color); margin: 1.5rem 0 1rem; font-size: 1.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(37, 99, 235, 0.2);">
+                    本科生课程
+                </h3>
+                <div class="timeline" style="margin: 0; padding-left: 1rem;">
+                    <div class="timeline-item" style="padding: 0.4rem 0.5rem; margin-bottom: 0.35rem; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+                            <h3 style="font-size: 0.95rem !important; margin: 0 !important; line-height: 1.3;">传感器与智能感知技术 <span style="color: var(--primary-color);"><i class="fas fa-users" style="margin: 0 0.25rem;"></i>200名学生</span></h3>
+                            <div class="timeline-date" style="font-size: 0.85rem; color: var(--primary-color); font-weight: 500; white-space: nowrap; margin-left: 0.75rem;">2025年5月 - 2025年6月</div>
+                        </div>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.3;">吉林大学通信工程学院</p>
+                    </div>
+
+                    <div class="timeline-item" style="padding: 0.4rem 0.5rem; margin-bottom: 0.35rem; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+                            <h3 style="font-size: 0.95rem !important; margin: 0 !important; line-height: 1.3;"><a class="course-link" href="communication-and-networking.html">通信与网络</a> <span style="color: var(--primary-color);"><i class="fas fa-users" style="margin: 0 0.25rem;"></i>75名学生</span></h3>
+                            <div class="timeline-date" style="font-size: 0.85rem; color: var(--primary-color); font-weight: 500; white-space: nowrap; margin-left: 0.75rem;">2024年3月 - 2024年7月, 2024年9月 - 2025年1月</div>
+                        </div>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.3;">吉林大学通信工程学院</p>
+                    </div>
+
+                    <div class="timeline-item" style="padding: 0.4rem 0.5rem; margin-bottom: 0.35rem; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+                            <h3 style="font-size: 0.95rem !important; margin: 0 !important; line-height: 1.3;">5G 网络云化技术与应用 <span style="color: var(--primary-color);"><i class="fas fa-users" style="margin: 0 0.25rem;"></i>80名学生</span></h3>
+                            <div class="timeline-date" style="font-size: 0.85rem; color: var(--primary-color); font-weight: 500; white-space: nowrap; margin-left: 0.75rem;">2023年3月 - 2023年7月</div>
+                        </div>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.3;">东莞理工</p>
+                    </div>
+
+                    <div class="timeline-item" style="padding: 0.4rem 0.5rem; margin-bottom: 0.35rem; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+                            <h3 style="font-size: 0.95rem !important; margin: 0 !important; line-height: 1.3;">通信工程专业英语 <span style="color: var(--primary-color);"><i class="fas fa-users" style="margin: 0 0.25rem;"></i>80名学生</span></h3>
+                            <div class="timeline-date" style="font-size: 0.85rem; color: var(--primary-color); font-weight: 500; white-space: nowrap; margin-left: 0.75rem;">2022年8月 - 2022年12月</div>
+                        </div>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.3;">东莞理工</p>
+                    </div>
+
+                    <div class="timeline-item" style="padding: 0.4rem 0.5rem; margin-bottom: 0; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+                            <h3 style="font-size: 0.95rem !important; margin: 0 !important; line-height: 1.3;">MATLAB 及其应用 <span style="color: var(--primary-color);"><i class="fas fa-users" style="margin: 0 0.25rem;"></i>65名学生</span></h3>
+                            <div class="timeline-date" style="font-size: 0.85rem; color: var(--primary-color); font-weight: 500; white-space: nowrap; margin-left: 0.75rem;">2022年3月 - 2022年7月</div>
+                        </div>
+                        <p style="font-size: 0.85rem; margin: 0; line-height: 1.3;">东莞理工</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="card">
+            <h2>联系方式</h2>
+            <div class="contact-info">
+                <a href="mailto:qihaol@jlu.edu.cn" class="contact-item contact-email">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <div class="contact-details">
+                        <h3 class="contact-label">电子邮箱 <i class="fas fa-arrow-right" aria-hidden="true"></i></h3>
+                        <p>qihaol@jlu.edu.cn</p>
+                    </div>
+                </a>
+                <div class="contact-item">
+                    <i class="fas fa-building" aria-hidden="true"></i>
+                    <div class="contact-details">
+                        <h3 class="contact-label">工作单位</h3>
+                        <p>通信工程学院</p>
+                        <p>吉林大学</p>
+                    </div>
+                </div>
+                <a href="https://maps.google.com/?q=No.5372,+Nanhu+Road,+Changchun,+Jilin,+China" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                    <div class="contact-details">
+                        <h3 class="contact-label">办公地址 <i class="fas fa-external-link-alt" aria-hidden="true"></i></h3>
+                        <p>南湖大路5372号</p>
+                        <p>中国吉林省长春市</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 李启豪个人主页 · 保留所有权利</p>
+        </footer>
+    </div>
+    <script src="../scholar-stats.js" defer></script>
+</body>
+</html>

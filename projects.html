@@ -145,6 +145,19 @@
         .project-card:nth-child(4) { animation-delay: 0.4s; }
 
         @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .main-content {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
             .project-header {
                 flex-direction: column;
                 gap: 0.5rem;
@@ -163,13 +176,15 @@
 </head>
 <body>
     <div class="sidebar">
-        <h1>Qihao Li</h1>
+        <h1 class="site-heading"><span>Qihao Li</span><a class="language-switch" href="zh/projects.html" lang="zh-CN" hreflang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></h1>
         <nav>
             <a href="index.html"><i class="fas fa-user"></i> About</a>
             <a href="news.html"><i class="fas fa-newspaper"></i> News</a>
             <a href="research.html"><i class="fas fa-microscope"></i> Research</a>
             <a href="publications.html"><i class="fas fa-book"></i> Publications</a>
             <a href="projects.html" class="active"><i class="fas fa-project-diagram"></i> Projects</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> Team</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching</a>
             <a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a>
         </nav>
     </div>
@@ -180,6 +195,44 @@
                 <h2>Research Projects</h2>
             </div>
             <div class="project-grid">
+                <div class="project-card" id="metasurface-6g">
+                    <div class="project-header">
+                        <h3 title="面向 6G 的智能超表面相控阵通信系统研究与评估验证">Research, Evaluation, and Validation of Intelligent Metasurface Phased-Array Communication Systems for 6G</h3>
+                        <span class="project-status">Ongoing</span>
+                    </div>
+                    <p class="project-description">Research, evaluation, and validation of intelligent metasurface phased-array communication systems for 6G.</p>
+                    <div class="project-details">
+                        <div class="project-role"><i class="fas fa-user" aria-hidden="true"></i> Research Task Lead</div>
+                        <div class="project-period">
+                            <i class="fas fa-calendar" aria-hidden="true"></i>
+                            <span>2026 - 2028</span>
+                        </div>
+                        <div class="project-funding">
+                            <i class="fas fa-university" aria-hidden="true"></i>
+                            <span>National Science and Technology Major Project</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" id="passive-iot-nsfc">
+                    <div class="project-header">
+                        <h3 title="面向高密集超材料无源物联网的多维协同可靠组网技术研究">Multidimensional Collaborative Reliable Networking Technologies for High-Density Metamaterial-Based Passive IoT</h3>
+                        <span class="project-status">Upcoming</span>
+                    </div>
+                    <p class="project-description">Research on multidimensional collaboration and reliable networking technologies for high-density metamaterial-based passive IoT.</p>
+                    <div class="project-details">
+                        <div class="project-role"><i class="fas fa-user" aria-hidden="true"></i> PI</div>
+                        <div class="project-period">
+                            <i class="fas fa-calendar" aria-hidden="true"></i>
+                            <span>2027 - 2030</span>
+                        </div>
+                        <div class="project-funding">
+                            <i class="fas fa-university" aria-hidden="true"></i>
+                            <span>National Natural Science Foundation of China (NSFC), General Program</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="project-card">
                     <div class="project-header">
                         <h3>Digital Twin-Driven Machine-type E2E Transmission Reliability and Network Resource Optimization in Industrial Internet</h3>
@@ -345,4 +398,4 @@
         </section>
     </div>
 </body>
-</html> 
+</html>

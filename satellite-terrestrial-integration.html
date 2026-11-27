@@ -14,10 +14,7 @@
         }
 
         .topic-hero {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 1.5rem;
-            align-items: stretch;
+            display: block;
         }
 
         .topic-kicker {
@@ -25,7 +22,7 @@
             font-weight: 700;
             font-size: 0.9rem;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0;
             margin-bottom: 0.5rem;
         }
 
@@ -43,183 +40,113 @@
         }
 
         .orbit-visual {
+            margin: 1.25rem 0 0;
+        }
+
+        .network-stage {
             position: relative;
-            min-height: 330px;
-            border-radius: 10px;
-            border: 1px solid rgba(37, 99, 235, 0.18);
+            width: 100%;
+            aspect-ratio: 96 / 43;
             overflow: hidden;
-            background:
-                radial-gradient(circle at 50% 112%, rgba(22, 163, 74, 0.26) 0 23%, transparent 24%),
-                radial-gradient(circle at 50% 112%, rgba(37, 99, 235, 0.12) 0 42%, transparent 43%),
-                linear-gradient(180deg, #eaf4ff 0%, #f8fbff 55%, #eef7ff 100%);
+            background: #f8fafc;
         }
 
-        .orbit-visual::before,
-        .orbit-visual::after {
-            content: "";
+        .network-scene {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .signal-flow {
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 5 28;
+            animation: signalTravel 2s linear infinite;
+        }
+
+        .signal-ris {
+            animation-duration: 2.6s;
+        }
+
+        .ris-scan {
+            animation: phaseSweep 5s linear infinite;
+        }
+
+        .satellite-body {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: satelliteAttitude 8s ease-in-out infinite;
+        }
+
+        .orbit-visual.is-paused * {
+            animation-play-state: paused !important;
+        }
+
+        .network-label {
             position: absolute;
-            left: 50%;
-            bottom: -108px;
-            width: 460px;
-            height: 260px;
-            border: 1px dashed rgba(37, 99, 235, 0.28);
-            border-radius: 50%;
-            transform: translateX(-50%) rotate(-8deg);
+            transform: translate(-50%, -50%);
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            line-height: 1.3;
+            pointer-events: none;
         }
 
-        .orbit-visual::after {
-            width: 350px;
-            height: 205px;
-            bottom: -70px;
-            transform: translateX(-50%) rotate(14deg);
-        }
+        .label-satellite { left: 31.25%; top: 8%; }
+        .label-ris { left: 70%; top: 34%; color: #0f766e; }
+        .label-direct { left: 31.25%; top: 89%; }
+        .label-reflected { left: 73%; top: 89%; }
 
-        .satellite {
-            position: absolute;
-            left: 64px;
-            top: 52px;
-            width: 54px;
-            height: 30px;
-            border-radius: 8px;
-            background: #2563eb;
-            box-shadow: 0 12px 22px rgba(37, 99, 235, 0.18);
-            animation: satelliteDrift 5s ease-in-out infinite;
-        }
-
-        .satellite::before,
-        .satellite::after {
-            content: "";
-            position: absolute;
-            top: 6px;
-            width: 42px;
-            height: 18px;
-            border-radius: 4px;
-            background: rgba(37, 99, 235, 0.22);
-            border: 1px solid rgba(37, 99, 235, 0.28);
-        }
-
-        .satellite::before { right: 58px; }
-        .satellite::after { left: 58px; }
-
-        .ris-panel {
-            position: absolute;
-            right: 90px;
-            bottom: 92px;
-            width: 90px;
-            height: 58px;
-            border-radius: 8px;
-            background:
-                linear-gradient(90deg, rgba(255, 255, 255, 0.68) 1px, transparent 1px),
-                linear-gradient(0deg, rgba(255, 255, 255, 0.68) 1px, transparent 1px),
-                #1d4ed8;
-            background-size: 15px 15px;
-            transform: skewY(-10deg);
-            box-shadow: 0 15px 24px rgba(29, 78, 216, 0.2);
-        }
-
-        .ground-user {
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: #16a34a;
-            box-shadow: 0 0 0 8px rgba(22, 163, 74, 0.12);
-        }
-
-        .user-a { left: 80px; bottom: 46px; }
-        .user-b { left: 185px; bottom: 72px; animation-delay: 0.5s; }
-        .user-c { right: 64px; bottom: 40px; animation-delay: 1s; }
-
-        .beam {
-            position: absolute;
-            height: 3px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.72), transparent);
-            transform-origin: left center;
-            animation: beamPulse 2.8s ease-in-out infinite;
-        }
-
-        .beam-direct {
-            width: 260px;
-            left: 112px;
-            top: 86px;
-            transform: rotate(34deg);
-        }
-
-        .beam-ris {
-            width: 245px;
-            left: 115px;
-            top: 84px;
-            transform: rotate(10deg);
-            animation-delay: 0.7s;
-        }
-
-        .beam-reflect {
-            width: 145px;
-            right: 88px;
-            bottom: 119px;
-            transform: rotate(143deg);
-            animation-delay: 1.2s;
-        }
-
-        .weather-cell {
-            position: absolute;
-            left: 190px;
-            top: 105px;
-            width: 95px;
-            height: 62px;
-            border-radius: 999px;
-            background: rgba(100, 116, 139, 0.18);
-            border: 1px solid rgba(100, 116, 139, 0.2);
-            animation: weatherMove 4s ease-in-out infinite;
-        }
-
-        .weather-cell::before,
-        .weather-cell::after {
-            content: "";
-            position: absolute;
-            width: 32px;
-            height: 1px;
-            background: rgba(30, 41, 59, 0.38);
-            transform: rotate(72deg);
-        }
-
-        .weather-cell::before {
-            left: 24px;
-            top: 22px;
-            box-shadow: 18px 8px 0 rgba(30, 41, 59, 0.28), 38px 15px 0 rgba(30, 41, 59, 0.24);
-        }
-
-        .weather-cell::after {
-            left: 34px;
-            top: 42px;
-            box-shadow: 20px -16px 0 rgba(30, 41, 59, 0.26);
-        }
-
-        .visual-caption {
-            position: absolute;
-            left: 18px;
-            right: 18px;
-            top: 18px;
+        .network-caption {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
-            color: #315f8f;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            z-index: 4;
+            gap: 0.5rem;
+            padding-top: 0.6rem;
         }
 
-        .visual-chip {
+        .network-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem 1rem;
+            font-size: 0.75rem;
+            color: #475569;
+        }
+
+        .network-legend span {
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(37, 99, 235, 0.16);
-            border-radius: 999px;
-            padding: 0.3rem 0.6rem;
+            gap: 0.4rem;
+        }
+
+        .legend-line {
+            width: 18px;
+            height: 2px;
+            background: #2563eb;
+        }
+
+        .legend-line-reflected { background: #0f766e; }
+
+        .animation-toggle {
+            flex: 0 0 32px;
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            color: #475569;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .animation-toggle:hover,
+        .animation-toggle:focus-visible {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
         }
 
         .section-block {
@@ -351,19 +278,18 @@
             text-decoration: underline;
         }
 
-        @keyframes satelliteDrift {
-            0%, 100% { transform: translate(0, 0) rotate(-4deg); }
-            50% { transform: translate(18px, -10px) rotate(4deg); }
+        @keyframes satelliteAttitude {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
         }
 
-        @keyframes beamPulse {
-            0%, 100% { opacity: 0.28; }
-            50% { opacity: 0.9; }
+        @keyframes signalTravel {
+            to { stroke-dashoffset: -66; }
         }
 
-        @keyframes weatherMove {
-            0%, 100% { transform: translateX(0); opacity: 0.65; }
-            50% { transform: translateX(18px); opacity: 0.95; }
+        @keyframes phaseSweep {
+            from { transform: translateX(-12px); }
+            to { transform: translateX(92px); }
         }
 
         @keyframes flowLine {
@@ -372,28 +298,54 @@
         }
 
         @media (max-width: 900px) {
-            .topic-hero,
             .concept-grid,
             .metric-grid,
             .pipeline {
                 grid-template-columns: 1fr;
             }
 
-            .orbit-visual {
-                min-height: 270px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .main-content {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .card { padding: 1rem; }
+            .topic-title { font-size: 1.6rem; }
+            .topic-kicker { font-size: 0.75rem; }
+            .network-stage { aspect-ratio: 4 / 3; }
+            .network-label { font-size: 0.7rem; }
+            .label-satellite,
+            .label-direct { left: 18.6%; }
+            .label-ris { left: 79.6%; }
+            .label-reflected { left: auto; right: 4%; transform: translateY(-50%); }
+            .network-legend { gap: 0.35rem 0.6rem; font-size: 0.7rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .orbit-visual:not(.motion-enabled) * {
+                animation: none !important;
             }
         }
     </style>
 </head>
 <body>
     <div class="sidebar">
-        <h1>Qihao Li</h1>
+        <h1 class="site-heading"><span>Qihao Li</span><a class="language-switch" href="zh/satellite-terrestrial-integration.html" lang="zh-CN" hreflang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></h1>
         <nav>
             <a href="index.html"><i class="fas fa-user"></i> About</a>
             <a href="news.html"><i class="fas fa-newspaper"></i> News</a>
             <a href="research.html" class="active"><i class="fas fa-microscope"></i> Research</a>
             <a href="publications.html"><i class="fas fa-book"></i> Publications</a>
             <a href="projects.html"><i class="fas fa-project-diagram"></i> Projects</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> Team</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching</a>
             <a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a>
         </nav>
     </div>
@@ -409,21 +361,114 @@
                             This page summarizes the paper "Coverage Optimization in RIS-enabled Satellite-Terrestrial Networks: A Digital Twin-based Spatial-Temporal Approach." The work addresses how LEO satellite systems, terrestrial users, and reconfigurable intelligent surfaces can be jointly optimized under fast orbital dynamics, weather-dependent attenuation, interference coupling, and partial observability.
                         </p>
                     </div>
-                    <div class="orbit-visual" aria-label="Animated RIS-enabled satellite-terrestrial network diagram">
-                        <div class="visual-caption">
-                            <span class="visual-chip"><i class="fas fa-satellite"></i> LEO link</span>
-                            <span class="visual-chip"><i class="fas fa-th"></i> RIS reflection</span>
+                    <figure class="orbit-visual" aria-label="Animated RIS-enabled satellite-terrestrial network diagram">
+                        <div class="network-stage">
+                            <svg class="network-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="ris-scene-title ris-scene-description">
+                                <title id="ris-scene-title">Direct and RIS-assisted satellite coverage</title>
+                                <desc id="ris-scene-description">A LEO satellite serves one ground terminal directly through a blue link. A second teal link travels from the satellite to a rooftop reconfigurable intelligent surface and reflects toward another terminal. Moving marks indicate signal flow, and a sweep across the RIS represents phase reconfiguration. The layout is a conceptual illustration, not a simulated trajectory.</desc>
+                                <defs>
+                                    <pattern id="ris-scene-solar" width="12" height="12" patternUnits="userSpaceOnUse">
+                                        <rect width="12" height="12" fill="#2455a4"/>
+                                        <path d="M0 0H12V12" fill="none" stroke="#79a5df" stroke-width="0.7"/>
+                                    </pattern>
+                                    <pattern id="ris-scene-tiles" width="10" height="10" patternUnits="userSpaceOnUse">
+                                        <rect width="10" height="10" fill="#0f766e"/>
+                                        <rect x="1.5" y="1.5" width="7" height="7" rx="0.6" fill="#53b9a6"/>
+                                        <rect x="3.5" y="3.5" width="3" height="3" fill="#c6f0e3"/>
+                                    </pattern>
+                                    <pattern id="ris-scene-windows" width="14" height="16" patternUnits="userSpaceOnUse">
+                                        <rect x="4" y="4" width="4" height="6" fill="#a9bacb"/>
+                                    </pattern>
+                                    <clipPath id="ris-scene-face"><rect width="80" height="58" rx="1"/></clipPath>
+                                    <g id="ris-scene-building">
+                                        <path d="M0 0 40 -12 70 0 30 13Z" fill="#eef3f7" stroke="#c5d2dd"/>
+                                        <path d="M0 0 30 13 30 75 0 62Z" fill="#d7e1e9"/>
+                                        <path d="M30 13 70 0 70 62 30 75Z" fill="#bdcbd8"/>
+                                        <path d="M0 0 30 13 30 75 0 62Z" fill="url(#ris-scene-windows)" opacity="0.7"/>
+                                        <path d="M30 13 70 0 70 62 30 75Z" fill="url(#ris-scene-windows)" opacity="0.5"/>
+                                        <path d="M7 5V58M15 8V61M23 11V65" stroke="#f4f7fa" stroke-width="1"/>
+                                    </g>
+                                    <g id="ris-scene-terminal">
+                                        <ellipse cy="8" rx="23" ry="7" fill="#d8e2ea"/>
+                                        <path d="M-10 1H10L8 -22H-8Z" fill="#f8fafc" stroke="#73879b" stroke-width="1.2"/>
+                                        <rect x="-6" y="-19" width="12" height="13" rx="1" fill="#c0d6ed"/>
+                                        <path d="M0 -22V-33M-5 -30Q0 -35 5 -30M-9 -35Q0 -44 9 -35" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                        <path d="M-12 2H12" stroke="#73879b" stroke-width="2"/>
+                                    </g>
+                                </defs>
+
+                                <path d="M100 150Q190 90 300 90T820 120" fill="none" stroke="#b8c8d8" stroke-width="1.2" stroke-dasharray="5 7"/>
+                                <path d="m801 114 19 6-18 5" fill="none" stroke="#b8c8d8" stroke-width="1.2"/>
+                                <path d="M95 309 490 213 884 317 489 421Z" fill="#eaf0f3"/>
+                                <path d="M95 309 489 421V429L95 317Z" fill="#d5e0e7"/>
+                                <path d="M489 421 884 317V325L489 429Z" fill="#c7d6df"/>
+                                <path d="M160 309 493 230 812 316 489 399Z" fill="none" stroke="#d7e2e9" stroke-width="1"/>
+                                <path d="M240 276 643 385M353 249 756 359M178 333 563 240M294 366 677 273" fill="none" stroke="#fff" stroke-width="10"/>
+                                <path d="M240 276 643 385M353 249 756 359M178 333 563 240M294 366 677 273" fill="none" stroke="#cedbe4" stroke-width="0.8" stroke-dasharray="5 5"/>
+
+                                <path d="m180 300 67 -16 28 8-68 17Z" fill="#d4e7df"/>
+                                <path d="m706 320 60 -15 38 11-61 15Z" fill="#d4e7df"/>
+                                <path d="m394 371 52 -13 28 8-53 14Z" fill="#d4e7df"/>
+                                <use href="#ris-scene-building" transform="translate(155 260) scale(.8)"/>
+                                <use href="#ris-scene-building" transform="translate(215 235) scale(.7)"/>
+                                <use href="#ris-scene-building" transform="translate(409 210) scale(1.05)"/>
+                                <use href="#ris-scene-building" transform="translate(477 238) scale(.65)"/>
+                                <use href="#ris-scene-building" transform="translate(755 263) scale(.7)"/>
+                                <use href="#ris-scene-building" transform="translate(801 288) scale(.55)"/>
+
+                                <path d="M300 112 300 307" stroke="#2563eb" stroke-width="10" opacity="0.055"/>
+                                <path d="M300 112 630 202 700 307" fill="none" stroke="#0f766e" stroke-width="10" opacity="0.065" stroke-linejoin="round"/>
+                                <path d="M300 112 300 307" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.45"/>
+                                <path d="M300 112 630 202 700 307" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.45"/>
+                                <path class="signal-flow" d="M300 112 300 307" stroke="#2563eb"/>
+                                <path class="signal-flow signal-ris" d="M300 112 630 202 700 307" stroke="#0f766e"/>
+
+                                <g transform="translate(300 90)">
+                                    <g class="satellite-body">
+                                        <path d="M-30 -2H-17M17 -2H30" stroke="#8c9bac" stroke-width="4"/>
+                                        <path d="M-101 -21 -30 -13 -30 16 -101 8Z" fill="url(#ris-scene-solar)" stroke="#7596c3" stroke-width="1.2"/>
+                                        <path d="M30 -13 101 -21 101 8 30 16Z" fill="url(#ris-scene-solar)" stroke="#7596c3" stroke-width="1.2"/>
+                                        <path d="M-18 -17 5 -22 19 -12 -5 -7Z" fill="#f5e5b6" stroke="#b8a470"/>
+                                        <path d="M-18 -17 -5 -7 -5 17 -18 8Z" fill="#c6a96c"/>
+                                        <path d="M-5 -7 19 -12 19 10 -5 17Z" fill="#ead39c" stroke="#b8a470"/>
+                                        <path d="M-1 -2 13 -5V6L-1 10Z" fill="#f8fafc" stroke="#aebbc8"/>
+                                        <path d="M-8 13Q0 29 12 15" fill="#e3eaf0" stroke="#8294a7" stroke-width="1.3"/>
+                                        <path d="M2 22V27M19 -10 28 -25" stroke="#8294a7" stroke-width="1.3"/>
+                                    </g>
+                                </g>
+
+                                <g>
+                                    <path d="M578 272 644 252 685 268 620 290Z" fill="#d4dee6"/>
+                                    <path d="M578 272 620 290V326L578 308Z" fill="#c0ceda"/>
+                                    <path d="M620 290 685 268V304L620 326Z" fill="#aebfce"/>
+                                    <path d="M587 277V301M597 281V305M607 285V309M633 290V311M648 285V306M663 280V301" stroke="#edf3f7" stroke-width="2"/>
+                                    <path d="M613 235V271M651 224V259" stroke="#7c8f9d" stroke-width="4"/>
+                                    <path d="M590 185 670 160 676 164 596 189Z" fill="#93d1c2"/>
+                                    <path d="M670 160 676 164V222L670 218Z" fill="#065f55"/>
+                                    <g transform="matrix(1,-.3125,0,1,590,185)">
+                                        <rect width="80" height="58" rx="1" fill="url(#ris-scene-tiles)" stroke="#066457" stroke-width="1.5"/>
+                                        <g clip-path="url(#ris-scene-face)"><rect class="ris-scan" x="0" y="0" width="12" height="58" fill="#dbfff0" opacity="0.45"/></g>
+                                    </g>
+                                </g>
+
+                                <use href="#ris-scene-terminal" transform="translate(300 340)" color="#2563eb"/>
+                                <use href="#ris-scene-terminal" transform="translate(700 340)" color="#0f766e"/>
+                                <path d="M700 314v-7" stroke="#0f766e" stroke-width="1.5"/>
+                                <path d="M300 314v-7" stroke="#2563eb" stroke-width="1.5"/>
+                            </svg>
+                            <span class="network-label label-satellite">LEO satellite</span>
+                            <span class="network-label label-ris">RIS array</span>
+                            <span class="network-label label-direct">Direct user</span>
+                            <span class="network-label label-reflected">RIS user</span>
                         </div>
-                        <div class="satellite"></div>
-                        <div class="beam beam-direct"></div>
-                        <div class="beam beam-ris"></div>
-                        <div class="beam beam-reflect"></div>
-                        <div class="weather-cell"></div>
-                        <div class="ris-panel"></div>
-                        <div class="ground-user user-a"></div>
-                        <div class="ground-user user-b"></div>
-                        <div class="ground-user user-c"></div>
-                    </div>
+                        <figcaption class="network-caption">
+                            <div class="network-legend">
+                                <span><i class="legend-line" aria-hidden="true"></i>Direct link</span>
+                                <span><i class="legend-line legend-line-reflected" aria-hidden="true"></i>RIS-assisted</span>
+                            </div>
+                            <button class="animation-toggle" type="button" aria-label="Pause animation" title="Pause animation" aria-pressed="false"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        </figcaption>
+                    </figure>
                 </div>
 
                 <div class="section-block">
@@ -529,5 +574,23 @@
             </section>
         </div>
     </main>
+    <script>
+        const networkVisual = document.querySelector('.orbit-visual');
+        const playbackButton = networkVisual.querySelector('.animation-toggle');
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function setPlayback(paused) {
+            networkVisual.classList.toggle('is-paused', paused);
+            networkVisual.classList.toggle('motion-enabled', !paused);
+            playbackButton.setAttribute('aria-pressed', String(paused));
+            playbackButton.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+            playbackButton.title = paused ? 'Play animation' : 'Pause animation';
+            playbackButton.querySelector('i').className = paused ? 'fas fa-play' : 'fas fa-pause';
+        }
+
+        setPlayback(motionPreference.matches);
+        playbackButton.addEventListener('click', () => setPlayback(!networkVisual.classList.contains('is-paused')));
+        motionPreference.addEventListener('change', event => setPlayback(event.matches));
+    </script>
 </body>
 </html>

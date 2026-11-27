@@ -135,6 +135,15 @@
         }
 
         @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .main-content {
+                width: 100%;
+                min-width: 0;
+            }
+
             .publications-container {
                 padding: 0.5rem;
             }
@@ -156,13 +165,15 @@
 </head>
 <body>
     <div class="sidebar">
-        <h1>Qihao Li</h1>
+        <h1 class="site-heading"><span>Qihao Li</span><a class="language-switch" href="zh/publications.html" lang="zh-CN" hreflang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></h1>
         <nav>
             <a href="index.html"><i class="fas fa-user"></i> About</a>
             <a href="news.html"><i class="fas fa-newspaper"></i> News</a>
             <a href="research.html"><i class="fas fa-microscope"></i> Research</a>
             <a href="publications.html" class="active"><i class="fas fa-book"></i> Publications</a>
             <a href="projects.html"><i class="fas fa-project-diagram"></i> Projects</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> Team</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching</a>
             <a href="index.html#contact"><i class="fas fa-envelope"></i> Contact</a>
         </nav>
     </div>
@@ -175,7 +186,12 @@
                     <div class="publication-item">
                         <span class="pub-index">[B1]</span>
                         <div class="pub-title">Channel-Awareness and Dependability in Industrial Internet of Things</div>
-                        <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, K. Zhang, M. Cheffena, F. Hu</div>
+                        <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, K. Zhang, M. Cheffena and F. Hu</div>
+                        <div class="pub-venue">Springer Nature</div>
+                        <div class="pub-meta">
+                            <span><i class="fas fa-calendar"></i><time datetime="2027-01">Jan 2027</time></span>
+                            <span><i class="fas fa-barcode"></i>eBook ISBN: 978-3-032-30842-9</span>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -218,6 +234,17 @@
 
                     <div class="publication-item">
                         <span class="pub-index">[J4]</span>
+                        <div class="pub-title">Federated Learning-Based Topology-Aware Traffic Prediction With Directional Alignment in Industrial IoT</div>
+                        <div class="pub-authors">T. Yang, <strong>Q. Li</strong>, C. Zhou, H. Peng, P. Yang and F. Hu</div>
+                        <div class="pub-venue">IEEE Internet of Things Journal</div>
+                        <div class="pub-meta">
+                            <span><i class="fas fa-calendar"></i><time datetime="2026-10-15">Oct 15, 2026</time></span>
+                            <span><i class="fas fa-layer-group"></i>Vol. 13, No. 20, pp. 46652-46665</span>
+                        </div>
+                    </div>
+
+                    <div class="publication-item">
+                        <span class="pub-index">[J5]</span>
                         <div class="pub-title">Digital-Twin-Enabled Industrial IoT: Vision, Framework, and Future Directions</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, N. Zhang, W. Zhang, F. Hu</div>
                         <div class="pub-venue">IEEE Wireless Communications Magazine</div>
@@ -228,7 +255,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J5]</span>
+                        <span class="pub-index">[J6]</span>
                         <div class="pub-title">Channel-Aware Latency Tail Taming in Industrial IoT</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, J. Chen, M. Cheffena, X. Shen</div>
                         <div class="pub-venue">IEEE Transactions on Wireless Communications</div>
@@ -239,7 +266,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J6]</span>
+                        <span class="pub-index">[J7]</span>
                         <div class="pub-title">Channel-based Optimal Back-off Delay Control in Delay-Constrained Industrial WSNs</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, N. Zhang, M. Cheffena, X. Shen</div>
                         <div class="pub-venue">IEEE Transactions on Wireless Communications</div>
@@ -250,7 +277,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J7]</span>
+                        <span class="pub-index">[J8]</span>
                         <div class="pub-title">Exploiting Dispersive Power Gain and Delay Spread for Sybil Detection in Industrial WSNs: A Multi-Kernel Approach</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, M. Cheffena</div>
                         <div class="pub-venue">IEEE Transactions on Wireless Communications</div>
@@ -261,7 +288,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J8]</span>
+                        <span class="pub-index">[J9]</span>
                         <div class="pub-title">Secure Access Strategy for SatMEC Systems: Risk-Aware Service Selection in the Presence of Eavesdropping Satellites</div>
                         <div class="pub-authors">H. Liang, Z. Wu, <strong>Q. Li</strong>, N. Cheng, L. Shi, W. Wang</div>
                         <div class="pub-venue">IEEE Transactions on Communications</div>
@@ -271,7 +298,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J9]</span>
+                        <span class="pub-index">[J10]</span>
                         <div class="pub-title">AI-Native Network Digital Twin for Intelligent Network Management in 6G</div>
                         <div class="pub-authors">W. Wen, X. Huang, M. Qin, <strong>Q. Li</strong>, N. Cheng, H. Tom Luan</div>
                         <div class="pub-venue">IEEE Network</div>
@@ -281,7 +308,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J10]</span>
+                        <span class="pub-index">[J11]</span>
                         <div class="pub-title">Joint NLoS Predictive Beamforming and Power Allocation for SS-OTFS-Enabled ISAC in Vehicular Networks</div>
                         <div class="pub-authors">Z. Li, F. Hu, Z. Ling, S. Song, <strong>Q. Li</strong></div>
                         <div class="pub-venue">IEEE Transactions on Intelligent Transportation Systems</div>
@@ -292,7 +319,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J11]</span>
+                        <span class="pub-index">[J12]</span>
                         <div class="pub-title">Modeling Realistic Adversarial Traffic Against Deep Learning-Based Intrusion Detection System in Industrial IoT</div>
                         <div class="pub-authors">W. Yao, H. Peng, <strong>Q. Li</strong>, Xuemin Shen</div>
                         <div class="pub-venue">IEEE Internet of Things Journal</div>
@@ -303,7 +330,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J12]</span>
+                        <span class="pub-index">[J13]</span>
                         <div class="pub-title">Mixture of Gradient: A Unified Enhancing Approach for Deep Learning-based Wireless Network Optimization</div>
                         <div class="pub-authors">N. Cheng, L. Ma, Y. Dai, X. Wang, <strong>Q. Li</strong>, W. Quan, H. Liang, X. (Sherman) Shen</div>
                         <div class="pub-venue">IEEE Internet of Things Journal</div>
@@ -314,7 +341,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J13]</span>
+                        <span class="pub-index">[J14]</span>
                         <div class="pub-title">Age of Information Minimization in Aerial IRS Assisted Covert Communication for Internet of Things Networks</div>
                         <div class="pub-authors">D. Wang, L. Cao, W. Shen, Z. Li, <strong>Q. Li</strong></div>
                         <div class="pub-venue">IEEE Internet of Things Journal</div>
@@ -325,7 +352,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J14]</span>
+                        <span class="pub-index">[J15]</span>
                         <div class="pub-title">Single Source Cross-Domain Bearing Fault Diagnosis via Multi-Pseudo Domain Augmented Adversarial Domain-Invariant Learning</div>
                         <div class="pub-authors">Y. Bi, R. Fu, C. Jiang, G. Han, Z. Yin, L. Zhao, <strong>Q. Li</strong></div>
                         <div class="pub-venue">IEEE Internet of Things Journal</div>
@@ -337,7 +364,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J15]</span>
+                        <span class="pub-index">[J16]</span>
                         <div class="pub-title">AoI-Aware Waveform Design for Cooperative Joint Radar-Communications Systems with Online Prediction of Radar Target Property</div>
                         <div class="pub-authors">Z. Li, F. Hu, <strong>Q. Li</strong>, Z. Ling, Z. Chang, Timo Hamalainen</div>
                         <div class="pub-venue">IEEE Transactions on Communications</div>
@@ -349,7 +376,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J16]</span>
+                        <span class="pub-index">[J17]</span>
                         <div class="pub-title">IRS-Assisted High-Speed Train Communications: Performance Analysis and Optimal Configuration</div>
                         <div class="pub-authors">M. Gao, B. Ai, Y. Niu, <strong>Q. Li</strong>, Z. Han, Z. Zhong, X. Shen, N. Wang</div>
                         <div class="pub-venue">IEEE Internet of Things Journal</div>
@@ -360,7 +387,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J17]</span>
+                        <span class="pub-index">[J18]</span>
                         <div class="pub-title">ShuttleBus: Dense Packet Assembling with QUIC Multi-Stream Independent Transfer for Massive IoT</div>
                         <div class="pub-authors">B. He, J. Wang, Q. Qi, Q. Ye, <strong>Q. Li</strong>, J. Liao, X. Shen</div>
                         <div class="pub-venue">IEEE Transactions on Mobile Computing</div>
@@ -372,7 +399,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J18]</span>
+                        <span class="pub-index">[J19]</span>
                         <div class="pub-title">Adaptive Resource Allocation for Diverse Safety Message Transmissions in Vehicular Networks</div>
                         <div class="pub-authors">J. Chen, H. Wu, P. Yang, F. Lyu, <strong>Q. Li</strong>, X. Shen</div>
                         <div class="pub-venue">IEEE Transactions on Intelligent Transportation Systems</div>
@@ -383,7 +410,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J19]</span>
+                        <span class="pub-index">[J20]</span>
                         <div class="pub-title">Approximate maximum likelihood serial decision-feedback equaliser and Tomlinson–Harashima pre-equalisation</div>
                         <div class="pub-authors">L. Song, A. Hjorungnes, MR Bhatnagar, <strong>Q. Li</strong></div>
                         <div class="pub-venue">IET Communications</div>
@@ -394,7 +421,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J20]</span>
+                        <span class="pub-index">[J21]</span>
                         <div class="pub-title">Multi-Tier Multi-Resource Allocation for Latency-Aware Applications in Mobile Edge Networks: A DRL-Based Approach</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, C. Zhou, H. Peng, F. Hu</div>
                         <div class="pub-venue">IEEE Transactions on Vehicular Technology</div>
@@ -404,7 +431,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J21]</span>
+                        <span class="pub-index">[J22]</span>
                         <div class="pub-title">Group Transmission: A Protocol for Mobile VR Video Transmission</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, C. Zhou, F. Hu</div>
                         <div class="pub-venue">IEEE Transactions on Mobile Computing</div>
@@ -414,7 +441,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J22]</span>
+                        <span class="pub-index">[J23]</span>
                         <div class="pub-title">Digital Twin-enabled Topology-aware Traffic Prediction with Sparsity Data in Industrial IoT</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, W. Wu, H. Peng, T. H. Luan, F. Hu</div>
                         <div class="pub-venue">Journal paper</div>
@@ -424,7 +451,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[J23]</span>
+                        <span class="pub-index">[J24]</span>
                         <div class="pub-title">GNN-Driven Orbit- and Array-Aware Resource Control for LWA-based Massive MIMO LEO Satellite Constellations</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, C. Zhou, T. H. Luan, F. Hu</div>
                         <div class="pub-venue">Journal paper</div>
@@ -438,8 +465,19 @@
             <section class="publication-section">
                 <h2 class="section-title">Refereed Conference Papers</h2>
                 <div class="publication-list">
-                    <div class="publication-item">
+                    <div class="publication-item" id="conference-edge-computing-2026">
                         <span class="pub-index">[C1]</span>
+                        <div class="pub-title">Edge Computing Assisted Effective Coverage Optimization for Meta-Material Industrial IoT</div>
+                        <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, H. Peng and F. Hu</div>
+                        <div class="pub-venue">2026 IEEE/CIC International Conference on Communications in China (ICCC)</div>
+                        <div class="pub-meta">
+                            <span><i class="fas fa-calendar" aria-hidden="true"></i>2026</span>
+                            <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>Wuhan, China</span>
+                        </div>
+                    </div>
+
+                    <div class="publication-item" id="conference-icct-2025">
+                        <span class="pub-index">[C2]</span>
                         <div class="pub-title">Coverage Optimization in RIS-enabled Satellite-Ground Networks: A Digital Twin-based Spatial-Temporal Approach</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, T. Yang, Q. Ye, H. Wu, F. Hu</div>
                         <div class="pub-venue">IEEE ICCT 2025</div>
@@ -449,8 +487,8 @@
                         </div>
                     </div>
 
-                    <div class="publication-item">
-                        <span class="pub-index">[C2]</span>
+                    <div class="publication-item" id="conference-vtc-2025">
+                        <span class="pub-index">[C3]</span>
                         <div class="pub-title">Digital-Twin-Enabled Channel Access and Power Control for Smart Grids in Communication Networks</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, Q. Ye, F. Hu</div>
                         <div class="pub-venue">IEEE VTC 2025</div>
@@ -460,7 +498,7 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C3]</span>
+                        <span class="pub-index">[C4]</span>
                         <div class="pub-title">Digital Twin-enabled Channel Access Control in Industrial IoT</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, F. Hu</div>
                         <div class="pub-venue">IEEE/CIC ICCC 2024</div>
@@ -470,168 +508,168 @@
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C4]</span>
+                        <span class="pub-index">[C5]</span>
                         <div class="pub-title">Digital twin-enabled Channel Access and Power Control Optimization in Industrial IoT</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, M. Li, N. Zhang, F. Hu</div>
                         <div class="pub-venue">IEEE Globecom 2024</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C5]</span>
+                        <span class="pub-index">[C6]</span>
                         <div class="pub-title">Digital twin-based Intrusion Detection in Smart Grid: A Multi-kernel Knowledge Replay Approach</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, M. Li, J. Kang, F. Hu</div>
                         <div class="pub-venue">IEEE Globecom 2024</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C6]</span>
+                        <span class="pub-index">[C7]</span>
                         <div class="pub-title">Digital Twin-Enabled Intelligent Congestion Control for QUIC-based E2E Communication</div>
                         <div class="pub-authors">T. Yang, <strong>Q. Li</strong>, C. Guo, M. Wang, C. Liang, H. Liang</div>
                         <div class="pub-venue">IEEE VTC 2025-Fall</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C7]</span>
+                        <span class="pub-index">[C8]</span>
                         <div class="pub-title">A Device-Cooperative-based Scheme for Federated Learning with Unreliable Communications in IIoT</div>
                         <div class="pub-authors">T. Yang, <strong>Q. Li</strong>, C. Liang, Z. Ling, F. Hu</div>
                         <div class="pub-venue">IEEE MASS 2025</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C8]</span>
+                        <span class="pub-index">[C9]</span>
                         <div class="pub-title">End-to-end Flow Scheduling Optimization for Industrial 5G and TSN Integrated Networks</div>
                         <div class="pub-authors">H. Liu, M. Li, F. Gu, <strong>Q. Li</strong>, W. Zhang, S. Guo</div>
                         <div class="pub-venue">IEEE Globecom 2024</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C9]</span>
+                        <span class="pub-index">[C10]</span>
                         <div class="pub-title">Sensing-Communication Trade-off in Vehicular Network with Spatially-Spread OTFS Modulation: An AoI-and-CRB-based Power Allocation Scheme</div>
                         <div class="pub-authors">Z. Li, F. Hu, Z. Ling, S. Song, <strong>Q. Li</strong></div>
                         <div class="pub-venue">IEEE Globecom 2024</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C10]</span>
+                        <span class="pub-index">[C11]</span>
                         <div class="pub-title">Energy Consumption Prediction for Manufacturing in Industrial IoT Based on Heterogeneous GNN</div>
                         <div class="pub-authors">X. Su, M. Li, <strong>Q. Li</strong>, C. Chen, S. Guo, X. Wang</div>
                         <div class="pub-venue">IEEE/CIC ICCC 2024</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C11]</span>
+                        <span class="pub-index">[C12]</span>
                         <div class="pub-title">Intelligent Congestion Control in QUIC for Reliable E2E Communication Network: A Digital Twin-based Approach</div>
                         <div class="pub-authors">T. Yang, <strong>Q. Li</strong>, F. Hu</div>
                         <div class="pub-venue">IEEE/CIC ICCC 2024</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C12]</span>
+                        <span class="pub-index">[C13]</span>
                         <div class="pub-title">Optimizing Information Propagation for Blockchain-empowered Mobile AIGC: A Graph Attention Network Approach</div>
                         <div class="pub-authors">J. Liao, J. Wen, J. Kang, Y. Zhang, J. Du, <strong>Q. Li</strong>, W. Zhang, D. Yang</div>
                         <div class="pub-venue">IEEE IWCMC 2024</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C13]</span>
+                        <span class="pub-index">[C14]</span>
                         <div class="pub-title">Efficient Federated Learning in Mobile Vehicular Networks: Intelligent User Selection and Resource Optimization</div>
                         <div class="pub-authors">T. Yang, <strong>Q. Li</strong>, N. Zhang, L. Zhao, F. Hu</div>
                         <div class="pub-venue">IEEE VTC 2024</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C14]</span>
+                        <span class="pub-index">[C15]</span>
                         <div class="pub-title">Optimizing Waveform Power Allocation in Cognitive DFRC Systems: An Individual User AoI Preference-Based Approach</div>
                         <div class="pub-authors">Z. Li, F. Hu, <strong>Q. Li</strong>, Z. Chang, T. Hamalainen</div>
                         <div class="pub-venue">IEEE Globecom 2023</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C15]</span>
+                        <span class="pub-index">[C16]</span>
                         <div class="pub-title">Online Traffic Prediction in Multi-RAT Heterogeneous Network: A User-Cybertwin Asynchronous Learning Approach</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, W. Wen, W. Zhang, X. Shen</div>
                         <div class="pub-venue">IEEE PIMRC 2023</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C16]</span>
+                        <span class="pub-index">[C17]</span>
                         <div class="pub-title">Poisson Game with Population Uncertainty for Mobile Edge Computing Networks</div>
                         <div class="pub-authors">L. Hui, W. Yang, <strong>Q. Li</strong>, W. Zhang</div>
                         <div class="pub-venue">IEEE/CIC ICCC 2022</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C17]</span>
+                        <span class="pub-index">[C18]</span>
                         <div class="pub-title">QoE-driven Mobile 360 Video Streaming: Predictive View Generation and Dynamic Tile Selection</div>
                         <div class="pub-authors">Z. Huang, P. Yang, N. Zhang, F. Lyu, <strong>Q. Li</strong>, W. Wen, X. Shen</div>
                         <div class="pub-venue">IEEE/CIC ICCC 2021</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C18]</span>
+                        <span class="pub-index">[C19]</span>
                         <div class="pub-title">Covert communication via dynamic spectrum control-assisted transmission scheme</div>
                         <div class="pub-authors">C. Li, Z. Li, H. Wu, <strong>Q. Li</strong>, L. Guan, X. Shen</div>
                         <div class="pub-venue">IEEE Globecom 2021</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C19]</span>
+                        <span class="pub-index">[C20]</span>
                         <div class="pub-title">Joint Distributed Beamforming and Backscatter Cooperation for UAV-Assisted WPSNs</div>
                         <div class="pub-authors">Z. Mao, F. Hu, <strong>Q. Li</strong>, W. Wen, X. Shen</div>
                         <div class="pub-venue">IEEE Globecom 2021</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C20]</span>
+                        <span class="pub-index">[C21]</span>
                         <div class="pub-title">Channel-based Sybil Detection in Industrial WSNs: A Multi-kernel Approach</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, K. Zhang, M. Cheffena, X. Shen</div>
                         <div class="pub-venue">IEEE Globecom 2017</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C21]</span>
+                        <span class="pub-index">[C22]</span>
                         <div class="pub-title">Channel-based Sampling Rate and Queuing State Control in Delay-Constraint Industrial WSNs</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, K. Zhang, M. Cheffena, X. Shen</div>
                         <div class="pub-venue">IEEE Globecom 2017</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C22]</span>
+                        <span class="pub-index">[C23]</span>
                         <div class="pub-title">A Measurement-based Boundary Estimation Approach for Localization in Industrial WSNs</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, K. Zhang, M. Cheffena, X. Shen</div>
                         <div class="pub-venue">IEEE ICC 2017</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C23]</span>
+                        <span class="pub-index">[C24]</span>
                         <div class="pub-title">Exploiting Dispersive Power Gain and Delay Spread for Sybil Detection in Industrial WSNs</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, K. Zhang, M. Cheffena, X. Shen</div>
                         <div class="pub-venue">IEEE/CIC ICCC 2016</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C24]</span>
+                        <span class="pub-index">[C25]</span>
                         <div class="pub-title">Power Delay Profile Analysis and Modelling for Industrial Indoor Channel</div>
                         <div class="pub-authors">Y. Ai, M. Cheffena, <strong>Q. Li</strong></div>
                         <div class="pub-venue">EuCAP 2015</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C25]</span>
+                        <span class="pub-index">[C26]</span>
                         <div class="pub-title">Radio Frequency Measurements and Capacity Analysis for Industrial Indoor Environments</div>
                         <div class="pub-authors">Y. Ai, M. Cheffena, <strong>Q. Li</strong></div>
                         <div class="pub-venue">EuCAP 2015</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C26]</span>
+                        <span class="pub-index">[C27]</span>
                         <div class="pub-title">Performance Evaluation of the GCR Block ACK Mechanism in IEEE 802.11aa Networks</div>
                         <div class="pub-authors"><strong>Q. Li</strong>, L. Jiao, F. Y. Li</div>
                         <div class="pub-venue">European Wireless 2013</div>
                     </div>
 
                     <div class="publication-item">
-                        <span class="pub-index">[C27]</span>
+                        <span class="pub-index">[C28]</span>
                         <div class="pub-title">Feedback Control Game for Channel State Information in Wireless Networks</div>
                         <div class="pub-authors">L. Song, Z. Han, <strong>Q. Li</strong>, B. Jiao</div>
                         <div class="pub-venue">IEEE ICC 2011</div>

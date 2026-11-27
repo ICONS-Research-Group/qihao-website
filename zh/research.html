@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究方向 · 李启豪</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .research-area {
+            margin-bottom: 3rem;
+            scroll-margin-top: 2rem;
+        }
+        .research-content {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .research-image {
+            flex: 0 0 300px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .research-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .research-details {
+            flex: 1;
+            min-width: 0;
+        }
+        .research-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .highlight-card {
+            background: rgba(37, 99, 235, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .highlight-card-link {
+            display: block;
+            border: 1px solid rgba(37, 99, 235, 0.14);
+        }
+        .highlight-card-link:hover {
+            background: rgba(37, 99, 235, 0.1);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        .highlight-card-link .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.65rem;
+        }
+        .highlight-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .research-publications {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        @media (max-width: 980px) {
+            .main-content {
+                min-width: 0;
+            }
+            .research-content {
+                flex-direction: column;
+            }
+            .research-image {
+                flex-basis: auto;
+                width: 100%;
+            }
+            .research-details {
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .main-content > .card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1 class="site-heading"><span>李启豪</span><a class="language-switch" href="../research.html" lang="en" hreflang="en">English</a></h1>
+        <nav>
+            <a href="index.html"><i class="fas fa-user"></i> 个人简介</a>
+            <a href="news.html"><i class="fas fa-newspaper"></i> 学术动态</a>
+            <a href="research.html" class="active"><i class="fas fa-microscope"></i> 研究方向</a>
+            <a href="publications.html"><i class="fas fa-book"></i> 学术成果</a>
+            <a href="projects.html"><i class="fas fa-project-diagram"></i> 科研项目</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> 团队</a>
+            <a href="teaching.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> 教学</a>
+            <a href="index.html#contact"><i class="fas fa-envelope"></i> 联系方式</a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <section class="card">
+            <h2>研究方向</h2>
+
+            <div id="iot" class="research-area">
+                <h3>工业物联网</h3>
+                <div class="research-content">
+                    <div class="research-image">
+                        <img src="../images/iot.jpg" alt="工业物联网研究">
+                    </div>
+                    <div class="research-details">
+                        <p>我们的 <strong>工业物联网</strong> 研究关注工厂和关键任务场景中运营技术（OT）与信息技术（IT）融合所带来的通信、控制和可信性问题。我们设计无线协议栈、资源分配与信息物理协同机制，提高强干扰和移动条件下通信的确定性、吞吐量与安全性，并将现场感知和执行连接到边缘与云端分析。主要方向包括：</p>
+
+                        <div class="research-highlights">
+                            <a class="highlight-card highlight-card-link" href="industrial-wireless-field-networks.html">
+                                <h4><i class="fas fa-industry"></i> 工业无线与现场网络</h4>
+                                <p>研究工业无线传感器网络、MAC 与调度、信道接入和协议设计，支持工厂现场可靠的机器间通信。</p>
+                                <span class="read-more">查看论文解读 <i class="fas fa-arrow-right"></i></span>
+                            </a>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-bolt"></i> 确定性与低时延通信</h4>
+                                <p>面向时延和信道状态进行设计，控制长尾时延、支撑实时控制回路，并兼容既有工业系统。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-clone"></i> 数字孪生与工业信息物理系统</h4>
+                                <p>利用数字孪生进行监测、信道接入和功率控制，将虚拟模型与物理流程结合，支持智能制造。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-shield-alt"></i> 工业网络安全与韧性</h4>
+                                <p>针对工业流量特点和设备约束，研究入侵检测、对抗鲁棒性、攻击迹象识别与隐私保护。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-map-marked-alt"></i> 定位与资产态势感知</h4>
+                                <p>研究室内及现场定位、Sybil 攻击与异常检测，以及移动资产和密集部署条件下的态势感知。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-robot"></i> 边缘智能与自动化</h4>
+                                <p>将智能体能力部署在边缘，支持自动化、自适应策略以及控制器、自动导引车（AGV）和异构工业终端之间的协同。</p>
+                            </div>
+                        </div>
+
+                        <div class="research-publications">
+                            <h4>近期工作</h4>
+                            <ul>
+                                <li>工业物联网数字孪生框架及信道接入与功率控制</li>
+                                <li>面向工业无线的信道感知时延控制与长尾抑制</li>
+                                <li>工业物联网中的安全、入侵检测和对抗鲁棒性</li>
+                                <li>工业无线传感器网络协议、定位与 Sybil 攻击检测</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ambient-iot" class="research-area">
+                <h3>环境物联网</h3>
+                <div class="research-content">
+                    <div class="research-image">
+                        <img src="../images/ambient-iot.png" alt="环境物联网研究">
+                    </div>
+                    <div class="research-details">
+                        <p>环境物联网研究面向融入周围环境、可大规模部署的超低功耗设备，其中许多无需电池。我们探索如何以极低的能量和频谱开销实现可靠感知与连接，并持续开展 <strong>超材料无源物联网</strong>研究：利用人工设计的电磁表面与结构，在无需有源无线电的条件下被动地调制、引导或感知射频信号。重点包括：</p>
+
+                        <div class="research-highlights">
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-battery-empty"></i> 超低功耗与能量采集</h4>
+                                <p>面向长寿命或无源节点的能量采集、唤醒接收机与占空比控制。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-signal"></i> 反向散射与环境射频</h4>
+                                <p>面向标签和贴片级设备的反向散射通信、环境反向散射和射频感知。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-border-all"></i> 超材料无源物联网</h4>
+                                <p>利用超表面与超材料无源前端实现波束赋形、编码和信道定制，并与反向散射及环境射频链路结合，支持贴片和表面级物联网。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-layer-group"></i> 大规模部署</h4>
+                                <p>为密集环境物联网部署提供可扩展接入、与既有系统共存及多设备协调机制。</p>
+                            </div>
+                        </div>
+
+                        <div class="research-publications">
+                            <h4>近期工作</h4>
+                            <ul>
+                                <li>超低功耗环境物联网链路的协议与资源分配</li>
+                                <li>面向大规模监测的反向散射与无源感知技术</li>
+                                <li>超材料无源物联网：利用无源射频表面与结构增强反向散射、感知和共存能力</li>
+                                <li>环境物联网与下一代无线及智能系统的融合</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="wireless" class="research-area">
+                <h3>无线组网</h3>
+                <div class="research-content">
+                    <div class="research-image">
+                        <img src="../images/wireless-networking.jpg" alt="由网络切片连接的蜂窝基站、边缘服务器与终端" width="1000" height="400" loading="lazy" decoding="async">
+                    </div>
+                    <div class="research-details">
+                        <p>无线组网研究面向下一代网络的关键技术和协议，重点提升无线通信的效率、可靠性与整体性能，主要包括：</p>
+
+                        <div class="research-highlights">
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-wifi"></i> 无线通信协议</h4>
+                                <p>研究先进无线通信协议与标准。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-chart-network"></i> 网络优化</h4>
+                                <p>研究无线网络优化与性能提升方法。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-broadcast-tower"></i> 下一代无线技术</h4>
+                                <p>探索新兴无线技术及其应用。</p>
+                            </div>
+                        </div>
+
+                        <div class="research-publications">
+                            <h4>近期工作</h4>
+                            <ul>
+                                <li>先进无线组网协议研究</li>
+                                <li>无线网络优化方法</li>
+                                <li>下一代无线技术探索</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="space-air-ground" class="research-area">
+                <h3>空天地一体化网络</h3>
+                <div class="research-content">
+                    <div class="research-image">
+                        <img src="../images/wireless.jpg" alt="空天地一体化网络">
+                    </div>
+                    <div class="research-details">
+                        <p>我们的研究聚焦于 <strong>空天地一体化网络</strong> 的无缝连接，探索卫星、空中与地面异构网络如何协作，为未来 6G、物联网和车联网提供弹性覆盖、连续的低时延服务和智能资源编排。</p>
+                        <div class="research-highlights">
+                            <a class="highlight-card highlight-card-link" href="satellite-terrestrial-integration.html">
+                                <h4><i class="fas fa-satellite"></i> 星地融合</h4>
+                                <p>利用卫星和地面混合接入，为偏远或高速移动场景提供广域覆盖、应急连接和连续服务。</p>
+                                <span class="read-more">查看论文解读 <i class="fas fa-arrow-right"></i></span>
+                            </a>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-plane"></i> 无人机辅助组网</h4>
+                                <p>利用空中中继、无人机基站及自适应空地链路，实现灵活部署、流量卸载和临时扩容。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-route"></i> 跨域路由与移动性管理</h4>
+                                <p>基于异构链路的动态变化，研究跨卫星、空中与地面网络的移动感知路由、切换及会话连续性。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-brain"></i> 智能资源编排</h4>
+                                <p>针对多层网络的差异化业务需求，研究人工智能辅助的频谱、计算、缓存及功率分配。</p>
+                            </div>
+                        </div>
+
+                        <div class="research-publications">
+                            <h4>研究方向</h4>
+                            <ul>
+                                <li>面向泛在互联的卫星、无人机与地面融合组网架构</li>
+                                <li>异构网络层之间的资源分配与业务编排</li>
+                                <li>非地面网络的移动性管理、切换与低时延路由</li>
+                                <li>面向物联网、车联网、应急通信及智能交通的空天地融合网络</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="rhs" class="research-area">
+                <h3>可重构全息表面（RHS）</h3>
+                <p>可重构全息表面通过调节超表面单元控制辐射场。我们关注面向 6G 的全息波束赋形、超表面天线设计与近场通信。</p>
+                <p><a href="projects.html#metasurface-6g">相关 6G 超表面项目</a></p>
+            </div>
+
+            <div id="agents" class="research-area">
+                <h3>智能体通信与组网</h3>
+                <div class="research-content">
+                    <div class="research-image">
+                        <img src="../images/agents.jpg" alt="智能体研究">
+                    </div>
+                    <div class="research-details">
+                        <p>智能体通信与组网研究面向智能体系统的架构和协议，重点提升分布式智能体网络的通信效率和智能化能力，主要包括：</p>
+
+                        <div class="research-highlights">
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-brain"></i> 智能体智能化</h4>
+                                <p>为自主智能体设计智能通信策略。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-network-wired"></i> 智能体网络</h4>
+                                <p>研究多智能体系统架构与协议。</p>
+                            </div>
+                            <div class="highlight-card">
+                                <h4><i class="fas fa-cogs"></i> 系统集成</h4>
+                                <p>在实际场景中部署基于智能体的系统。</p>
+                            </div>
+                        </div>
+
+                        <div class="research-publications">
+                            <h4>近期工作</h4>
+                            <ul>
+                                <li>智能体通信协议开发</li>
+                                <li>多智能体系统优化</li>
+                                <li>智能体组网方案研究</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

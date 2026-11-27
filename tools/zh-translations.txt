@@ -1,0 +1,799 @@
+# English text | Chinese text
+Team | 团队
+Teaching | 教学
+Teaching and Mentoring | 教学与团队
+My research focuses on reliable wireless connections for industrial and emerging networks, from low-power sensing and radio access to network coordination and intelligent control. | 我主要研究面向工业场景和下一代网络的可靠无线连接，关注从低功耗感知、无线接入到网络协同与智能控制的关键技术。
+Industrial and ambient IoT, wireless networking, space-air-ground networks, intelligent agent communications, and reconfigurable holographic surfaces. | 工业与环境物联网、无线组网、空天地一体化网络、智能体通信、可重构全息表面。
+Reconfigurable Holographic Surfaces (RHS) | 可重构全息表面（RHS）
+Holographic beamforming, metasurface antenna design, and near-field communications for 6G. | 面向 6G 的全息波束赋形、超表面天线设计与近场通信。
+Reconfigurable holographic surfaces use tunable metasurface elements to shape radiated fields. Our interests include holographic beamforming, metasurface antenna design, and near-field communications for 6G. | 可重构全息表面通过调节超表面单元控制辐射场。我们关注面向 6G 的全息波束赋形、超表面天线设计与近场通信。
+Related 6G metasurface project | 相关 6G 超表面项目
+Research Task Lead | 课题负责人
+Dongguan University of Technology | 东莞理工
+ICONS Research Group - Qihao Li | ICONS Research Group · 李启豪
+Our group studies wireless communication and networking, with a focus on reliable industrial connectivity and intelligent networked systems. | 团队开展无线通信与网络研究，重点关注工业场景下的可靠连接和智能组网系统。
+Student Highlights | 学生动态
+Group links | 团队链接
+Group GitHub | 团队 GitHub
+Teaching - Qihao Li | 教学 · 李启豪
+Communication and Networks - Qihao Li | 通信与网络 · 李启豪
+Back to Teaching | 返回课程总览
+Undergraduate course · College of Communication Engineering, Jilin University | 本科生课程 · 吉林大学通信工程学院
+Network planning, queueing and traffic analysis, core networks, and broadband access. | 从组网与路由设计，到排队与业务量分析，再到核心网和宽带接入。
+Course details | 查看课程详情
+How is a communication network built, how are its routes and capacity planned, and how can its performance be evaluated? This course connects network architecture with graph theory, queueing, traffic analysis, and the technologies used in core and broadband access networks. | 通信网如何组建？怎样规划路由与容量，又如何评价网络性能？课程从通信网的结构与质量要求入手，用图论分析拓扑和路由，用排队论分析时延与阻塞，再以核心网和宽带接入为例理解这些概念如何落到实际系统中。
+Course type | 课程性质
+Required major course | 专业教育类必修课
+Credits | 学分
+Class hours | 学时
+56, including 8 lab hours | 56 学时（含 8 学时实验）
+Chapters and Key Topics | 章节与核心知识点
+Introduction to Communication Networks | 通信网概述
+Chapter 1 Knowledge Map | 第 1 章知识图谱
+16 topics | 16 个知识点
+Further reading: | 延伸阅读：
+3GPP TS 38.300 handover context | 3GPP TS 38.300 切换资料
+ITU-T Y.2001 overview | ITU-T Y.2001 概述
+Shared Links and Packet Forwarding | 链路共享与分组转发
+Consider two buildings connected by one uplink. Several calls and downloads can travel over that same link rather than using a separate cable for each conversation. In a circuit-switched system, resources are assigned to a connection for its lifetime; in a packet network, packets from different conversations take turns using a link. Sharing saves infrastructure, but excess demand can cause waiting or loss. | 例如，两栋楼只铺设一条上联链路，也可以同时承载多路通话与下载。电路交换在连接期间为该连接配置资源；分组交换则把不同业务的分组交织发送。共享节省线路，但如果多路流量同时超过出口能力，就可能发生排队或丢包。
+A router does not need a direct link to the receiver. It uses the packet destination and its forwarding information to select an outgoing interface or next hop. Ask which nodes make the forwarding decisions and which links carry the signal; this distinction leads to the next topic on the parts of a communication system. | 路由器不需要与接收终端直连，它根据分组的目的地址和转发表选出出接口或下一跳。读一张网络图时，先找哪些节点做转发决策，再找哪些链路只负责传输信号。这一区别也引出下一点：通信系统分别由哪些部分完成这些工作。
+Several endpoints share the link between two forwarding nodes. | 多个终端共享两个转发节点之间的链路。
+Multiplexing Is Not Switching | 复用不等于交换
+Follow a voice sample: a microphone turns sound into an electrical signal; subsequent encoding and modulation prepare the signal for the link. The receiver performs the corresponding demodulation and decoding, then a loudspeaker produces sound. Noise enters the physical transmission process; it is not another destination on the route. | 以语音为例，麦克风把声波转换为电信号，编码与调制将其处理成适合链路发送的信号；接收端进行相应的解调与解码，再由扬声器还原声音。噪声影响的是信号传输过程，并不是网络路径上的另一个节点。
+For example, four digital sources producing 2 Mbit/s each can share a time-division link if it carries at least 8 Mbit/s of payload. The actual line rate must also accommodate any framing overhead. Multiplexing answers how signals share one link; switching answers which outgoing path the traffic takes at a node. | 例如，四路各 2 Mbit/s 的数字信号采用时分复用，链路至少要承载 8 Mbit/s 的有效载荷，实际线路速率还要计入成帧开销。复用回答的是多路信号如何共享一段链路，交换回答的是业务到达节点后走哪个出口。
+Trace a Campus Connection | 沿一次校园网连接读结构
+Trace a laptop joining an online class: the laptop and its local Wi-Fi belong to the campus network; the uplink connects the campus to its provider; the provider carries traffic through aggregation and transport to other networks or a data center. The meeting service runs at the application end. The exact boundaries depend on who operates each segment. | 以笔记本进入在线课堂为例：笔记本与本地 Wi-Fi 属于校园网络，上联把校园网接到运营商网络，流量再经汇聚与传送到其他网络或数据中心。会议应用位于服务端。各段边界并不固定，要看实际由谁建设和运营。
+An outage and a service outage do not necessarily occur at the same point. If Wi-Fi works and the laptop can reach other sites but the classroom fails, the application or a path specific to it may be at fault. Management systems can collect alerts throughout the network without sitting in every user-data path. | 链路故障与业务故障不一定发生在同一位置。如果 Wi-Fi 正常、其他站点可访问，只有课堂无法加入，问题可能在应用或通往该应用的特定路径。网管系统可从各段收集告警，但不需要让所有用户分组都经过网管服务器。
+Separate Service, Control, and Transport | 分清业务、控制与传送
+In a voice service, dialing and ringing are visible to the user; call setup and teardown require the network to make control decisions; the media still needs transmission infrastructure. A call can be signaled successfully while its media path is impaired. Treat that as two observations instead of assuming that successful setup proves good audio. | 以语音业务为例，用户看到的是拨号和振铃，建立与释放连接需要控制功能，而实际的话音仍要通过传输设施。一通电话可能信令接续成功，但媒体路径质量不佳。因此，接续成功和话音清晰是两个不同的观察结果。
+The same physical fiber may support several services. Conversely, a service may continue after the transport network selects a backup route. The vertical view explains these dependencies; it is not a drawing of the order in which a particular cable or device is encountered. | 同一根光纤可同时支撑多种业务；反过来，传送网切换到备用路由后，原业务也可能继续运行。垂直视角解释的是这些依赖关系，不表示用户会按从上到下的顺序经过每台设备。
+Services depend on core functions and transport; operations support spans all three levels. | 业务依赖核心网和传送网，支撑系统贯穿三个功能层。
+Recognize the Interfaces | 识别接入网两侧的接口
+In a fixed-access example, an optical network terminal at the premises connects through a distribution network to an operator optical line terminal. A passive optical splitter can let multiple premises share part of the fiber plant. This example shows how the access segment joins customer-side equipment to operator-side service infrastructure; the precise interface location depends on the deployment. | 以固定光接入为例，用户侧的光网络终端经光分配网连接到运营商侧的光线路终端。无源光分路器可让多个用户共享部分光纤设施。这个例子能帮助辨认用户侧设备怎样接入运营商侧设施，但具体接口位置仍要以实际部署为准。
+An access network can use different internal topologies. The label access tells us its role in the end-to-end connection; a topology such as a tree tells us how its nodes and links are arranged. | 接入网内部并不只有一种连接结构。「接入」说明这段网在端到端连接中的角色，「树形」等拓扑名称说明内部线路怎么接，二者不能互相替代。
+The access network lies between the UNI at the customer side and the SNI at the service-node side. | 接入网位于用户侧 UNI 与业务节点侧 SNI 之间。
+Count Links and Check Fault Domains | 算线路数，也要检查故障域
+Each node has N − 1 neighbors, but summing over all nodes counts each link twice. Dividing by two gives the full-mesh formula. At 10 nodes, the count is 45 links, and adding the eleventh needs 10 more. The marginal cost grows with the network. | 每个节点有 N − 1 个邻居，但把所有节点的邻居数相加会把每条线路算两次，因此要再除以 2。10 个节点需要 45 条链路，接入第 11 个节点还要新增 10 条；规模越大，新增一个节点越贵。
+Physical redundancy is only useful if alternate paths can actually carry traffic. Two logical links routed through the same conduit may fail together. A full mesh is most attractive for a small set of important nodes, or as part of a larger hybrid topology. | 只有备选路径真的能承载业务，冗余才有用。两条逻辑链路如果共用同一管道，施工损坏可能让它们同时中断。因此，全互连通常适合少量关键节点，或者只应用于较大复合网中的一部分。
+Full mesh: every pair of nodes is directly connected. | 全互连网状网：任意两个节点间都有直达链路。
+Separate Edge Faults from Hub Faults | 区分外围故障和中心故障
+For a campus building with five access segments, a failed branch normally affects only the users on that branch. If the central switch loses power, all branches that rely on it lose service. Although the cabling is simple, the hub, its power supply, and its uplink must be sized for aggregated traffic. | 一栋楼有五条接入支路时，某条支路断开通常只影响这一支路的用户；如果中心交换机断电，依赖它的所有支路都受影响。布线虽简单，中心设备、电源和上联都要按汇聚后的流量与可靠性要求设计。
+Dual hubs or a backup uplink can reduce this single-point risk. That improves fault tolerance at the cost of extra links and coordination. Once these links exist, the design is no longer a pure single-hub star. | 双中心或备用上联可降低单点风险，但需要额外线路和切换协调。加入这些连接后，方案就不再是纯粹的单中心星状网。
+Star: edge nodes connect through one central node. | 星状网：外围节点通过同一个中心节点互连。
+A Loop Needs a Protection Mechanism | 闭环还需要保护机制
+In an ideal five-node ring there are five links. Breaking one leaves a connected chain, but that alone does not guarantee service restoration: forwarding must change to use the remaining direction. The alternate path can also be longer and face a different bottleneck. | 理想的五节点环有五条链路。断开其中一条后，物理上还剩一条连通的链，但这不等于业务一定恢复：转发必须切到剩余通路。绕行路径也可能更长，瓶颈位置可能随之变化。
+Ethernet ring protection is one engineering example. It normally blocks a ring path to prevent a forwarding loop and reconfigures the ring after a failure. Seeing a ring on a diagram is therefore not enough to infer its recovery behavior. | 以以太环网保护为例，正常运行时会阻断环上的一条通路来避免转发环路，故障后再重配置通路。因此，看到图上是环，并不能直接判断业务能否以及如何恢复。
+Protected ring: a single break leaves a possible route around the other side. | 保护环：单处中断后仍可从另一侧找到备选路径。
+Understand the Shared Medium | 理解共用传输介质
+In a classic coaxial Ethernet bus, the signal from one station propagates along the shared cable. Other stations can observe the frame, but normally only the addressed station accepts an ordinary unicast frame. Termination at both ends reduces signal reflections in this classic arrangement. | 在早期同轴以太总线上，一台站点发送的信号会沿共享电缆传播，其他站点也可检测到帧，但普通单播帧通常只由目标站点接收。经典同轴总线会在两端加匹配终端，以减小信号反射。
+When stations share the medium in half-duplex mode, CSMA/CD detects collisions and stations back off before retrying. This is different from modern full-duplex switched links, which do not share a collision domain in the same way. A historical bus diagram should not be applied to all Ethernet networks. | 采用共享半双工介质时，CSMA/CD 可检测碰撞，相关站点退避后再重试。这与现代交换式全双工链路不同，后者不以同样方式共享碰撞域。不能用早期总线以太网的工作方式概括所有以太网。
+Bus: taps connect stations to one common medium with two ends. | 总线型网：多个站点接入同一条带两端终端的共享介质。
+Choose Different Topologies at Different Levels | 接入与骨干可以选择不同拓扑
+A campus can use star or tree wiring inside buildings, then connect building distribution nodes via a ring or partial mesh. The local wiring stays simple; backbone links provide alternative routes for traffic between buildings. A regional fiber access design may also combine point-to-multipoint access with ring structures elsewhere. | 校园可以在楼内用星状或树形布线，再把各楼汇聚节点接成环或部分网状结构。这样既便于管理楼内接入，又为楼间业务提供备用通路。区域光纤接入也可以在用户侧采用点到多点结构，而在其他段采用环形结构。
+Before choosing a design, mark failure domains, expected traffic, and coverage needs. If all building uplinks still pass through one device or conduit, the hybrid drawing may look redundant while the actual service still has a single point of failure. | 确定布局前要标出故障影响范围、各段预期流量和覆盖需求。如果各楼上联最终仍共用一个设备或同一管道，图纸看起来有冗余，实际业务却依然可能存在单点故障。
+Hybrid example: star access branches connect to a backbone with alternate paths. | 复合拓扑示例：星状接入支路连接可绕行的骨干网。
+Start from the Service, Then Choose Metrics | 从业务需求反推指标
+A live voice class and a background file download can use the same link but tolerate different impairments. The class is sensitive to delayed or irregular arrivals; the download can wait and retry but benefits from higher sustained throughput. A single speed-test number cannot characterize both. | 语音直播课堂和后台下载可以共用同一条链路，却容忍不同的问题。课堂怕迟到、到达不均匀，下载允许等待与重传，但更关心持续吞吐量。单个测速数值不足以代表两种业务的体验。
+Use the service demand to define measurement points and conditions: which endpoints, what time of day, what offered load, and whether the user is stationary or moving. For example, stable outdoor throughput cannot establish that an indoor route has continuous coverage. Keep coverage, capacity, and delivery quality as separate checks. | 选指标时要写清测量点和条件：哪两端、什么时段、多大负荷、用户静止还是移动。例如，室外测速稳定不能证明室内路线连续覆盖。覆盖、容量和实际交付质量要分开检查。
+Interpret a Call Record | 怎样看电话接续记录
+Suppose 100 attempts are offered to a test line group, and 5 cannot be connected because no circuit is available. The observed blocking proportion for this test is 5%. If a call rings but the called party does not answer, do not count that as the same kind of network blocking. | 假设测试时有 100 次呼叫试图占用某中继线群，其中 5 次因无可用电路而无法接续，则该次测试的阻塞比例为 5%。如果电话已经振铃，只是对方没接听，就不能归入同一种网络阻塞。
+After the call connects, network indicators and listening tests answer different questions. Setup timing and connection results describe the call process; listening tests assess perceived quality. Record the reason for a failed attempt rather than lumping busy users, unavailable circuits, and poor speech into one metric. | 接通后，网管统计和主观听感实验回答的问题不同：接续时间和结果描述建立连接的过程，听感实验评价话音质量。统计失败时应记录失败原因，不把用户占线、线路资源不足和话音不清混成一个指标。
+Access, Retention, and Mobility Are Different | 接入、保持与移动性要分开看
+For a trip across two cells, there are at least three events: establishing service in the first cell, maintaining it while in that cell, and transferring it to the next cell. Mobility procedures prepare and execute the transfer. A failed transfer can interrupt service even if the initial radio access worked. | 从一个小区移动到另一个小区时，至少经历三个事件：在第一个小区建立业务、在本小区内保持业务，以及把已有业务切换到目标小区。移动性流程负责准备和执行切换；初次接入成功，仍可能因切换失败而中断。
+In an illustrative sample, 98 successful access attempts out of 100 give a 98% access success rate. If 2 of 20 attempted handovers fail, the handover success rate is 90%, not 98%. Keep denominators explicit and look at each cell rather than relying only on a network-wide average. | 例如，100 次接入有 98 次成功，接入成功率是 98%；另有 20 次切换尝试，其中 2 次失败，切换成功率就是 90%，并不是 98%。比较指标时要写清分母，也要检查单个小区，不能只看全网平均。
+Illustrative handover: a moving terminal transfers service between two cells. | 切换示意：移动终端在两个小区之间转移业务。
+Work Through a Delay Budget | 把端到端时延拆开算
+An illustrative 1,200-byte packet on a 12 Mbit/s link takes 0.8 ms to transmit. If propagation, processing, and queueing take 5 ms, 0.2 ms, and 4 ms respectively, the four components sum to 10 ms for this example. Upgrading the link rate helps the transmission term; it does not directly change path length or propagation speed. | 例如，一个 1,200 字节的分组在 12 Mbit/s 的链路上发送，发送时延是 0.8 ms。若传播、处理和排队分别耗时 5 ms、0.2 ms 和 4 ms，这四项合计为 10 ms。提高链路速率会缩短发送时延，但不能直接缩短路径或提高信号传播速度。
+For delay variation, RFC 3393 defines a metric based on the difference between one-way delays of selected packets. Packets with delays of 10 and 14 ms differ by 4 ms even if both arrive. To compare measurements, keep the endpoints, packet selection, and observation conditions consistent. | 对于时延变化，RFC 3393 用选定分组单向时延的差定义一种度量。两个分组即使都到达，若单向时延分别为 10 ms 与 14 ms，差值仍为 4 ms。比较结果时，应保持测量端点、分组选取方法和观测条件一致。
+The illustrated 10 ms budget combines transmission, propagation, processing, and queueing. | 示例中的 10 ms 由发送、传播、处理与排队时延组成。
+Distinguish Availability from Failure-Free Operation | 可用度与无故障运行不同
+Reliability concerns completing a mission without failure over a specified interval; availability is the fraction of time a repairable system can provide the required service. A system can fail relatively often yet recover quickly. High availability alone does not prove that an uninterrupted operation will last for a given duration. | 可靠性关注在指定时间内能否不发生故障地完成任务；可用度关注可修复系统在长期运行中有多大比例的时间能提供要求的服务。设备可能经常故障但恢复很快，所以可用度高并不保证某次任务一定能连续完成。
+The complementary unavailable fraction is U = 1 − A under the same operating-and-repair model. In practice, define what counts as a service outage and what ends it. Restoring equipment power is not necessarily the same as restoring end-to-end service. | 在相同的运行与修复模型下，不可用度为 U = 1 − A。工程统计还要明确什么算作业务中断、何时才算恢复。设备重新上电与端到端业务恢复并不一定是同一时间。
+An illustrative timeline alternates between operating intervals and repair intervals. | 示意时间轴由正常运行区间和修复区间交替组成。
+Follow the Problems That Stay the Same | 用不变的问题理解网络演进
+The slides use the NGN model to explain convergence rather than to claim that every modern network has one identical architecture. Packet transport can be shared, while service control and existing network interworking still need their own functions. Different access methods can lead into a common service without becoming the same link technology. | 课件用 NGN 解释融合，并不是说所有现代网络都采用同一种结构。分组承载可以共享，但业务控制与传统网络互通仍需要相应功能。不同接入方式可以接入同一个业务，并不意味着它们采用了同一种链路技术。
+A moving terminal, a battery-powered sensor, and a home video stream place different demands on access, capacity, delay, and management. The first chapter therefore closes where network planning begins: decide which nodes and links are needed, what resources they share, and which metrics will show whether the design works. | 移动终端、电池供电的传感器和家庭视频流，对接入、容量、时延与管理的要求各不相同。第一章因此回到网络规划的起点：先确定需要哪些节点和线路、如何共享资源，再选出能判断设计是否达标的指标。
+Chapter 1 study path | 第 1 章学习路线
+Back to Knowledge Map | 返回知识图谱
+Previous Topic | 上一个知识点
+Next Topic | 下一个知识点
+Concepts and architecture | 概念与架构
+What is a network, and how do its parts work together? | 通信网是什么？设备、链路和协议怎样协同？
+Network topology | 组网结构
+Once the parts are clear, choose how to connect them. | 明确各部分功能之后，再决定节点怎样连接。
+Quality requirements | 质量要求
+Judge whether the chosen design can meet the service requirements. | 组网方案能不能用，要用指标检验。
+Network evolution | 网络演进
+See how new services change the architecture and its trade-offs. | 业务变化如何推动架构演进？
+Concept of a Communication Network | 通信网的概念
+A point-to-point system explains how two endpoints exchange information. A communication network solves the bigger problem: how can many users and devices communicate without a dedicated line between every pair? Nodes and transmission links are organized so that multiple sessions can share resources, with signaling and protocols coordinating the exchange. | 点到点通信系统解决两个端点如何传递信息；通信网解决的是多用户、多设备之间如何互通。网络用传输链路连接节点，通过交换设备和约定的信令、协议调度通信，让不同业务共享线路，而不必在每对用户之间各铺一条专线。
+Not everything carried by a network is user traffic. Voice, images, and data are user information; signaling or routing messages control how traffic moves; alarms and counters help operators manage the network. To see how the pieces fit together, start with a single connection. | 网内传送的不只有语音、图像和数据等用户信息。信令与路由消息属于控制信息，告警和计数器属于管理信息。区分这三类信息，有助于理解一条通信链路为什么需要传输、控制和管理共同配合。
+Components of Communication | 通信的构成要素
+In a single connection, the source produces information. A transmitting converter turns it into a signal suitable for the channel. The signal travels through the channel, where noise and interference may distort it. A receiving converter recovers information and delivers it to the destination. | 一条通信链路中，信源产生信息，发送变换器把信息转换为适合信道传输的信号。噪声、干扰可能使信号在传输中失真，接收反变换器从接收到的信号中恢复信息，再交给信宿。
+In an actual network, terminals provide access, switches and routers forward traffic, and transmission systems carry the signals. Time-, frequency-, and wavelength-division multiplexing let several signals share a physical link. Protocols and signaling tell the equipment how to cooperate; the overall architecture tells us where those functions sit. | 扩展到实际网络，终端负责接入，交换机与路由器负责汇集和转发，传输系统负责搬运信号。时分、频分和波分复用分别通过时隙、频段和光波长共享物理链路；协议和信令规定设备的协作方式。下一步是把这些设备和功能放回网络的总体结构中。
+Overall Network Architecture | 通信网的总体结构
+A campus user first connects through a local network and an access link. Metro and backbone transport networks carry traffic over longer distances. An operator may use an IP bearer network to carry traffic with specific service requirements. The core provides connection control, user management, and bearer services; the service network provides the applications the user actually consumes. | 以校园用户访问外部业务为例：终端先经用户驻地网接入运营商网络，数据再由城域或骨干传送网跨区域传输。运营商可用 IP 承载网为特定业务提供承载。核心网处理连接控制、用户管理与业务承载，业务网提供用户实际使用的应用和服务。
+Operations support and network security run across these parts rather than forming another hop in the user's path. A real network diagram can therefore be read in two ways: by the functions it provides or by the order in which a connection passes through it. | 支撑系统和网络安全功能贯穿各部分，并不是用户数据路径上额外的一跳。因此，同一张网络图既可按各部分的职责来读，也可以沿一次实际连接的路径来读。
+Vertical Description: By Function | 通信网络结构的垂直描述
+The vertical description separates services, control and bearer functions, and physical transport. The transport network supplies transmission infrastructure; the core uses that infrastructure to manage connections and carry services; the service network presents applications to users. Support systems monitor and manage operation across all three. | 垂直描述按功能分层：传送网回答「用什么设施搬运信号」，核心网回答「如何控制连接并承载业务」，业务网回答「向用户提供什么服务」。支撑系统为各层提供监测、运行和管理能力。
+For example, delivering a call requires a service, connection-control functions, and transmission facilities. These are functional levels of an operator network; they are not a one-to-one mapping to the seven OSI protocol layers. To locate the same functions along a concrete connection, use the horizontal view. | 一次电话会话既需要语音业务，也需要建立连接和承载语音的能力，还离不开实际传输设施。这里的分层描述的是运营网络的功能关系，不等同于 OSI 七层协议模型。要找出这些功能在一次连接中出现的位置，可以改用水平视角。
+Horizontal Description: Along the Connection | 通信网络结构的水平描述
+Follow the connection from the customer premises network (CPN), through the access network, to the core. The user-network interface (UNI) marks the customer-facing boundary; the service-node interface (SNI) marks the boundary on the service-node side. The access network between them is commonly called the last mile. | 从用户终端沿路径向外看，可依次分为用户驻地网（CPN）、接入网和核心网。用户网络接口（UNI）位于接入网的用户侧，业务节点接口（SNI）位于其业务节点侧，两者之间的接入网通常称为「最后一公里」。
+A campus LAN and an operator backbone differ in scope as well as in function. LAN, MAN, and WAN describe geographic scope; wireless and wired describe the medium. Neither classification tells us how individual nodes are connected. That is what topology describes. | 例如校园网可按覆盖范围称为局域网，城域网和广域网则覆盖更大的地域；也可按介质区分有线与无线。分类和分段说明网络覆盖哪里、承担什么角色，但还没有回答节点彼此怎样连线，这就需要看拓扑。
+Basic Topology: Full Mesh | 基本组网结构：网状网
+In a full mesh, each pair of nodes has one direct bidirectional link. N nodes have N(N − 1)/2 distinct pairs, so six nodes need 15 links. With at least three nodes and forwarding available, a single failed link can be bypassed through another node. | 全互连网状网为每对节点设置一条双向直达链路。N 个节点共有 N(N − 1)/2 个不同的节点对，六个节点需 15 条链路。若至少有三个节点且能够转发，单条链路中断通常可以经其他节点绕行。
+The benefit is path diversity; the cost is rapidly increasing cabling, equipment ports, and maintenance. If most nodes only need to communicate with a central service point, a star can greatly reduce the number of links. | 它的优势是直达和绕行路径多，代价是线路、端口及维护工作量随规模迅速上升。若大部分业务本来就经过同一个中心，星形连接可明显减少线路。
+Basic Topology: Star | 基本组网结构：星状网
+A star links each peripheral node to one hub. N nodes including the hub need N − 1 links. For six buildings with one acting as the hub, that is five links instead of the 15 used by a full mesh. | 星状网让每个外围节点只连中心节点。N 个节点含中心在内，需要 N − 1 条链路。若六栋楼中选一栋做中心，只需 5 条楼间链路，而全互连需要 15 条。
+A peripheral link failure normally isolates only its own endpoint. A hub failure, however, cuts communication between peripheral nodes, and high traffic can overload that hub. A ring is one alternative when a single central point is undesirable. | 一条外围链路中断通常只隔离对应节点；中心节点故障却会令各外围节点之间无法通信，业务集中也可能形成容量瓶颈。如果不希望所有通信都依赖一个中心，可以考虑环形结构。
+Basic Topology: Ring | 基本组网结构：环形网
+A ring connects each node to its two neighbors. Closing the last link distinguishes a ring from a line. A protected bidirectional ring can reroute traffic around a single break, whereas a line can be split into two parts. | 环形网把每个节点与两个相邻节点连接起来，首尾闭合。若去掉闭合链路就成为线形网。具备双向保护机制的环可绕过单处链路中断，线形网的一处中间断点则可能把网络分成两段。
+A ring uses far fewer links than a full mesh, but some routes must traverse more intermediate nodes. Its resilience depends on the forwarding and protection mechanisms, not only on the diagram. | 环所需线路远少于全互连，但部分业务需要经过更多中间节点。能否在故障后恢复，还取决于实际的转发与保护机制，而不只取决于图上的形状。
+Basic Topology: Bus | 基本组网结构：总线型网
+In a bus network, many nodes attach to one common transmission medium. Adding a node is simpler than wiring it to every other node. Because the medium is shared, an access mechanism is needed to coordinate transmissions. | 总线型网把多个节点都接到同一传输介质上，新增节点不需要给已有节点逐一布线。由于介质是共享的，节点必须按接入规则协调谁能在什么时候发送。
+When many nodes contend at once, waiting and collisions can increase delay or reduce useful throughput, depending on the protocol. A fault on the shared medium can disrupt many nodes. This shows that a topology and its access protocol must be evaluated together. | 多个节点同时争用介质时，等待或碰撞可能增加时延、降低有效吞吐量，具体表现取决于协议。共享介质故障也可能同时影响多个节点。因此不能只比较连线成本，还要看拓扑与接入协议结合后的表现。
+Composite and Other Topologies | 非基本组网结构
+A tree extends a star into several levels and is convenient for hierarchical access, but a failure near the root may disconnect an entire branch. A composite design can use stars at the edge and link aggregation centers in a partial mesh. A grid keeps selected bypass routes without paying for a direct link between every pair. | 树形网把星形结构扩展为多级连接，便于分层接入，但靠近根节点的故障可能影响整条支路。复合网可在边缘使用星形汇接，在汇聚中心之间使用部分网状互连。格形网则保留部分绕行通道，同时避免每对节点都铺设直达链路。
+Cellular organization divides the service area into cells so radio resources can be reused where interference permits. Different layouts therefore solve different problems: cabling and aggregation, failure recovery, or area coverage and capacity. To choose among them, first specify the quality the service needs. | 蜂窝网将服务区域划成小区，在干扰允许时复用无线资源，以改善覆盖与容量。可见不同组网结构解决的问题并不相同：有的减少布线和汇接成本，有的提供故障绕行，有的兼顾无线覆盖与容量。确定方案前，必须先明确业务的质量要求。
+General Network Quality Requirements | 一般通信网的质量要求
+A network should let users reach the users or services they need without excessive setup delay, deliver a usable rate and consistent quality, and remain reliable and economical. Coverage matters even when equipment capacity is sufficient: a user in a tunnel or a building may be unable to reach the network at all. | 一般通信网要让用户能够及时连到目标用户或业务，具备足够的传输速率和相对一致的传输质量，并在合理成本下保持可靠。容量足够也不代表覆盖足够：隧道、建筑物内部或交通沿线仍可能无法稳定接入。
+The design choices made earlier affect those outcomes. Insufficient capacity can increase blocking and queueing, while poorly chosen topology can force extra hops or remove alternate routes. Macro cells, smaller cells, and distributed antenna systems address different coverage needs. The next three topics compare how fixed, mobile, and data networks measure quality. | 前面讨论的结构和资源选择会直接影响这些结果：容量不足会增加阻塞或排队，拓扑不合理则可能增加转接次数或缺少绕行路线。宏蜂窝、小区补盲和分布式天线系统适用于不同覆盖环境。具体到电话、移动和数据业务，评价指标又有所不同。
+Fixed Telephone Network Quality | 固定电话网的质量要求
+Separate call setup from the quality of the conversation. Call loss and setup delay describe whether the connection can be established promptly. Once it is established, loudness, intelligibility, and fidelity describe the received speech. | 评价固定电话网要把「能不能接通」和「接通后听得怎么样」分开。前者看呼损和接续时延；后者看话音响度、清晰度与逼真度。
+A subscriber who cannot get through at busy times has a different problem from one whose call connects promptly but sounds muffled. Do not use the second symptom as evidence of call blocking. | 高峰时总打不通，与电话能迅速接通但声音含混，是两类不同问题。前者应先检查接续，后者应检查话音传输质量，不能用同一个指标解释。
+Mobile Network Quality | 移动通信网的质量要求
+Access success describes getting connected; dropped-call rate describes unexpected interruption after connection; handover success describes maintaining service while moving between cells. High access success does not rule out drops during movement. The mean opinion score (MOS) captures perceived voice quality rather than connection success. | 无线接通率关注能否建立连接，掉话率关注已建立的连接会不会意外中断，切换成功率关注移动到相邻小区时能否继续业务。接通率高不能排除移动途中掉话。平均主观评分（MOS）衡量语音听感，不等同于接通成功率。
+Radio resource utilization compares carried traffic with the available traffic capacity. Signal fading, interference, and the load in neighboring cells can affect mobility performance. At the transmission level, symbol error rate and bit error rate count errors over transmitted symbols and bits respectively; neither is a dropped-call rate. | 无线利用率比较实际话务量与可用话务容量。信号衰落、干扰及邻小区负荷都可能影响移动中的业务质量。传输层面的误码元率与误比特率，其分母分别是传输码元总数和比特总数，两者都不能当作掉话率。
+Computer Network Quality | 计算机网的质量要求
+Channel capacity is an upper limit under the assumed channel conditions; throughput is the observed delivery rate. End-to-end delay includes transmission, propagation, processing, and queueing. Sending L bits onto a link at R bits per second takes L/R seconds, while propagation depends on distance and signal speed. | 信道容量是在给定信道条件下的信息速率上限，吞吐量反映实测传输速率。端到端时延由发送、传播、处理和排队等部分构成。长度为 L 比特的分组以 R 比特每秒送入链路，发送时延为 L/R 秒；传播时延则取决于距离与信号传播速度。
+Jitter is variation in delay, not the same as a large average delay. In a campus online class, good throughput can coexist with uneven audio. If 1,000 packets are sent and 990 arrive within the observation window, measured loss is 1%; that number does not tell us whether the 990 arrivals were evenly spaced. | 抖动是时延波动，不等同于平均时延大。校园在线课堂里，即使测速吞吐量足够，语音也可能因到达不均匀而断续。若一次测试发送 1,000 个分组，在观察窗口收到 990 个，则丢包率为 1%；但它不能说明收到的 990 个分组是否均匀到达。
+Other Quality Requirements | 其他质量要求
+Stable service depends on how often equipment fails and how quickly it recovers. For a repairable system alternating between operation and repair, long-run availability is A = MTBF / (MTBF + MTTR). MTBF is the mean operating time between failures; MTTR is the mean time to restore service. | 稳定服务不仅取决于设备多久发生一次故障，也取决于故障发生后多久恢复。对正常运行与修复交替出现的可修复系统，长期可用度 A = MTBF / (MTBF + MTTR)。这里 MTBF 是平均正常运行时间，MTTR 是平均修复时间。
+With an MTBF of 990 hours and an MTTR of 10 hours, availability is 99%. If MTTR falls to 5 hours with the same MTBF, it is about 99.5%. Improving recovery can therefore improve availability even if faults occur just as frequently per hour of operation. | 若平均正常运行时间为 990 小时，平均修复需要 10 小时，可用度为 99%；只把平均修复时间缩短到 5 小时，可用度便提高到约 99.5%。因此，即使单位正常运行时间内的故障情况不变，加快恢复也能提高可用度。
+Trends in Network Evolution | 网络的发展趋势
+Traditional fixed telephone, broadcast television, and data networks grew around different services. Packet transport made it possible for voice, data, and video to share IP infrastructure. The next-generation network (NGN) model separates service functions from the underlying transport so a service can be delivered over different access technologies. | 传统固定电话网、广播电视网和数据网分别围绕不同业务建设。分组化使语音、数据和视频能够共用 IP 承载设施。课件讨论的下一代网络（NGN）强调把业务功能与底层传送技术分离，使同一业务可以通过不同接入方式提供。
+Mobile Internet brings services to moving users. Ad hoc networks and wireless sensor networks show how devices can cooperate without fixed infrastructure or report observations through intermediate nodes. IoT and vehicle networking extend connectivity to sensors, controllers, and vehicles. Network evolution therefore involves convergence, management, security, and service quality as well as higher rates. | 移动互联网让移动中的用户也能获得互联网业务；无线自组织网和无线传感网展示了设备如何在没有固定基础设施时协同，或经多跳上报测量结果。物联网和车联网将连接扩展到传感器、控制器与车辆。网络演进不只是提高速率，还要处理不同接入的融合、运行管理、安全和业务质量。
+In this chapter | 本章目录
+1.1 Concepts and architecture | 1.1 概念与架构
+1.2 Network topology | 1.2 组网结构
+1.3 Quality requirements | 1.3 质量要求
+1.4 Network evolution | 1.4 网络演进
+Examples and review | 例题与自测
+From Information to Signals | 信息如何变成信号？
+Signal path | 信号传输过程
+Source | 信源
+Transmitter | 发送变换器
+Channel | 信道
+Receiver | 接收反变换器
+Destination | 信宿
+What Makes a Network Work? | 通信网由什么组成？
+Terminals: | 终端设备：
+Connect users or devices to the network and convert information to and from signals suitable for transmission. | 把用户或设备接入网络，并在原始信息与可传输信号之间进行转换。
+Switches and routers: | 交换及路由设备：
+Aggregate traffic and direct it toward its destination. Different networks use different methods, such as circuit switching or packet forwarding. | 汇集业务流量，将信息送往目标。不同类型的网络采用不同机制，例如电路交换或分组转发。
+Transmission systems: | 传输系统：
+Carry signals between nodes. Multiplexing allows several signals to share a link by using different time slots, frequency bands, or optical wavelengths. | 在节点之间传送信号。时分、频分和波分复用分别通过不同的时隙、频段和光波长，让多个信号共享一条传输线路。
+Protocols and signaling: | 协议与信令：
+Specify how equipment exchanges information and controls connections. Management functions support monitoring, maintenance, and operations. | 规定设备如何交换信息、建立和控制连接。配套的管理功能负责监测、维护和运营。
+Two Views of the Same Network | 同一张网的两种看法
+In the horizontal view, the user-network interface (UNI) is at the customer-facing side of the access network; the service-node interface (SNI) is at its service-node side. Classification is a separate question: a network can be described by service, transmission medium, or coverage area. A campus wireless LAN, for example, is both wireless by medium and local by scope. | 按水平结构看，接入网的用户侧是用户网络接口（UNI），业务节点侧是业务节点接口（SNI）。网络分类则是另一个问题：可按业务、传输介质或覆盖范围分类。同一张校园无线局域网，按介质属于无线网，按覆盖范围属于局域网。
+A line is like a ring with no closing link: a break can separate it into two disconnected parts. A tree can make hierarchical wiring easier, but a fault high in the tree may disconnect a whole branch. A grid or partial mesh provides selected alternate paths without connecting every possible pair. A cellular layout addresses a different problem: dividing a coverage area into cells so radio resources can be reused where interference permits. | 线形网相当于首尾不闭合的环，任一中间链路断开都可能把网络分成两段。树形网便于分级布线，却可能因上层节点或链路故障而断开整条支路。格形网或部分网状网不必把所有节点两两互连，也能保留部分绕行路径。蜂窝组网解决的是覆盖与容量问题：把服务区域划分为小区，在干扰允许的条件下复用无线资源。
+Distinguish the Units and the Events | 三组容易混淆的指标
+Symbol errors, bit errors, and packet loss: | 码元错误、比特错误与分组丢失：
+The denominators are transmitted symbols, bits, and packets, respectively. These measures describe different events and should not be substituted for one another. | 误码元率、误比特率和丢包率的分母分别是发送的码元数、比特数和分组数。它们衡量不同层面的错误，不能互相代替。
+Transmission and propagation delay: | 发送时延与传播时延：
+Putting an L-bit packet onto a link of rate R takes L/R. Propagation depends on distance and signal speed, so a faster link rate does not reduce that part of the delay. | 长度为 L 比特的分组，以 R 比特每秒送入链路，发送时延为 L/R 秒。传播时延取决于距离和信号传播速度；提高链路速率并不会缩短传播时延。
+Processing and queueing delay: | 处理时延与排队时延：
+A node spends time examining the packet and deciding where it should go; the packet may then wait for the output link. Variable waiting times can produce jitter even when the nominal link rate is constant. | 节点检查分组并决定如何转发需要处理时间，分组在出口等待发送则产生排队时延。即使链路速率不变，等待时间的波动也会造成抖动。
+Coverage is another dimension of quality. Indoor spaces, tunnels, and transport corridors can be hard to serve from outdoor macro cells alone. The slides compare macro-cell coverage, smaller cells, and distributed antenna systems as ways to address different coverage needs. | 覆盖也是质量的一部分。室内、隧道和交通沿线不一定能仅靠室外宏蜂窝获得足够的信号。课件结合这些场景比较了宏蜂窝、小区补盲与分布式天线系统等覆盖方式。
+Mobile Internet combines wireless access with Internet services. In an ad hoc network, nodes can communicate without fixed infrastructure; in a sensor network, many nodes report measurements to a collection point, directly or through relays. The Internet of Things extends the problem to connecting sensors, controllers, and other devices so their data can support monitoring and coordinated actions. | 移动互联网将无线接入与互联网业务结合。无线自组织网不依赖固定基础设施即可组网；无线传感网的多个节点通过单跳或多跳向汇聚点上报测量数据。物联网进一步把传感器、控制器和其他设备连起来，使数据可用于监测与协同控制。
+The chapter also highlights convergence, automated management, and security. As more access technologies and services share infrastructure, operators must monitor a wider range of links and devices, detect faults, and protect traffic and control information. | 课件还从融合、智能管理和安全等角度讨论网络演进。不同接入技术与业务共享基础设施后，网络要监测更多类型的设备和链路，及时定位故障，并保护业务数据与控制信息。
+For example, if 1,000 packets are sent and 990 arrive within the observation window, the measured loss is (1,000 − 990)/1,000 = 1% for that test. The loss measurement alone says nothing about the arrival intervals of the other 990 packets. | 例如，一次测试发送了 1,000 个分组，观察时间内收到 990 个，测得丢包率为 (1,000 − 990)/1,000 = 1%。这个结果并不能说明已收到的 990 个分组是否均匀到达，因此还要单独看时延和抖动。
+Check Your Understanding | 本章自测
+What different questions do the vertical and horizontal views answer when describing a campus network? | 描述一张校园网时，垂直和水平两种视角分别回答什么问题？
+Six buildings can be interconnected in a full mesh or through one building as a star hub. How many links are required, and what happens after one link fails? | 六栋楼采用全互连或以其中一栋为中心组成星形网，各需要多少条链路？一条链路故障后有什么区别？
+Two systems have an MTBF of 990 hours. One takes 10 hours to repair on average, and the other takes 5. Which is more available? | 两个系统的平均正常运行时间都是 990 小时，平均修复时间分别为 10 小时和 5 小时，哪个系统的可用度更高？
+Reference Answers | 参考答案
+The vertical view assigns functions to service, core, and transport networks; the horizontal view traces the connection from customer premises through access to the core. | 垂直描述对照业务网、核心网和传送网各自的功能；水平描述沿用户驻地网、接入网到核心网追踪连接路径。
+The mesh uses 15 links and remains connected after any single link fails. The star uses 5 links and loses the peripheral building on the failed link. If the hub fails, the remaining peripheral buildings lose connectivity with one another. | 全互连需 15 条链路，单条链路故障后各楼仍可绕行互通。星形网需 5 条链路，单条链路故障会隔离对应的外围楼栋；若中心节点故障，其余楼栋之间也无法互通。
+The first has 99% availability. The second has 990/(990 + 5), or about 99.5%, because it recovers faster. | 第一个系统的可用度为 99%；第二个为 990/(990 + 5)，约 99.5%。两者故障间隔相同，第二个修复更快，因此可用度更高。
+A dedicated link between every pair of users makes direct communication possible, but the number of links grows quickly and many sit idle. A communication network shares links and equipment so users can exchange information without a direct physical connection to every other user. | 给任意两个用户各铺一条专线，可以实现直接通信，却会带来大量低利用率的线路。通信网解决的是如何共享传输线路和交换设备，让任意用户之间不必有物理直连，也能交换信息。
+1.1 Communication Systems and Networks | 1.1 通信系统与通信网
+In a point-to-point system, the source produces information. The transmitter converts it to a signal suitable for the channel, where it can be affected by noise and interference. The receiver recovers the information and delivers it to the destination. A network connects many such endpoints through switches, routers, and transmission systems. Voice, images, and data are user information; signaling and routing information control how they move; management information helps monitor and operate the network. | 在点到点通信系统中，信源产生信息，发送端将信息变换为适合信道传输的信号；信号在信道中可能受到噪声与干扰，接收端恢复信息后交给信宿。通信网则用交换设备、路由设备和传输系统把多个终端连起来。网内不仅传送语音、图像和数据等用户信息，也传送控制传输过程的信令与路由信息，以及用于监测、运行和维护的管理信息。
+Vertical view | 垂直描述：按功能分层
+The service network provides applications and services. The core network controls connections and carries traffic, while the transport network provides the underlying transmission infrastructure. Support systems help operate and manage all three. | 业务网提供应用与服务，核心网负责业务的承载和控制，传送网提供底层传输设施。支撑系统贯穿各层，负责协助运营和管理。
+Horizontal view | 水平描述：沿连接划分
+Follow the path from the customer premises network (CPN), through the access network, to the core network. The access network is the last-mile link between customer premises and the operator network. | 沿连接可依次看到用户驻地网（CPN）、接入网与核心网。接入网连接用户驻地与运营商网络，通常称为「最后一公里」。
+These two views answer different questions: the vertical view explains what each part does; the horizontal view explains where it sits along the connection. | 两种描述回答的问题不同：垂直描述强调各部分承担什么功能，水平描述强调各部分位于连接路径的什么位置。
+1.2 Network Topologies | 1.2 通信网的组网结构
+Topology describes how nodes are interconnected. For the same number of nodes, different topologies require different amounts of cabling and offer different alternatives when a link fails. | 拓扑描述节点之间的连接方式。节点数相同，采用不同拓扑时，建设所需的线路数量、转发路径和故障后的绕行能力也不同。
+Full mesh | 全互连网状网
+Every pair of nodes has a direct link. There are many alternate routes if a link fails, but N nodes require N(N − 1)/2 links, so deployment and maintenance become expensive as the network grows. | 每对节点之间都有直达链路，链路故障后通常仍有替代路径。但 N 个节点需要 N(N − 1)/2 条链路，随着规模扩大，建设和维护成本迅速增加。
+Star | 星形网
+Each peripheral node connects to a hub. Only N − 1 links are needed for N nodes, but the hub is a potential bottleneck and a single point of failure. | 外围节点分别连接中心节点，N 个节点只需 N − 1 条链路。代价是流量集中，中心节点可能成为容量瓶颈，也可能成为单点故障。
+Ring | 环形网
+Each node links to its neighbors. A bidirectional protected ring can reroute around a single link break, although traffic may have to pass through more intermediate nodes. | 各节点与相邻节点相连形成闭环。具备保护机制的双向环可以绕过单处链路中断，但绕行时可能经过更多中间节点。
+Bus | 总线形网
+Nodes share a common transmission medium. Connections are simple, but heavy traffic can increase delay and a failure of the shared medium can cut off many nodes. | 多个节点共用一条传输介质，接入简单。负荷较重时，竞争会增加时延；共享介质故障也可能影响多个节点。
+In practice, designs often combine basic forms. A tree extends the star into multiple levels. A hybrid network can use stars at the edge and a partial mesh between aggregation nodes, trading extra backbone links for resilience. The slides also discuss grid and cellular structures, the latter organizing coverage into cells. | 实际网络通常会组合多种基本拓扑。树形网把星形结构扩展为多级连接；复合网可在边缘使用星形接入，在汇聚节点之间采用部分网状互连，用额外的骨干链路换取故障绕行能力。课件还介绍了格形网和按小区组织覆盖的蜂窝网。
+1.3 Network Quality and Performance | 1.3 通信网的质量要求
+A useful network must establish connections promptly, provide suitable speed and coverage, and remain reliable at a reasonable cost. The right measurements depend on the service: | 网络既要让用户快速连通，提供满足业务需求的速率和覆盖，也要兼顾可靠性与建设成本。不同业务需要观察的指标不同：
+Fixed telephone networks: | 固定电话网：
+Call setup loss and delay measure whether a call can be established promptly. Loudness, intelligibility, and fidelity describe the quality of the voice after connection. | 呼损和接续时延衡量电话能否及时接通；响度、清晰度和逼真度评价接通后的话音质量。
+Mobile networks: | 移动通信网：
+Access success, dropped-call rate, and handover success distinguish difficulty establishing a connection from interruption after connection. The mean opinion score (MOS) measures perceived voice quality. | 用无线接通率、掉话率和切换成功率区分「难以接入」「接入后中断」和「移动中切换失败」。语音的主观感受可用平均主观评分（MOS）衡量。
+Computer networks: | 计算机网：
+Channel capacity is an upper limit, while throughput measures the actual transfer rate. End-to-end delay includes transmission, propagation, processing, and queueing. Delay variation is jitter, and packet loss measures the share of packets that fail to arrive. | 信道容量是传输速率的理论上限，吞吐量反映实际传输水平。端到端时延包括发送、传播、处理和排队时延；时延的变化称为抖动，未到达的分组占发送分组的比例称为丢包率。
+For a repairable system whose operation alternates between uptime and repair, long-run availability is A = MTBF / (MTBF + MTTR), where MTBF is the mean operating time between failures and MTTR is the mean time to repair. Two networks with the same MTBF can therefore have different availability if one takes longer to restore. | 对于在正常运行与故障修复之间交替的可修复系统，长期可用度可表示为 A = MTBF / (MTBF + MTTR)。这里 MTBF 是两次故障之间的平均正常运行时间，MTTR 是平均修复时间。两张网即使平均故障间隔相同，修复更快的一张仍具有更高的可用度。
+1.4 Network Evolution | 1.4 网络的发展趋势
+Traditional telephone, broadcast, and data networks were built for different services. Packet-based networks make it possible for voice, video, and data to share an IP transport infrastructure. The next-generation network (NGN) model discussed in the slides separates service control from transport so that services can work across different access networks. | 传统电话网、广播电视网与数据网面向不同业务建设。分组化使语音、视频和数据能够共享 IP 承载设施。课件中的下一代网络（NGN）强调业务控制与承载分离，使业务可通过不同的接入网络提供。
+Mobile Internet, wireless sensor networks, and the Internet of Things extend networking to moving users and physical devices. Higher capacity is only part of the design problem: heterogeneous access, service continuity, and network management also matter. | 移动互联网、无线传感网和物联网把连接扩展到移动用户和各类物理设备。网络演进不只是提高速率，还要解决不同接入方式如何互通、移动时如何保持业务连续，以及网络如何管理与维护等问题。
+Worked Example: A Campus Online Class | 应用例题：校园网里的在线课堂
+Traffic travels from a laptop through campus Wi-Fi and switches to the Internet and the conferencing service. A speed test can show good throughput while speech still cuts out: packets may arrive at uneven intervals or be lost. Measuring delay, jitter, and loss together helps distinguish timing and delivery problems from a simple lack of bandwidth. | 笔记本通过校园 Wi-Fi 和交换设备接入互联网，再连接会议服务。即使测速显示吞吐量足够，声音也可能断断续续，因为语音分组可能到达不均匀或丢失。应同时检查时延、抖动和丢包，区分问题是传输节奏不稳定、交付失败，还是带宽不足。
+Network Planning and Design | 网络规划设计理论基础
+Model a network as a graph and use the model to choose links, routes, and traffic allocations. | 将网络抽象为图，分析如何选择连接、规划路径和分配流量。
+Graph representation, connectivity and cut sets; spanning trees and the Kruskal and Prim algorithms. | 图的概念与矩阵表示、连通性与割集；生成树及最小生成树的 Kruskal（K）和 Prim（P）算法。
+Dijkstra and Floyd shortest paths, and the K-th shortest path problem. | Dijkstra（D）和 Floyd（F）最短路径算法，以及第 K 条最短路径问题。
+Maximum flow by labeling, the max-flow min-cut theorem, and minimum-cost flow for traffic allocation. | 标号法求最大流、最大流最小割定理，以及面向流量分配的最小费用流。
+Reliability of series, parallel, and composite systems; engineering reliability measures. | 串联、并联及复杂系统的可靠度计算与工程可靠性指标。
+Queueing Theory and Its Applications | 排队论及其应用
+Relate the offered load and available capacity to delay, blocking, and throughput. | 分析业务负荷和服务能力如何影响时延、阻塞与吞吐量。
+Arrival and service processes, Poisson arrivals, birth-death models, and performance measures. | 排队系统的组成和参数、泊松到达、生灭过程，以及队长和等待时间等性能指标。
+Compare M/M/1, M/M/m(n), and M/M/m(m) systems by waiting time and blocking probability. | 比较 M/M/1、M/M/m(n) 和 M/M/m(m) 模型，分析等待时间与阻塞概率。
+Offered traffic, grade of service, Erlang B and Erlang C, cellular call handling, and ways to improve resource utilization. | 话务量与服务等级、Erlang B 呼损和 Erlang C 等待模型、蜂窝网呼叫处理及资源利用率提升方法。
+Random access: pure and slotted ALOHA, carrier sensing (CSMA), and throughput under contention. | 随机接入：纯 ALOHA、时隙 ALOHA、载波监听（CSMA），及竞争接入下的吞吐量。
+Core Networks | 核心网
+Distinguish connection control from traffic transport, then trace how services cross the circuit, packet, and IMS domains. | 区分连接控制与业务承载，理解电路域、分组域和 IMS 域如何提供业务。
+Core network architecture, signaling, protocol layering, and the OSI reference model. | 核心网结构、信令、协议及规程，并结合 OSI 参考模型理解分层。
+Circuit switching and softswitching; packet switching, routers, and all-IP evolution. | 电路交换与软交换；分组交换、路由器和全 IP 演进。
+IMS architecture and session control, including an IMS-to-PSTN call example. | IMS 的架构与会话控制，以 IMS 用户呼叫 PSTN 用户为例理解互通流程。
+Broadband Access Networks | 宽带接入网
+Supplement | 补充专题
+Compare how wireless, optical, and IP-based access carry traffic from the edge toward the core. | 比较无线接入、光纤接入及 IP 承载如何将边缘业务接入核心网。
+Telecom and IP access networks: roles, classifications, and topologies. | 电信接入网与 IP 接入网的作用、区别、分类与拓扑。
+WLAN architecture and standards; fiber access topologies, PON, GPON, and AON. | WLAN 的结构、协议与应用；光纤接入的拓扑、传输技术及 PON、GPON、AON。
+IP RAN transport, including PTN, MPLS, equipment architecture, and deployment examples. | IP RAN 承载技术，包括 PTN、MPLS、设备结构及组网实例。
+Textbook | 选用教材
+Wenxiao Shi et al., | 石文孝等，
+Communication Network Theory and Applications | 《通信网理论与应用》
+, 2nd edition, Publishing House of Electronics Industry, 2018. | （第 2 版），电子工业出版社，2018 年。
+Teaching Record | 开课记录
+Citation metrics | 引用指标
+# Navigation, shared labels and bibliography metadata
+简体中文 | English
+Qihao Li | 李启豪
+Qihao Li's Personal Website | 李启豪的个人主页
+News - Qihao Li's Website | 学术动态 · 李启豪
+Research - Qihao Li's Website | 研究方向 · 李启豪
+Publications - Qihao Li's Personal Website | 学术成果 · 李启豪
+Projects - Qihao Li's Personal Website | 科研项目 · 李启豪
+Industrial Wireless & Field Networks - Qihao Li's Website | 工业无线与现场网络 · 李启豪
+Satellite-Terrestrial Integration - Qihao Li's Website | 星地融合 · 李启豪
+About | 个人简介
+News | 学术动态
+Research | 研究方向
+Publications | 学术成果
+Projects | 科研项目
+Contact | 联系方式
+Back to Top | 返回顶部
+Accepted, to appear | 已录用，待刊
+To be appeared | 待刊
+Early Access | 在线优先发表
+Prepared to submit | 准备投稿
+Journal paper | 期刊论文
+Books | 学术专著
+Refereed Journal Papers | 同行评审期刊论文
+Refereed Conference Papers | 同行评审会议论文
+Best Paper Award | 最佳论文奖
+Young Scholar Award | 青年学者奖
+Wuhan, China | 中国武汉
+eBook ISBN: | 电子书 ISBN：
+Submission: | 投稿截止：
+Submission Deadline: | 投稿截止：
+Conference: | 会议日期：
+Workshop Date: | 研讨会日期：
+Workshop: | 研讨会：
+Event: | 活动：
+Location: Chengdu, China | 地点：中国成都
+Location: Oslo, Norway | 地点：挪威奥斯陆
+Conference: Oct 19-22, 2025 (Chengdu) | 会议日期：2025年10月19日至22日（成都）
+Conference: June 17, 2025 (Oslo) | 会议日期：2025年6月17日（奥斯陆）
+
+# Home and shared academic information
+Associate Professor at College of Communication Engineering, Jilin University | 吉林大学通信工程学院副教授
+Hello and welcome to my personal website! As an Associate Professor at the College of Communication Engineering, my primary research focus is on the Internet of Things (IoT), Wireless Networking, and Intelligent Agents Communication. I am passionate about exploring how these technologies can be harnessed to create smarter, more efficient communication systems. Additionally, I am dedicated to mentoring students and collaborating with industry partners to translate research into real-world applications. | 我是吉林大学通信工程学院副教授，主要研究物联网、无线组网和智能体通信，致力于构建更智能、更高效的通信系统。我也参与学生培养，并与产业伙伴合作，推动研究成果在实际场景中应用。
+Google Scholar | Google 学术
+Google Scholar citation statistics | Google 学术引用统计
+Citation metrics as of October 24, 2026 | 截至2026年10月24日的引用指标
+Citations per year, 2019 to 2026 | 2019至2026年各年度引用次数
+Updated Oct 24, 2026 | 更新于2026年10月24日
+total citations | 次引用
+Annual citations | 年度引用
+Citations | 引用次数
+Metric | 指标
+All | 全部
+Since 2021 | 自2021年起
+h-index | h 指数
+i10-index | i10 指数
+Education | 教育经历
+Employment | 工作经历
+Ph.D. in Informatics | 信息学博士
+Visiting Scholar | 访问学者
+M.Sc. in Communication | 通信专业硕士
+Department of Informatics, University of Oslo, Norway | 挪威奥斯陆大学信息学系
+Department of Electrical and Computer Engineering, University of Waterloo, Canada | 加拿大滑铁卢大学电气与计算机工程系
+Department of Information and Communication Technology, University of Agder, Norway | 挪威阿哥德大学信息与通信技术系
+Associate Professor | 副教授
+Assistant Researcher | 助理研究员
+Postdoc Researcher | 博士后研究员
+College of Communication Engineering, Jilin University, China | 中国吉林大学通信工程学院
+School of Electrical Engineering and Intelligentization, Dongguan University of Technology, China | 中国东莞理工学院电信工程与智能化学院
+School of Electrical Engineering and Intelligentization, Dongguan University of Technology | 东莞理工学院电信工程与智能化学院
+College of Communication Engineering, Jilin University | 吉林大学通信工程学院
+College of Communication Engineering | 通信工程学院
+Jilin University | 吉林大学
+Research Interests | 研究兴趣
+Internet of Things (IoT) | 物联网（IoT）
+Internet of Things | 物联网
+Industrial IoT | 工业物联网
+Ambient IoT | 环境物联网
+Wireless Networking | 无线组网
+Space-Air-Ground Integrated Networks | 空天地一体化网络
+Intelligent Agents | 智能体
+Intelligent Agents Communication | 智能体通信
+Intelligent Agents Communication and Networking | 智能体通信与组网
+Industrial WSNs, MAC Protocol Design and Optimization, Localization, Sybil Attack Indication, Detection and Classification. | 工业无线传感器网络、MAC 协议设计与优化、定位，以及女巫（Sybil）攻击识别、检测与分类。
+Ultra-low-power and passive connectivity, backscatter and energy harvesting, metamaterial passive IoT, massive-scale sensing, and ambient intelligence for next-generation networks. | 面向下一代网络的超低功耗与无源连接、反向散射与能量采集、超材料无源物联网、大规模感知及环境智能。
+RAN Slicing, Transport Protocol Design, Virtualization, Mobility Management for next-generation networks. | 面向下一代网络的无线接入网切片、传输协议设计、网络虚拟化及移动性管理。
+Integrated space-air-ground networking, satellite and UAV-assisted communications, ubiquitous coverage, and intelligent resource orchestration. | 空天地一体化组网、卫星与无人机辅助通信、泛在覆盖及智能资源编排。
+Digital Twin, Federated Learning. | 数字孪生与联邦学习。
+Digital Twin, Federated Learning, and advanced networking solutions for intelligent agent systems. | 面向智能体系统的数字孪生、联邦学习和组网技术。
+空天地一体化 networking for seamless coverage, resilient connectivity, and intelligent orchestration across satellite, aerial, and terrestrial segments. | 融合卫星、空中和地面网络，实现无缝覆盖、弹性连接与智能资源编排。
+Industrial WSNs and Protocol Design | 工业无线传感器网络与协议设计
+MAC Protocol Optimization | MAC 协议优化
+Security and Attack Detection | 网络安全与攻击检测
+Ultra-Low Power, Harvesting & Passive Links | 超低功耗、能量采集与无源链路
+Backscatter, Ambient RF & Metamaterial Passive IoT | 反向散射、环境射频与超材料无源物联网
+Massive Deployment & Legacy Coexistence | 大规模部署与既有系统共存
+RAN Slicing and Protocol Design | 无线接入网切片与协议设计
+Network Virtualization | 网络虚拟化
+Mobility Management | 移动性管理
+Cross-Layer Resource Orchestration | 跨层资源编排
+Digital Twin Implementation | 数字孪生构建
+Federated Learning Systems | 联邦学习系统
+Agent-based Networking | 智能体组网
+Cellular base stations, edge servers, and connected devices linked by network slices | 由网络切片连接的蜂窝基站、边缘服务器与终端
+Academic Service | 学术服务
+Journal Editor | 期刊编委
+IEEE Transactions on Green Communications and Networking (TGCN) | IEEE Transactions on Green Communications and Networking（TGCN）
+Editor (Area 5) | 第 5 领域编辑
+Associate Editor | 副编辑
+Invited Editor | 特邀编辑
+Technical Program Committee Chair | 技术程序委员会主席
+Technical Program Committee Member | 技术程序委员会委员
+Converging Digital Twins and Pervasive Intelligence for Next-Generation IoT/IoV Systems | 面向下一代物联网与车联网的数字孪生与泛在智能融合
+The 3rd Workshop on Synergizing Digital Twins and Pervasive Intelligence for Next-Generation IoT/IoV | 第三届面向下一代物联网与车联网的数字孪生与泛在智能协同研讨会
+Spring & Fall Workshop | 春季与秋季研讨会
+Workshop | 研讨会
+Workshop on DTs and PI Synergy in 6G Networks | 6G 网络中的数字孪生与泛在智能协同研讨会
+Workshop on Edge Intelligence for 6G Networks | 面向 6G 网络的边缘智能研讨会
+Workshop on Ubiquitous Network Intelligence for NGWNs | 面向下一代无线网络的泛在网络智能研讨会
+2019-Fall, 2024-Spring | 2019年秋季、2024年春季
+Awards and Honors | 奖励与荣誉
+"Best Student Paper Award" IEEE ICCT | IEEE ICCT 最佳学生论文奖
+"Best Paper Award" IEEE/CIC ICCC | IEEE/CIC ICCC 最佳论文奖
+"Young Scientist Award" IEEE ICCT | IEEE ICCT 青年科学家奖
+"Tang Aoqing" Distinguished Young Scholar Award | 吉林大学“唐敖庆”青年学者
+"NetInfo Communication for Future Forum" Best Candidate | “未来论坛 NetInfo”最佳候选人
+"Dongguan Strategic Scientists" Team Member | 东莞市战略科学家团队成员
+Science and Technology Progress Award, China General Chamber of Commerce | 中国商业联合会科学进步奖
+Recent News | 近期动态
+Recent Journal Papers | 近期学术期刊论文
+Recent Conference Papers | 近期学术会议论文
+Selected Publications | 代表性学术成果
+View All Publications | 查看全部学术成果
+Related Projects | 相关科研项目
+Teaching Experiences | 教学经历
+Graduate Courses | 研究生课程
+Undergraduate Courses | 本科生课程
+DSP Principles and Applications | DSP 原理与应用
+Fundamentals of Short-Range Wireless Communication Technology | 短距离无线通信技术基础
+Sensors and Intelligent Sensing Technologies | 传感器与智能感知技术
+Communication and Networks | 通信与网络
+5G Network Clouding Technology and Application | 5G 网络云化技术与应用
+Technical English for Communication Engineering | 通信工程专业英语
+MATLAB and Applications | MATLAB 及其应用
+Office | 工作单位
+Email | 电子邮箱
+Location | 办公地址
+No. 5372, Nanhu Road | 南湖大路5372号
+Changchun, Jilin, China | 中国吉林省长春市
+© 2025 Qihao Li's Personal Website | All Rights Reserved | © 2025 李启豪个人主页 · 保留所有权利
+
+# News
+. | 。
+Latest News & Updates | 最新学术动态
+Appointed as an Editor for IEEE TGCN Area 5 | 受聘担任 IEEE TGCN 第 5 领域编辑
+Editorial Appointment | 期刊任职
+Qihao Li has joined IEEE Transactions on Green Communications and Networking (TGCN) as an editor in Area 5. | 李启豪受聘担任 IEEE Transactions on Green Communications and Networking（TGCN）第 5 领域编辑。
+Best Student Paper Award at IEEE ICCT 2026 | IEEE ICCT 2026 最佳学生论文奖
+Science and Technology Progress Award | 科学进步奖
+Science and Technology Progress Award from the China General Chamber of Commerce | 中国商业联合会科学进步奖
+Our team received the | 团队获得
+Our team received the Best Student Paper Award at IEEE ICCT 2026. | 团队获得 IEEE ICCT 2026 最佳学生论文奖。
+Our team received the 2025 Science and Technology Progress Award from the China General Chamber of Commerce. | 团队获得2025年中国商业联合会科学进步奖。
+Team Award | 团队获奖
+Our student | 团队学生
+received the | 获得
+was selected for the | 入选
+National Scholarship | 国家奖学金
+National Scholarship for Graduate Students | 研究生国家奖学金
+CAST Young Science and Technology Talent Cultivation Project (Doctoral Student Special Program) | 中国科协青年科技人才培育工程博士生专项计划
+Tongzhou Yang Receives the National Scholarship for Graduate Students | Tongzhou Yang 获得研究生国家奖学金
+Tongzhou Yang Selected for the CAST Doctoral Student Special Program | Tongzhou Yang 入选中国科协博士生专项计划
+Our student Tongzhou Yang received the National Scholarship for Graduate Students. | 团队学生 Tongzhou Yang 获得研究生国家奖学金。
+Our student Tongzhou Yang was selected for the Doctoral Student Special Program of the Young Science and Technology Talent Cultivation Project, organized by the China Association for Science and Technology (CAST). | 团队学生 Tongzhou Yang 入选中国科学技术协会（中国科协）青年科技人才培育工程博士生专项计划。
+About the CAST program | 中国科协项目介绍
+Student Achievement | 学生成果
+Talent Development | 人才培养
+IEEE VTC 2026 Workshop Organization | 组织 IEEE VTC 2026 研讨会
+IEEE GLOBECOM 2025 Workshop Chair Appointment | 担任 IEEE GLOBECOM 2025 研讨会技术程序联合主席
+IEEE MASS 2025 Workshop Leadership | 担任 IEEE MASS 2025 研讨会技术程序联合主席
+IEEE VTC-Fall 2025 Workshop Organization | 组织 IEEE VTC 2025 秋季研讨会
+IEEE VTC-Spring 2025 Workshop Organization | 组织 IEEE VTC 2025 春季研讨会
+IEEE VTC 2026 Workshop | IEEE VTC 2026 研讨会
+IEEE GLOBECOM 2025 Workshop | IEEE GLOBECOM 2025 研讨会
+IEEE MASS 2025 Workshop | IEEE MASS 2025 研讨会
+IEEE VTC-Fall 2025 Workshop | IEEE VTC 2025 秋季研讨会
+IEEE VTC-Spring 2025 Workshop | IEEE VTC 2025 春季研讨会
+Event: IEEE VTC 2026 Workshop | 活动：IEEE VTC 2026 研讨会
+Serving as Technical Program Co-Chair for | 担任
+Appointed as Technical Program Co-Chair for | 受邀担任
+Selected as Technical Program Co-Chair for | 担任
+on "The 3rd Workshop on Synergizing Digital Twins and Pervasive Intelligence for Next-Generation IoT/IoV" | 技术程序联合主席。主题：第三届面向下一代物联网与车联网的数字孪生与泛在智能协同研讨会。
+on "The Interplay of Digital Twins and Artificial Intelligence for Next-Generation IoT" | 技术程序联合主席。主题：面向下一代物联网的数字孪生与人工智能协同。
+on "Digital Twin and Pervasive Intelligence for Sensing, Communication, and Computing" | 技术程序联合主席。主题：面向感知、通信与计算的数字孪生和泛在智能。
+on "Advanced Techniques in Synergetic Digital Twins and Pervasive Intelligence for ISAC in Next-Gen Vehicular Networks" | 技术程序联合主席。主题：面向下一代车联网通感一体化的数字孪生与泛在智能协同技术。
+on "Advanced Digital Twin and Pervasive Intelligence Integration for Next-Gen Vehicular Networks" | 技术程序联合主席。主题：面向下一代车联网的先进数字孪生与泛在智能融合。
+Serving as Technical Program Co-Chair for IEEE VTC 2026 Workshop on "The 3rd Workshop on Synergizing Digital Twins and Pervasive Intelligence for Next-Generation IoT/IoV." | 担任 IEEE VTC 2026「第三届面向下一代物联网与车联网的数字孪生与泛在智能协同研讨会」技术程序联合主席。
+Appointed as Technical Program Co-Chair for the workshop on "The Interplay of Digital Twins and Artificial Intelligence for Next-Generation IoT." | 担任「面向下一代物联网的数字孪生与人工智能协同」研讨会技术程序联合主席。
+Selected as Technical Program Co-Chair for the workshop on "Digital Twin and Pervasive Intelligence for Sensing, Communication, and Computing in Next-Generation Wireless Systems." | 担任「面向下一代无线系统感知、通信与计算的数字孪生和泛在智能」研讨会技术程序联合主席。
+Serving as Technical Program Co-Chair for the workshop on "Advanced Techniques in Synergetic Digital Twins and Pervasive Intelligence for ISAC in Next-Gen Vehicular Networks." | 担任「面向下一代车联网通感一体化的数字孪生与泛在智能协同技术」研讨会技术程序联合主席。
+Serving as Technical Program Co-Chair for the workshop on "Advanced Digital Twin and Pervasive Intelligence Integration for Next-Gen Vehicular Networks." | 担任「面向下一代车联网的先进数字孪生与泛在智能融合」研讨会技术程序联合主席。
+Workshop Chair | 研讨会主席
+Digital Twin | 数字孪生
+Digital Twins | 数字孪生
+Pervasive Intelligence | 泛在智能
+Next-Gen Wireless | 下一代无线通信
+Vehicular Networks | 车联网
+Academic Appointment | 学术任职
+Academic Position | 学术职位
+Career | 职业经历
+Joined College of Communication Engineering, Jilin University as Associate Professor. | 加入吉林大学通信工程学院，担任副教授。
+View Call for Papers | 查看征稿启事
+
+# Projects
+Research Projects | 科研项目
+Assistance and Participation | 协助与参与的项目
+PI | 项目负责人
+PI: | 项目负责人：
+Sub-Topic Manager | 子课题负责人
+Completed | 已结题
+Ongoing | 在研
+Upcoming | 即将启动
+National Science and Technology Major Project | 国家科技重大专项
+National Natural Science Foundation of China (NSFC), General Program | 国家自然科学基金面上项目
+National Natural Science Foundation of China | 国家自然科学基金
+Funded by National Natural Science Foundation of China | 国家自然科学基金资助
+Funded by Science and Technology Agency of Dongguan | 东莞市科学技术局资助
+Science and Technology Agency of Dongguan | 东莞市科学技术局
+Key Area Research and Development Program of Guangdong Province | 广东省重点领域研发计划
+Canada NSERC Collaborative Research and Development Grant and Huawei Canada Research Center | 加拿大自然科学与工程研究理事会（NSERC）合作研发基金及华为加拿大研究中心
+Regional Research Fund of Norway | 挪威区域研究基金
+Research, Evaluation, and Validation of Intelligent Metasurface Phased-Array Communication Systems for 6G | 面向 6G 的智能超表面相控阵通信系统研究与评估验证
+Multidimensional Collaborative Reliable Networking Technologies for High-Density Metamaterial-Based Passive IoT | 面向高密集超材料无源物联网的多维协同可靠组网技术研究
+Digital Twin-Driven Machine-type E2E Transmission Reliability and Network Resource Optimization in Industrial Internet | 数字孪生驱动的工业互联网机器类端到端传输可靠性和网络资源优化
+Research on ultra-High Reliable Transmission Technology in Industrial Internet Empowered by Smart Twins | 智能孪生赋能的工业互联网高可靠传输技术研究
+Ubiquitous Intelligent Human-Vehicle-Road-City Panoramic Virtual-Reality Collaboration System and Application | 泛在智能化人车路城全景虚实协同系统和应用
+Cybertwin-enabled Novel Intelligent Network Architecture Technology and Experimental Platform | 网络孪生赋能的新型智能网络架构技术与实验平台
+Proactive User-centric Networking and Management Technology for Next Generation Wireless Communications | 面向下一代无线通信的主动式用户中心组网与管理技术
+Channel Modelling and Prediction, Routing and Adaptive Data Rate for Industrial Wireless Sensor Networks | 工业无线传感器网络的信道建模与预测、路由与自适应速率
+Wireless Sensor Network for Industrial Process Automation and Smart Grid: Technology, Application and Experimental Platform | 面向工业流程自动化与智能电网的无线传感器网络：技术、应用与实验平台
+Research, evaluation, and validation of intelligent metasurface phased-array communication systems for 6G. | 研究面向 6G 的智能超表面相控阵通信系统，并开展性能评估与验证。
+Research on multidimensional collaboration and reliable networking technologies for high-density metamaterial-based passive IoT. | 研究面向高密度超材料无源物联网的多维协同与可靠组网技术。
+Research on digital twin-driven approaches for optimizing end-to-end transmission reliability and network resource allocation in Industrial Internet settings. | 利用数字孪生优化工业互联网场景中的端到端传输可靠性与网络资源分配。
+Investigation of smart twin-enabled technologies for achieving ultra-high reliability in Industrial Internet transmission systems. | 研究利用智能孪生实现工业互联网超高可靠传输的方法。
+Development of an integrated virtual-reality collaboration system connecting humans, vehicles, roads, and city infrastructure for intelligent urban management. | 构建连接人、车、道路和城市基础设施的虚实协同系统，支持智慧城市管理。
+Research on cybertwin-enabled network architecture and development of experimental platforms for next-generation intelligent networks. | 研究网络孪生赋能的网络架构，搭建下一代智能网络实验平台。
+Development of user-centric networking solutions and management technologies for next-generation wireless communication systems. | 开发面向下一代无线通信系统的用户中心组网与管理技术。
+Research on channel modeling, prediction techniques, and adaptive routing strategies for industrial wireless sensor networks. | 研究工业无线传感器网络的信道建模、信道预测与自适应路由。
+Development of wireless sensor network solutions for industrial automation and smart grid applications, including technology implementation and experimental platform development. | 为工业自动化和智能电网开发无线传感器网络方案，开展技术实现与实验平台建设。
+
+# Research overview
+Research Areas | 研究方向
+Research Directions | 研究方向
+Recent Work | 近期工作
+Industrial IoT Research | 工业物联网研究
+Ambient IoT Research | 环境物联网研究
+Intelligent Agents Research | 智能体研究
+Our | 我们的
+Our research on | 我们的研究聚焦于
+research addresses communication, control, and trust in factory and mission-critical environments where OT meets IT. We design wireless stacks, resource allocation, and cyber-physical mechanisms that improve determinism, throughput, and safety under harsh interference and mobility, bridging shop-floor sensing/actuation with edge and cloud analytics. Representative themes include: | 研究关注工厂和关键任务场景中运营技术（OT）与信息技术（IT）融合所带来的通信、控制和可信性问题。我们设计无线协议栈、资源分配与信息物理协同机制，提高强干扰和移动条件下通信的确定性、吞吐量与安全性，并将现场感知和执行连接到边缘与云端分析。主要方向包括：
+Industrial Wireless & Field Networks | 工业无线与现场网络
+Industrial WSNs, MAC and scheduling, channel access, and protocol design for reliable machine-to-machine traffic on the plant floor. | 研究工业无线传感器网络、MAC 与调度、信道接入和协议设计，支持工厂现场可靠的机器间通信。
+Deterministic & Low-Latency Communication | 确定性与低时延通信
+Latency-aware and channel-aware design—taming delay tails, supporting real-time loops, and coexistence with legacy industrial systems. | 面向时延和信道状态进行设计，控制长尾时延、支撑实时控制回路，并兼容既有工业系统。
+Digital Twin & Industrial CPS | 数字孪生与工业信息物理系统
+Digital-twin-enabled monitoring, channel access, and power control; coupling virtual models with physical processes for smarter manufacturing. | 利用数字孪生进行监测、信道接入和功率控制，将虚拟模型与物理流程结合，支持智能制造。
+Industrial Security & Resilience | 工业网络安全与韧性
+Intrusion detection, adversarial robustness, attack indication, and privacy-preserving mechanisms tailored to industrial traffic and device constraints. | 针对工业流量特点和设备约束，研究入侵检测、对抗鲁棒性、攻击迹象识别与隐私保护。
+Localization & Asset Awareness | 定位与资产态势感知
+Indoor and field localization, Sybil and anomaly-oriented detection, and situational awareness for mobile assets and dense deployments. | 研究室内及现场定位、Sybil 攻击与异常检测，以及移动资产和密集部署条件下的态势感知。
+Intelligent Edge & Automation | 边缘智能与自动化
+Agent-style intelligence at the edge—automation, adaptive policies, and coordination between controllers, AGVs, and heterogeneous industrial endpoints. | 将智能体能力部署在边缘，支持自动化、自适应策略以及控制器、自动导引车（AGV）和异构工业终端之间的协同。
+Digital-twin-enabled frameworks and channel/power control for Industrial IoT | 工业物联网数字孪生框架及信道接入与功率控制
+Channel-aware latency and tail-taming techniques for industrial wireless | 面向工业无线的信道感知时延控制与长尾抑制
+Security, intrusion detection, and adversarial robustness in industrial IoT environments | 工业物联网中的安全、入侵检测和对抗鲁棒性
+Industrial WSN protocols, localization, and Sybil-oriented detection | 工业无线传感器网络协议、定位与 Sybil 攻击检测
+Our research on Ambient IoT targets networks of ultra-low-power, often battery-free devices that blend into the environment and operate at massive scale. We study how to enable reliable sensing and connectivity with minimal energy and spectrum use. A growing thread of our work is | 环境物联网研究面向融入周围环境、可大规模部署的超低功耗设备，其中许多无需电池。我们探索如何以极低的能量和频谱开销实现可靠感知与连接，并持续开展
+metamaterial passive IoT | 超材料无源物联网
+—using engineered electromagnetic surfaces and structures to passively modulate, steer, or sense RF without active radios, with emphasis on: | 研究：利用人工设计的电磁表面与结构，在无需有源无线电的条件下被动地调制、引导或感知射频信号。重点包括：
+Ultra-Low Power & Harvesting | 超低功耗与能量采集
+Energy harvesting, wake-up radios, and duty-cycled operation for long-lived or passive nodes. | 面向长寿命或无源节点的能量采集、唤醒接收机与占空比控制。
+Backscatter & Ambient RF | 反向散射与环境射频
+Backscatter communication, ambient backscatter, and RF-based sensing for tag-scale and sticker-scale devices. | 面向标签和贴片级设备的反向散射通信、环境反向散射和射频感知。
+Metamaterial Passive IoT | 超材料无源物联网
+Metasurfaces and metamaterial-inspired passive front-ends for beam shaping, coding, and channel customization; integration with backscatter and ambient links for sticker- and surface-scale IoT. | 利用超表面与超材料无源前端实现波束赋形、编码和信道定制，并与反向散射及环境射频链路结合，支持贴片和表面级物联网。
+Massive Deployment | 大规模部署
+Scalable access, coexistence with legacy systems, and coordination for dense ambient IoT deployments. | 为密集环境物联网部署提供可扩展接入、与既有系统共存及多设备协调机制。
+Protocols and resource allocation for ultra-low-power ambient IoT links | 超低功耗环境物联网链路的协议与资源分配
+Backscatter and passive sensing techniques for large-scale monitoring | 面向大规模监测的反向散射与无源感知技术
+Metamaterial passive IoT: passive RF surfaces and structures for enhanced backscatter, sensing, and coexistence | 超材料无源物联网：利用无源射频表面与结构增强反向散射、感知和共存能力
+Integration of ambient IoT with next-generation wireless and intelligent systems | 环境物联网与下一代无线及智能系统的融合
+Our research in wireless networking focuses on developing advanced technologies and protocols for next-generation networks. We investigate innovative solutions for improving wireless communication efficiency, reliability, and performance, with emphasis on: | 无线组网研究面向下一代网络的关键技术和协议，重点提升无线通信的效率、可靠性与整体性能，主要包括：
+Wireless Protocols | 无线通信协议
+Development of advanced wireless communication protocols and standards. | 研究先进无线通信协议与标准。
+Network Optimization | 网络优化
+Research on wireless network optimization and performance enhancement. | 研究无线网络优化与性能提升方法。
+Next-Gen Technologies | 下一代无线技术
+Investigation of emerging wireless technologies and their applications. | 探索新兴无线技术及其应用。
+Research on advanced wireless networking protocols | 先进无线组网协议研究
+Development of optimization techniques for wireless networks | 无线网络优化方法
+Investigation of next-generation wireless technologies | 下一代无线技术探索
+space-air-ground integrated networks | 空天地一体化网络
+focuses on seamless connectivity across satellite, aerial, and terrestrial infrastructures. This direction studies how heterogeneous network segments can cooperate to provide resilient coverage, low-latency service continuity, and intelligent resource orchestration for future 6G, IoT, and vehicular applications. | 的无缝连接，探索卫星、空中与地面异构网络如何协作，为未来 6G、物联网和车联网提供弹性覆盖、连续的低时延服务和智能资源编排。
+Satellite-Terrestrial Integration | 星地融合
+Hybrid satellite and terrestrial access for wide-area coverage, emergency connectivity, and service continuity in remote or high-mobility scenarios. | 利用卫星和地面混合接入，为偏远或高速移动场景提供广域覆盖、应急连接和连续服务。
+UAV-Assisted Networking | 无人机辅助组网
+Aerial relays, UAV base stations, and adaptive air-ground links for flexible deployment, traffic offloading, and temporary network augmentation. | 利用空中中继、无人机基站及自适应空地链路，实现灵活部署、流量卸载和临时扩容。
+Cross-Domain Routing & Mobility | 跨域路由与移动性管理
+Mobility-aware routing, handover, and session continuity across space, aerial, and ground segments with heterogeneous link dynamics. | 基于异构链路的动态变化，研究跨卫星、空中与地面网络的移动感知路由、切换及会话连续性。
+Intelligent Resource Orchestration | 智能资源编排
+AI-assisted spectrum, computing, caching, and power allocation for multi-layer networks with diverse service requirements. | 针对多层网络的差异化业务需求，研究人工智能辅助的频谱、计算、缓存及功率分配。
+Integrated satellite-UAV-terrestrial networking architectures for ubiquitous connectivity | 面向泛在互联的卫星、无人机与地面融合组网架构
+Resource allocation and service orchestration across heterogeneous network layers | 异构网络层之间的资源分配与业务编排
+Mobility management, handover, and low-latency routing for non-terrestrial networks | 非地面网络的移动性管理、切换与低时延路由
+Space-air-ground support for IoT, IoV, emergency communications, and intelligent transportation | 面向物联网、车联网、应急通信及智能交通的空天地融合网络
+Our research in intelligent agents communication and networking focuses on developing advanced frameworks and protocols for agent-based systems. We work on improving communication efficiency and intelligence in distributed agent networks, with particular attention to: | 智能体通信与组网研究面向智能体系统的架构和协议，重点提升分布式智能体网络的通信效率和智能化能力，主要包括：
+Agent Intelligence | 智能体智能化
+Development of intelligent communication strategies for autonomous agents. | 为自主智能体设计智能通信策略。
+Agent Networks | 智能体网络
+Research on multi-agent system architectures and protocols. | 研究多智能体系统架构与协议。
+System Integration | 系统集成
+Implementation of agent-based systems in real-world applications. | 在实际场景中部署基于智能体的系统。
+Development of intelligent agent communication protocols | 智能体通信协议开发
+Investigation of agent-based networking solutions | 智能体组网方案研究
+Research on multi-agent system optimization | 多智能体系统优化
+View paper synthesis | 查看论文解读
+
+# Industrial wireless topic
+Industrial IoT Research Thread | 工业物联网专题
+Integrated View | 研究综述
+Channel as Evidence | 以信道特征为依据
+Models as Control Tools | 以模型辅助控制
+Reliability Under Harsh Conditions | 恶劣环境下的可靠通信
+Paper Synthesis | 论文解读
+Methodological Progression | 研究方法与流程
+Research Implications | 研究启示
+Security | 安全
+Delay Control | 时延控制
+Latency Tail | 时延长尾
+An industrial wireless sensor and control network | 工业无线传感与控制网络
+Animated industrial wireless network diagram | 工业无线网络动画示意图
+Field sensors and an automated guided vehicle send blue telemetry packets to an edge gateway. Teal control packets travel toward a machine controller. An orange radio source represents interference. This is a conceptual network illustration. | 现场传感器与自动导引车以蓝色数据包向边缘网关发送遥测数据，青绿色控制数据包发往设备控制器，橙色射频源表示干扰。本图为概念示意。
+Edge gateway | 边缘网关
+Field sensor | 现场传感器
+Machine control | 设备控制
+Interference | 干扰
+Telemetry | 遥测链路
+Control | 控制链路
+Pause animations | 暂停动画
+Play animations | 播放动画
+Pause animation | 暂停动画
+Play animation | 播放动画
+This research line studies how harsh industrial wireless channels can be measured, modeled, and converted into protocol decisions for reliable field networking. Across the three papers, the common idea is to treat the channel as operational context: channel impulse responses, level crossing behavior, hidden channel states, and packet sojourn dynamics are used to improve security, delay control, and latency-tail performance in industrial WSN and IIoT systems. | 本方向研究如何通过测量和建模，利用复杂工业无线信道的特征来制定可靠的组网协议。三篇论文的共同思路是让协议感知信道：利用信道冲激响应、电平穿越特性、隐含信道状态和分组驻留过程，提升工业无线传感器网络与工业物联网的安全性、时延控制能力和长尾时延性能。
+Power gain, delay spread, level crossing rate, and hidden fading duration provide compact evidence about the physical environment, device behavior, and channel availability. | 功率增益、时延扩展、电平穿越率及隐含衰落持续时间，有助于了解物理环境、设备行为和信道可用性。
+Multi-kernel learning, phase-type semi-Markov models, and hidden semi-Markov models translate channel observations into detection, back-off, and latency-taming decisions. | 通过多核学习、相位型半马尔可夫模型及隐半马尔可夫模型，将信道观测用于检测、退避和时延长尾控制。
+The resulting mechanisms target industrial constraints: low delay, bounded sojourn time, robustness to interference, and security without heavy authentication overhead. | 这些机制旨在满足低时延、驻留时长受限、抗干扰和低认证开销等工业通信要求。
+Conceptual illustration | 概念示意
+Channel fingerprints | 信道指纹
+Channel features distinguish genuine and suspicious identities | 利用信道特征区分正常与可疑身份
+A schematic feature space with two benign clusters and a separate group of suspicious identities. A scanning line represents feature-based classification. The positions are illustrative, not experimental data. | 示意特征空间中，两个正常身份簇与一组可疑身份分离。扫描线表示基于特征的分类过程，点的位置不代表实验数据。
+Power gain | 功率增益
+Delay spread | 时延扩展
+Benign | 正常
+This work addresses Sybil attacks in industrial WSNs without adding authentication overhead to the transmission frame. It extracts channel-vectors from power gain and delay spread in the channel impulse response, then uses a Multi-Kernel Expectation Maximization scheme to separate malicious packets from benign ones. | 该研究针对工业无线传感器网络中的 Sybil 攻击，不增加传输帧认证开销。方法从信道冲激响应的功率增益和时延扩展中提取信道向量，再用多核期望最大化方法区分恶意分组与正常分组。
+Uses channel diversity and spatial variance as a physical-layer fingerprint. | 利用信道多样性和空间差异构建物理层指纹。
+Combines multiple kernels with optimized weights to adapt to industrial propagation conditions. | 优化多核组合权重，以适应工业传播环境。
+Uses Gap statistics and EM to estimate and refine the number of malicious identities. | 使用 Gap 统计量和 EM 算法估计并细化恶意身份的数量。
+Shows resilience under noise, interference, and increasing numbers of Sybil attackers. | 在噪声、干扰和 Sybil 攻击者数量增加的条件下表现出较好的鲁棒性。
+Adaptive channel access | 自适应信道接入
+Channel-aware sensing, back-off, and transmission | 信道感知、退避与传输
+The channel changes from busy to idle. A packet first waits, then advances into the transmission interval. This schematic illustrates an adaptive access decision without specifying a measured delay. | 信道从忙碌变为空闲，分组先等待，再进入传输阶段。该示意图用于说明自适应接入决策，不代表实测时延。
+Channel state | 信道状态
+Busy | 忙碌
+Idle | 空闲
+Sense | 侦听
+Back-off | 退避
+Transmit | 传输
+This work develops an Optimal Back-off Delay Control scheme for delay-constrained industrial WSNs. It evaluates channel impairments through the level crossing rate of the received signal and models packet back-off delay with a phase-type semi-Markov model. | 该研究为有时延约束的工业无线传感器网络提出最优退避时延控制方案。方案以接收信号的电平穿越率衡量信道损伤，并采用相位型半马尔可夫模型描述分组退避时延。
+Links harsh industrial channel behavior to packet sojourn time in sensor nodes. | 建立复杂工业信道行为与分组在传感器节点中的驻留时间之间的联系。
+Uses queuing theory and KL divergence to align delay distribution with packet arrival pressure. | 利用排队理论和 KL 散度，使时延分布适应分组到达负荷。
+Renews the objective function in each transmission round under a delay constraint. | 在时延约束下逐轮更新目标函数。
+Reduces total time in the sensor node while adapting to changing node density and channel crossing behavior. | 随节点密度和信道电平穿越特性的变化自适应调整，缩短分组在传感器节点中的总驻留时间。
+Latency-tail control | 时延长尾控制
+Reducing the probability of long packet delays | 降低分组出现长时延的概率
+A gray survival curve has a long tail. A teal schematic curve decays faster toward zero. The dashed deadline marks a delay threshold. Curves illustrate the concept and do not show experimental results. | 灰色尾概率曲线具有长尾，青绿色曲线更快趋近于零。虚线标示时延阈值。曲线仅作概念示意，不代表实验结果。
+Tail probability | 尾概率
+Delay | 时延
+Deadline | 时限
+Long tail | 长尾
+Controlled | 控制后
+This work focuses on the tail of packet sojourn time, not only average latency. The proposed Optimal Transmission Latency Taming scheme learns hidden channel states with a hidden semi-Markov model and uses a time-sensitive model to choose packet back-off sojourn duration. | 该研究不仅关注平均时延，也关注分组驻留时间分布的尾部。所提出的最优传输时延长尾控制方案利用隐半马尔可夫模型学习信道隐状态，再依据时间敏感模型选择分组的退避驻留时长。
+Models fading duration as the sojourn duration of hidden channel states. | 将衰落持续时间建模为信道隐状态的驻留时间。
+Uses EM-based parameter learning to improve hidden channel-state detection. | 通过 EM 参数学习改进对信道隐状态的检测。
+Relates first passage probability to the chance of successful delivery under a given back-off duration. | 将首次通过概率与给定退避时长下的成功交付概率联系起来。
+Tames latency distribution tails within quantifiable limits under time-varying industrial channels. | 在时变工业信道中，将时延长尾控制在可量化的范围内。
+1. Observe the Channel | 1. 观测信道
+2. Infer Hidden Conditions | 2. 推断隐含状态
+3. Optimize Access Decisions | 3. 优化接入决策
+4. Protect Field Operation | 4. 保障现场运行
+Collect channel impulse response, power gain, delay spread, level crossing behavior, and busy/idle channel observations. | 采集信道冲激响应、功率增益、时延扩展、电平穿越行为及信道忙闲状态。
+Use kernel learning, semi-Markov structures, or HSMM-based learning to infer security state, channel state, or delay behavior. | 利用核学习、半马尔可夫结构或隐半马尔可夫模型推断安全状态、信道状态或时延行为。
+Adjust detection boundaries, back-off delay, or transmission timing according to channel and queue dynamics. | 根据信道和队列的动态变化，调整检测边界、退避时延或传输时机。
+Improve reliability, bounded latency, and malicious-packet discrimination for industrial sensing and control loops. | 提高工业感知和控制回路的可靠性，约束时延，并增强恶意分组识别能力。
+From Channel Awareness to Field Intelligence | 从信道感知到现场智能
+The three papers form a coherent field-networking research direction: industrial wireless systems should not treat channel dynamics as only a disturbance. Instead, channel dynamics can become measurable intelligence for security, scheduling, and low-latency control. This is especially important for factories, process automation, and mission-critical sensing where retransmission delays, channel access failures, and forged identities can directly affect safety and production continuity. | 三篇论文共同说明，信道变化不仅是工业无线系统的干扰因素，也能为安全、调度和低时延控制提供可测量的信息。这对工厂、流程自动化及关键任务感知尤其重要，因为重传时延、信道接入失败和身份伪造可能直接影响安全与生产连续性。
+Security: channel-vector learning supports Sybil detection without heavy frame-level authentication. | 安全：基于信道向量的学习支持 Sybil 攻击检测，无需高开销的帧级认证。
+Protocol control: channel-based back-off optimization controls packet residence time in sensor nodes. | 协议控制：基于信道的退避优化可控制分组在传感器节点中的驻留时间。
+Latency assurance: hidden channel learning and first passage probability help bound tail latency. | 时延保障：信道隐状态学习与首次通过概率有助于约束长尾时延。
+Back to Industrial IoT | 返回工业物联网
+
+# Satellite-terrestrial topic
+Satellite-Terrestrial Integration with RIS and Digital Twins | 基于 RIS 与数字孪生的星地融合
+This page summarizes the paper "Coverage Optimization in RIS-enabled Satellite-Terrestrial Networks: A Digital Twin-based Spatial-Temporal Approach." The work addresses how LEO satellite systems, terrestrial users, and reconfigurable intelligent surfaces can be jointly optimized under fast orbital dynamics, weather-dependent attenuation, interference coupling, and partial observability. | 本页解读基于数字孪生的 RIS 星地网络时空覆盖优化研究。论文探讨在低轨卫星快速移动、天气衰减、干扰耦合和部分可观测条件下，如何对低轨卫星系统、地面用户及可重构智能表面（RIS）进行联合优化。
+Animated RIS-enabled satellite-terrestrial network diagram | RIS 辅助星地网络动画示意图
+Direct and RIS-assisted satellite coverage | 卫星直连与 RIS 辅助覆盖
+A LEO satellite serves one ground terminal directly through a blue link. A second teal link travels from the satellite to a rooftop reconfigurable intelligent surface and reflects toward another terminal. Moving marks indicate signal flow, and a sweep across the RIS represents phase reconfiguration. The layout is a conceptual illustration, not a simulated trajectory. | 低轨卫星通过蓝色直连链路服务一台地面终端；青绿色链路经楼顶的 RIS 反射后覆盖另一台终端。移动标记表示信号方向，RIS 上的扫描效果表示相位重配置。本图为概念示意，不代表仿真轨迹。
+LEO satellite | 低轨卫星
+RIS array | RIS 阵列
+Direct user | 直连用户
+RIS user | RIS 辅助用户
+Direct link | 直连链路
+RIS-assisted | RIS 反射链路
+Core Idea | 核心思路
+RIS-Assisted Coverage | RIS 辅助覆盖
+Digital Twin Synchronization | 数字孪生同步
+Constrained Learning | 约束学习
+Direct LEO downlink and RIS-reflected paths are combined through a spatial-temporal coverage-grain model, allowing coverage to account for visibility windows, path loss, weather attenuation, and reflected signal gain. | 通过时空覆盖粒度模型，统一描述低轨卫星直连下行链路和 RIS 反射链路，将可见窗口、路径损耗、天气衰减和反射信号增益纳入覆盖分析。
+The digital twin synchronizes scenario parameters such as ephemeris, channel states, RIS phases, user mobility, and interference conditions, creating a high-fidelity optimization environment. | 数字孪生同步星历、信道状态、RIS 相位、用户移动性和干扰条件等场景参数，为优化提供高保真环境。
+A Dec-POMDP and CTDE learning structure enables decentralized satellite decisions while respecting power budgets, RIS stability, collision avoidance, handover continuity, and interference constraints. | 采用分散式部分可观测马尔可夫决策过程（Dec-POMDP）和集中训练、分散执行（CTDE）框架，实现卫星分散决策，同时满足功率预算、RIS 稳定性、避碰、切换连续性和干扰约束。
+The paper proposes a digital twin-based spatial-temporal approach, called DTST, for RIS-enabled satellite-terrestrial networks. Its goal is to maximize time-averaged coverage probability while guaranteeing operational constraints in dynamic LEO environments. The model jointly controls RIS phase configuration and satellite power allocation under partial observability and sim-to-real mismatch. | 论文提出了基于数字孪生的 RIS 星地网络时空优化方法（DTST）。目标是在动态低轨环境中满足运行约束，并最大化时间平均覆盖概率。该方法在部分可观测及仿真与实网存在偏差的条件下，联合控制 RIS 相位配置与卫星功率分配。
+Builds a coverage model that unifies direct satellite paths and RIS-reflected paths using Boolean union operations. | 通过布尔并集运算，将卫星直连路径与 RIS 反射路径统一纳入覆盖模型。
+Models dynamic factors including LEO geometry, weather attenuation, line-of-sight windows, RIS coupling, interference, and user mobility. | 对低轨卫星几何关系、天气衰减、视距窗口、RIS 耦合、干扰和用户移动性等动态因素进行建模。
+Uses centralized training with decentralized execution based on MAPPO for decentralized satellite policy learning. | 基于多智能体近端策略优化（MAPPO），通过集中训练、分散执行学习卫星决策策略。
+Introduces conservative value learning and rare-event replay to reduce overestimation and improve resilience under simulation-to-reality mismatch. | 引入保守价值学习和稀有事件回放，减少价值高估，并提高对仿真与实网偏差的鲁棒性。
+Reports more than 80% coverage probability and over 90% prediction accuracy in a Ka-band 48-LEO-satellite constellation under heavy rainfall and co-channel interference. | 论文报告：在强降雨和同信道干扰条件下，采用 48 颗低轨卫星的 Ka 波段星座，覆盖概率超过 80%，预测准确率超过 90%。
+Optimization Pipeline | 优化流程
+1. Sense Scenario | 1. 感知场景
+2. Build DT State | 2. 构建孪生状态
+3. Learn Policy | 3. 学习决策策略
+4. Calibrate Risk | 4. 校准风险
+5. Control Coverage | 5. 优化覆盖
+Collect satellite ephemeris, GBU state, weather attenuation, RIS phase state, and channel conditions. | 采集卫星星历、地面用户（GBU）状态、天气衰减、RIS 相位状态及信道条件。
+Synchronize the physical network with a spatial-temporal digital twin for coverage prediction. | 将物理网络与时空数字孪生同步，用于覆盖预测。
+Train decentralized satellite policies through CTDE and MAPPO under partial observability. | 在部分可观测条件下，通过 CTDE 和 MAPPO 训练卫星分散决策策略。
+Use conservative value learning and rare-event replay to reduce value bias and constraint violations. | 采用保守价值学习和稀有事件回放，减少价值估计偏差与约束违背。
+Jointly adjust satellite power and RIS phases for service continuity and robust coverage. | 联合调整卫星功率和 RIS 相位，保障服务连续性和覆盖鲁棒性。
+Key Metrics and Constraints | 关键指标与约束
+Coverage Probability | 覆盖概率
+Balances the probability of service availability for ground users against power and interference constraints. | 在功率和干扰约束下，提高地面用户获得服务的概率。
+Operational Safety | 运行安全
+Accounts for power budgets, RIS stability, LOS windows, collision avoidance, handover continuity, and interference coupling. | 考虑功率预算、RIS 稳定性、视距窗口、避碰、切换连续性及干扰耦合等因素。
+Sim-to-Real Robustness | 仿真到实网的鲁棒性
+Mitigates digital-twin model mismatch through conservative value calibration and rare-event replay. | 通过保守价值校准和稀有事件回放，缓解数字孪生与实际网络之间的模型偏差。
+From Static Coverage to Spatial-Temporal Network Intelligence | 从静态覆盖到时空网络智能
+This work reframes satellite-terrestrial integration as a dynamic, digital-twin-driven control problem. Instead of optimizing coverage from a static link budget alone, the DTST framework treats orbital motion, weather, RIS reflection, interference, and handover continuity as coupled spatial-temporal factors. This is directly relevant to future space-air-ground networks that must provide resilient connectivity for urban canyons, mobile field units, IoT/IoV services, and emergency communication. | 该研究将星地融合覆盖视为数字孪生驱动的动态控制问题。DTST 框架不再仅依赖静态链路预算，而是将卫星轨道运动、天气、RIS 反射、干扰和切换连续性作为相互耦合的时空因素。这有助于空天地一体化网络为城市高楼间的街道、移动现场终端、物联网与车联网业务和应急通信提供弹性连接。
+Architecture: RIS adds controllable passive aperture gain to compensate for blocked or weakened LEO links. | 架构：RIS 提供可控的无源孔径增益，补偿被遮挡或衰减的低轨卫星链路。
+Control: DT-synchronized learning enables proactive coverage management rather than reactive adjustment. | 控制：利用与数字孪生同步的学习机制，提前管理覆盖，而非仅在链路变化后被动调整。
+Reliability: rare-event replay and conservative value learning improve stability under severe attenuation and co-channel interference. | 可靠性：利用稀有事件回放和保守价值学习，提高在严重衰减和同信道干扰下的稳定性。
+Back to Space-Air-Ground Integrated Networks | 返回空天地一体化网络
+
+# Chapter 1 lecture notes and slide references
+Network, Internet, and the Web | 网络、互联网与万维网
+A communication network can carry telephone calls, broadcast content, or data. The Internet interconnects independently operated networks using the TCP/IP protocol suite; the Web is an application system that runs on top of it. HTTP is a Web application protocol, not another name for the Internet. A campus network can carry local printing traffic even while its Internet uplink is down. | 通信网可以承载电话、广播电视或数据。互联网用 TCP/IP 协议族互联各自运营的网络；万维网（Web）是在互联网之上运行的一套应用系统，HTTP 是 Web 应用层协议，不是互联网的别称。校园网即使断开互联网出口，仍可承载校内打印等本地业务。
+A useful abstraction is the graph G(t) = (V(t), E(t)): vertices represent people’s terminals, devices, or communication endpoints, and edges represent available links at time t. The graph describes potential connectivity; protocols, forwarding rules, and resource allocation determine what communication actually takes place. Ordinary best-effort IP does not by itself guarantee a delivery deadline or minimum rate. | 可将通信网抽象为随时间变化的图 G(t) = (V(t), E(t))：顶点代表用户终端、设备或通信端点，边代表时刻 t 的可用链路。图描述的是潜在连通性；具体通信还取决于协议、转发规则和资源分配。普通尽力而为 IP 服务本身不保证交付期限或最低速率。
+The slides’ historical router and Internet maps illustrate two distinct forms of growth: individual equipment can forward faster as designs move from general-purpose software to specialized hardware, while a network can expand through more interconnected operators and access networks. Rate and geographic reach are separate engineering dimensions. Sharing links and switching reduces the need to dedicate a physical line to every possible pair. | 课件中的历史路由器和互联网互联图说明两类不同的演进：设备可从通用处理器软件转发发展到专用硬件转发，以提高处理速率；网络也可通过互联更多运营商和接入网络来扩大覆盖。传输速率和覆盖范围是不同的工程维度；共享链路和交换使得用户间不必两两铺设专线。
+Course slides: 6–28. | 对应课件：第 6–28 页。
+Six Elements and Three Equipment Roles | 六个基本要素与三类网络设备
+The five blocks in the signal path plus the equivalent noise source are the six elements of the course model. The noise source is drawn as an input to the channel, not a sixth block after the destination. In a narrow sense, the channel is the transmission medium; a broader channel model can include parts of the transmit and receive chain, depending on where its boundaries are measured. Wired versus wireless describes the medium; analog versus digital describes the signal or information representation. The diagram shows one direction: bidirectional communication may share a medium using time or frequency separation. | 图中的五个环节加上等效噪声源，就是课件中的六个基本要素。噪声源作为输入作用于信道，不是信宿之后的第六个串联环节。狭义信道指传输媒质；广义信道可包含部分收发设备，具体取决于模型选取的输入、输出边界。有线和无线按媒质区分，模拟和数字按信号或信息表示方式区分。图只画了一个方向；双向通信可以通过时分或频分共享媒质。
+Terminals handle user input and output, signal conversion, and access protocols. Switching and routing equipment select outgoing paths; supporting software can handle signaling, control, and charging. Transmission systems include optical, copper, and radio equipment: examples in the slides are WDM, SDH/MSTP, PTN, OTN, and PON. MDF, DDF, and ODF are distribution frames used to terminate or cross-connect lines, not switching protocols; Ethernet hubs and bridges are other kinds of interconnection equipment. | 终端设备处理用户输入输出、信号转换和接入协议；交换与路由设备负责选择出路，配套软件可处理信令、控制和计费。传输系统涉及光纤、铜缆和无线设备，课件举例包括波分复用（WDM）、SDH/MSTP、PTN、OTN 和 PON；MDF、DDF、ODF 分别是总配线架、数字配线架和光纤配线架，用于线路端接或跳接，不是交换协议。以太网集线器和网桥是其他类型的互联设备。
+Either endpoint can be a person or a device: a meter sending readings to a server is machine-to-machine communication, while a visual alarm is machine-to-person. Access and trunk links both connect nodes but differ in role: access serves endpoints; trunks aggregate traffic between network nodes. | 信源与信宿既可以是人，也可以是设备。例如仪表上报到服务器是机到机通信，设备向人显示告警是机到人通信。接入链路和中继链路都连接节点，但用途不同：接入面向终端，中继在网络节点之间汇聚传送流量。
+Course slides: 29–54. | 对应课件：第 29–54 页。
+Transport, Bearer, Core, and Operations | 传送、承载、核心与运营支撑
+Access can be wired or wireless, for example PON or WLAN. The course transport diagram distinguishes metro, intra-provincial, and inter-provincial facilities. An IP bearer network can include metro and backbone segments. In operator VPN terminology, CE is Customer Edge and PE is Provider Edge. Synchronization can distribute frequency and, where required, phase or time; it is a support function rather than a user-data hop. | 接入可采用有线或无线方式，例如 PON 或 WLAN。课件传送网架构区分城域、省内和省际传送设施；IP 承载网也可分城域与骨干。运营商 VPN 术语中，CE 是 Customer Edge（客户侧边缘设备），PE 是 Provider Edge（运营商侧边缘设备）。同步网可分发频率，并按需要提供相位或时间同步；这是支撑功能，不是业务数据经过的一跳。
+The slides distinguish circuit-switched (CS), packet-switched (PS), and IMS service-control functions in historical telecom architectures. In GPRS, SGSN serves mobile users and GGSN provides a gateway to external packet networks. In LTE SAE/EPC, MME handles mobility and session-control signaling, while S-GW and P-GW handle user traffic and gateway functions. These examples illustrate control and forwarding roles; they are not required modules in every later network. OSS, BSS, and MSS support operations, business such as billing, and enterprise management respectively; security spans the system. | 课件用电路交换域（CS）、分组交换域（PS）与 IMS 业务控制说明典型电信架构的演进。GPRS 中，SGSN 为移动用户提供服务，GGSN 为外部分组网提供网关；LTE SAE/EPC 中，MME 负责移动性和会话控制信令，S-GW 与 P-GW 处理用户数据和网关功能。这些是理解控制与转发分工的历史实例，并非每代核心网都包含相同设备。OSS、BSS、MSS 分别支撑网络运营、计费等业务和企业管理，安全贯穿各部分。
+Softswitch: Separate Call Control from Media | 软交换：分离呼叫控制和媒体传输
+An application server provides service logic; a softswitch handles call control while the packet network transports traffic. A signaling gateway interconnects signaling systems. Access media gateways adapt access-side media, while trunk media gateways interconnect trunks and convert media when needed. Integrated access equipment aggregates services such as voice, data, and video. Separating these functions explains how a packet network can interwork with a legacy telephone network. | 应用服务器提供业务逻辑，软交换设备负责呼叫控制，核心分组网负责承载流量。信令网关实现不同信令系统互通；接入媒体网关适配接入侧媒体，中继媒体网关连接中继并按需转换媒体；综合接入设备可汇聚语音、数据和视频。功能分离后，就能看清分组网如何与传统电话网互通。
+Course slides: 44–51, 55–63. | 对应课件：第 44–51、55–63 页。
+A Transport Network Is Not the Transport Layer | 传送网不等于传输层
+In the course diagrams, physical transport and the IP bearer above it can share infrastructure across many service networks. A fiber cut at the transport level can affect otherwise independent services. Conversely, a fault in a single service controller may leave the shared bearer working. The OSI transport layer refers instead to communication functions between protocol endpoints, such as those provided by TCP. | 课件把物理传送设施与其上的 IP 承载区别开来，多种业务可共享这些基础设施。底层光缆一旦中断，原本独立的多个业务也可能同时受影响；反过来，一个业务控制器故障不等于共享承载中断。OSI 模型中的传输层指协议端点之间的通信功能，例如 TCP 提供的传输服务。
+Course slides: 64–66, 69–70. | 对应课件：第 64–66、69–70 页。
+One Network, Several Classifications | 同一张网的不同分类口径
+Networks can be classified by service (telephone, data, or broadcast), medium (wired or wireless), signal form (analog or digital), and geographic scope (LAN, MAN, or WAN). They can also be described by who can use them (public or private), whether they support mobile users (fixed or mobile), and their network role (access, core, transport, or support). These are independent axes: a campus WLAN can be both a private LAN and a wireless access network. | 按业务可分电话网、数据网、广播电视网等；按传输媒质可分有线网和无线网；按信号形式可分模拟网和数字网；按覆盖范围可分局域网（LAN）、城域网（MAN）、广域网（WAN）。还可按服务对象分公用网和专用网，按移动性分固定网和移动网，按功能分接入网、核心网、传送网和支撑网。各分类口径可同时使用，例如校园 WLAN 既是专用局域网，也是无线接入网。
+A customer premises network can be as small as a home phone and its wiring or as large as an enterprise campus. Local, long-distance, and international are another way to describe service scope, especially for traditional telephony. Use Core Network for the core in this context. | 用户驻地网可以小到住宅内的电话与布线，也可以大到企业或校园。传统电话网还常按业务范围分为本地、长途和国际网络。本章的核心网英文用 Core Network。
+Course slides: 67–73. | 对应课件：第 67–73 页。
+Check What the Link Count Assumes | 计算链路数前，明确计数口径
+The formula counts one undirected link for each distinct node pair. It does not count ports, cable length, or capacity. For example, N nodes need N(N − 1) link endpoints if each pair uses dedicated ports. A graph with missing direct links may still be connected and resilient, but it is a partial mesh, not a full mesh. | 公式对每对不同节点只计一条无向链路，不等于端口数、线缆长度或传输容量。若每条链路独占两个端口，N 个节点共需要 N(N − 1) 个链路端口。删掉部分直连后仍可能连通并具有冗余，但这就属于部分网状网，不是全互连网。
+Course slides: 74–81. | 对应课件：第 74–81 页。
+Active Hub Versus Passive Branching | 有源中心与无源分支
+A switched Ethernet star has an active switch at the center. In infrastructure Wi-Fi, stations normally use an access point for access. An optical access network can also branch from an OLT through a passive splitter to several ONUs. This is a point-to-multipoint star or tree arrangement, but the splitter distributes optical power rather than forwarding packets as a switch would. | 交换式以太网的星形中心是有源交换机；基础设施模式的 Wi-Fi 终端通常通过接入点接入。光接入网也可以从 OLT 经无源分光器分支连接多个 ONU。这种点到多点布线可呈星形或树形，但分光器只是分配光功率，不像交换机那样转发分组。
+Course slides: 82–85. | 对应课件：第 82–85 页。
+Compare a Chain, a Ring, and Its Protection | 比较链形、环形与环保护
+A simple closed ring with N ≥ 3 nodes uses N links, one more than a chain with the same nodes. Ring layouts have been used in SDH transport and in Ethernet. Their restoration depends on the type of protection, the available capacity on the alternate path, and how many faults occur. Do not infer a recovery time from the topology alone. | N ≥ 3 个节点的简单闭合环需要 N 条链路，比相同节点数的链形多一条。SDH 传送网和以太网都采用过环形结构；能否恢复取决于保护方式、备用路径容量以及同时发生的故障数，不能仅凭拓扑推断恢复时间。
+Course slides: 86–90. | 对应课件：第 86–90 页。
+Check the Size of the Shared Fault Domain | 检查共享故障域的范围
+A bus is economical where many nearby stations can share one medium, but its usable length and station count depend on the physical system. Disconnecting one station’s tap need not affect the others; breaking or improperly terminating the backbone is different. The short path in a bus diagram does not eliminate contention for airtime or cable access. | 许多相邻站点可以共用一条主干时，总线布线较省，但可用距离和接入站点数由具体物理系统决定。某个站点的支接故障未必影响其他站点；主干断裂或终接异常则可能影响多站。图上路径短也不代表站点无需竞争信道或线缆的使用权。
+Course slides: 91–94. | 对应课件：第 91–94 页。
+Tree, Grid, and Cellular Layouts Solve Different Problems | 树形、格形与蜂窝结构解决不同问题
+A tree aggregates traffic through parent nodes and may be easy to extend, but branches share the capacity and failure risk of upstream links. The grid example in the slides keeps selected alternative routes rather than wiring every pair. In a cellular network, frequency reuse can raise area capacity, but nearby transmissions can interfere; the regular hexagons in diagrams represent a planning model, not actual coverage boundaries. | 树形结构按父节点分级汇聚，便于扩展，但分支共享上层链路容量和故障风险。课件里的格形结构通过保留部分备选路径来避免全互连布线。蜂窝网的频率复用可以提高区域容量，但邻近发射也可能产生干扰；图上的规则六边形是规划模型，不是实测覆盖边界。
+The slides use Zigbee to illustrate hierarchical and hybrid layouts, and clock distribution as another use of a tree. More relay stages can add delay, but suitability for real-time traffic depends on the complete delay and loss budget, not the number of layers alone. | 课件以 Zigbee 举例说明树形与复合组网，也用时钟分配说明树形结构的另一种用途。多级转接可能增加时延，但能否承载实时业务应看完整的时延、丢包和容量预算，不能只凭层数判断。
+Course slides: 95–104. | 对应课件：第 95–104 页。
+Turn the Four Requirements into Design Checks | 把四类质量要求变成设计检查项
+Check reachability and setup time; rate and consistency; reliability and total cost; and continuous coverage. Consistency is a design objective within the intended service area, not a claim that distance and propagation have no effect. Total cost includes equipment, construction, operation, and maintenance; redundancy that improves reliability has a cost. | 依次检查连接的任意性与快速性、速率与质量一致性、可靠性与经济合理性，以及业务区域内的连续覆盖。质量一致性是设计目标，不等于距离和传播条件对质量没有影响。经济性应考虑设备、建设、运营和维护的总成本；提高可靠性的冗余也有代价。
+Macro cells serve wide areas but may not penetrate deep indoors. Micro cells cover smaller areas and can absorb local traffic. A distributed antenna system carries radio signals from signal sources to several coverage points, suitable for complex buildings or tunnels. For road and railway corridors, check coverage and continuity along the route, not just at isolated measurement points. | 宏蜂窝覆盖范围广，但可能难以覆盖建筑深处；微蜂窝覆盖范围较小，可补盲并分担局部话务。分布式天线系统将信号源的无线信号分配到多个覆盖点，适用于复杂建筑、地铁和隧道。公路、铁路等狭长场景应沿线路检查覆盖和业务连续性，不能只看若干孤立测点。
+Course slides: 106–112. | 对应课件：第 106–112 页。
+Connection Quality and Speech Quality | 接续质量与话音传输质量
+Record call loss, equipment or service faults, and connection delay separately. Loudness is how strong the received speech sounds; intelligibility is how readily words can be understood; fidelity is how well the original voice characteristics are preserved. A loud call may still be unintelligible, so listening quality cannot be inferred from loudness alone. | 接续质量应分别记录呼叫损失、设备或业务故障，以及接续时延。响度指收到的声音有多响；清晰度指话音有多容易听懂；逼真度指音色及原话音特征保留得怎样。声音响不代表能听懂，因此不能用响度代替听音质量评定。
+Course slides: 113–115. | 对应课件：第 113–115 页。
+Interpret Counters by Radio Technology | 按制式解读无线网指标
+GSM measures access through signaling-channel (SDCCH) and traffic-channel (TCH) assignment; WCDMA measures RRC connection and RAB setup; LTE measures RRC connection and E-RAB setup. Use the defined attempt and success counters for each stage. An abnormal release from rapid fading, co-channel or adjacent-channel interference, or failed handover counts toward retention rather than initial access. Handover diagnosis also checks equipment, neighbor configuration, load, and radio conditions. The slides’ worst-cell example uses traffic per channel (0.12 Erl), dropped calls (3%), and TCH blocking (5%); these are example screening thresholds, not universal requirements. | GSM 接入统计涉及独立专用控制信道（SDCCH）和业务信道（TCH）的分配；WCDMA 涉及 RRC 连接及 RAB 建立；LTE 涉及 RRC 连接及 E-RAB 建立。计算时应取对应阶段的尝试数与成功数。地形遮挡造成的快速衰落、同频或邻频干扰及切换失败，都可能在接通后引发异常释放，应归入保持性分析而非初始接入失败。排查切换还需检查设备、邻区配置、负荷和无线环境。课件的最坏小区示例使用每信道话务量（0.12 Erl）、掉话率（3%）和 TCH 阻塞率（5%）筛选；这些是示例，不是统一门槛。
+In the classic listening-quality test, MOS averages five-point ratings from 1 (bad) to 5 (excellent). State the test method with the result rather than treating the slides’ satisfaction bands as universal. SER divides erroneous symbols by tested symbols; BER divides erroneous bits by tested bits. A symbol may represent several bits, so the two fractions are not interchangeable; neither has one universal acceptance threshold. | 经典听音质量测试中，MOS 是对 1（劣）至 5（优）五级评分取平均。引用结果时应注明测试方法，不宜把课件示例中的满意度区间当作通用标准。码元错误率（SER）用错误码元数除以测试码元数；比特错误率（BER）用错误比特数除以测试比特数。一个码元可能携带多个比特，两者不能混用，也没有适用所有网络的统一阈值。
+Advanced: End-to-End Reliability Budget | 进阶：端到端可靠性预算
+Define failure E as a specified packet not being delivered within its deadline. If E is covered by the modeled failure events Eᵢ, the union bound gives P(E) ≤ ΣP(Eᵢ), with no independence assumption. For a target of 99.999% delivery, the total failure budget is 10⁻⁵; an illustrative allocation is (3 + 3 + 2 + 2) × 10⁻⁶ across physical, link, routing, and application factors. Count residual failure modes consistently: a recoverable first-attempt error is not, by itself, final failure. | 定义失效事件 E 为规定数据包未在截止时间内交付。如果所建模的子事件 Eᵢ 覆盖 E，则用并集上界得到 P(E) ≤ ΣP(Eᵢ)，不要求事件相互独立。若目标是 99.999% 的按时交付成功率，总失效预算为 10⁻⁵；可示例性地按 (3 + 3 + 2 + 2) × 10⁻⁶ 分给物理层、链路层、路由和应用因素。各层须统一剩余失效的口径：首次传输出错但后来按时恢复，不等于端到端失效。
+Physical layer: in the ideal single-branch quasi-static Rayleigh model, instantaneous SNR is exponential with mean γ̄ (linear units). A spectral efficiency R in bit/s/Hz gives β = 2ᴿ − 1. Outage is 1 − exp(−β/γ̄), so outage ≤ ε requires γ̄ ≥ β/[−ln(1 − ε)] ≈ β/ε for small ε. Outage compares the instantaneous channel limit with the target rate; it is not the measured packet error rate of a finite code. | 物理层：在理想单分支准静态瑞利模型中，瞬时信噪比服从指数分布，其均值 γ̄ 用线性值表示。若目标频谱效率为 R（bit/s/Hz），门限 β = 2ᴿ − 1。中断概率为 1 − exp(−β/γ̄)；若要求不超过 ε，则 γ̄ ≥ β/[−ln(1 − ε)]，ε 很小时约为 β/ε。中断概率比较的是瞬时信道能力和目标速率，不等同于有限码长方案实测的包错误率。
+Diversity: with M independent equal-mean Rayleigh branches and ideal maximal-ratio combining, let x = β/γ̄. Exact outage is 1 − exp(−x) Σₖ₌₀ᴹ⁻¹ xᵏ/k!, with high-SNR leading term xᴹ/M!. For β = 3 and γ̄ = 10, M = 6 gives about 1.0125 × 10⁻⁶ by the approximation, so the approximation cannot certify the 10⁻⁶ target. The exact outage is about 7.835 × 10⁻⁷ for M = 6 versus 1.579 × 10⁻⁵ for M = 5: six branches are sufficient in this model. Spatial, time, and frequency diversity require suitably distinct fading conditions. | 分集：若 M 个瑞利分支独立、平均信噪比相同，且采用理想最大比合并（MRC），令 x = β/γ̄。精确中断概率为 1 − exp(−x) Σₖ₌₀ᴹ⁻¹ xᵏ/k!，高信噪比下的首项近似为 xᴹ/M!。当 β = 3、γ̄ = 10 时，M = 6 的近似值是 1.0125 × 10⁻⁶，不能凭该近似证明低于 10⁻⁶。按精确式计算，M = 6 时约为 7.835 × 10⁻⁷，M = 5 时约为 1.579 × 10⁻⁵；因此六分支在这一模型下达标。空域、时域、频域分集是否有效，取决于各分支能否获得足够不同的衰落条件。
+Link and routing: with identical independent per-attempt error probability p, an initial attempt and at most r retries fail together with probability p^(r+1). For p = 10⁻³ and r = 3 the toy result is 10⁻¹². Correlated errors or HARQ combining require conditional failure probabilities, and retries must fit the deadline. With duplicated traffic, both paths must fail: the joint probability equals p₁p₂ only under independence and is always at most min(p₁, p₂). Shared power, fiber, or radio interference can defeat apparent redundancy. | 链路层与路由层：若各次尝试独立且包错概率均为 p，首次发送加最多 r 次重传后仍失败的概率为 p^(r+1)。例如 p = 10⁻³、r = 3 时，理想结果为 10⁻¹²。差错相关或采用 HARQ 合并时，要按各轮的条件失效概率计算，且重传须赶得上截止时间。两条路径发送副本时，只有两路都失败才失效；联合概率仅在独立时等于 p₁p₂，一般只知不超过 min(p₁, p₂)。共用供电、光缆或同一干扰源都可能削弱表面上的冗余。
+Delay tails: for nonnegative delay D and deadline d₀ > 0, Markov gives P(D > d₀) ≤ E[D]/d₀. If the exponential moment exists, Chernoff gives P(D > d₀) ≤ exp(−θd₀) E[exp(θD)] for θ > 0. Traffic admission, burst limits, and service curves can be modeled with network calculus; no delay guarantee follows without assumptions about arrival and service. End-to-end union bounds add covered failure risks rather than multiplying unrelated layer budgets. | 时延尾部：对非负时延 D 和截止时间 d₀ > 0，Markov 上界为 P(D > d₀) ≤ E[D]/d₀；若指数矩存在，Chernoff 上界为 P(D > d₀) ≤ exp(−θd₀) E[exp(θD)]，其中 θ > 0。也可用网络微积分描述准入速率、突发约束和服务曲线；没有到达和服务假设，就不能推出时延保证。端到端并集上界是把覆盖失效的风险相加，不能直接把各层预算相乘。
+Course slides: 116–123. | 对应课件：第 116–123 页。
+Bandwidth, Throughput, and Measurement Scope | 带宽、吞吐量与测量口径
+Channel capacity is the maximum reliably achievable information rate under a channel model and input constraints. For a discrete memoryless channel it is obtained by maximizing mutual information over allowed input distributions, measured in bits per channel use; conversion to bit/s requires a channel-use rate. Spectral bandwidth is measured in hertz. In networking, link bandwidth often means nominal bit rate; measured throughput is delivered bits per unit time at a specified layer; goodput counts application payload, excluding protocol overhead and duplicate retransmissions. Broadband benchmarks in the slides are historical examples and change with time and jurisdiction. | 信道容量是在给定信道模型和输入约束下能够可靠传输的最大信息率。对离散无记忆信道，在允许的输入分布中最大化互信息，单位为比特/次信道使用；换算成 bit/s 还需知道单位时间的信道使用次数。频谱带宽用 Hz 衡量；网络语境中的链路带宽常指标称比特率；实测吞吐量指指定层单位时间交付的比特数；有效吞吐量只计应用净载荷，不计协议开销或重复重传。课件中的宽带速率是历史示例，口径随时间和地区变化。
+Compute packet loss as the number of unmatched sent packets divided by the number sent, using a defined endpoint pair and observation window. Do not count a duplicate as a new success, and specify how late arrivals are treated. For a multi-hop store-and-forward path, the basic delay budget sums the terms encountered along the path. Higher link rate reduces serialization time but does not shorten propagation. | 在明确测量端点和观测窗口后，以发出但未匹配到接收记录的包数除以发出包数计算丢包率；重复包不能当作新增成功，迟到包是否计丢也应事先说明。对多跳存储转发路径，基本时延预算应累加路径上各项开销。提高链路速率能缩短发送时延，不能缩短信号传播时延。
+Application tolerance depends on the service and its measurement method, not a universal delay threshold. Long delay can make an existing echo more disruptive; delay does not itself generate echo. A jitter buffer can smooth uneven arrivals at the cost of extra playout delay. On a non-preemptive link, a voice packet may have to wait for a large packet already being sent even if voice has higher queue priority. | 应用可容忍的时延取决于业务与测量方法，没有统一适用的阈值。长时延会让已有回声更干扰通话，但时延本身不会产生回声。抖动缓冲能平滑到达不均匀的问题，代价是增加播放时延。在不支持抢占的链路上，即使语音队列优先，语音包也可能要等正在发送的大包结束。
+Course slides: 124–129. | 对应课件：第 124–129 页。
+Failure and Repair Rates Have Time Units | 失效率和修复率都带有时间单位
+Failure rate λ(t) is the conditional rate of failure near time t given survival up to t, with units such as per hour; it is not a probability. When operating time is exponentially distributed with constant failure rate λ, its mean is 1/λ. For a nonrepairable component this first-failure mean is MTTF. If repair duration is exponential with constant rate μ, MTTR = 1/μ. These reciprocals do not describe arbitrary time-varying rates. | 失效率 λ(t) 是系统运行到时刻 t 尚未失效时，在 t 附近发生失效的条件速率，单位如每小时，不是概率。若运行时间服从失效率恒定为 λ 的指数分布，其平均运行时间为 1/λ；对不可修复元件，首次失效的平均时间记作 MTTF。若修复时长也服从修复率恒定为 μ 的指数分布，则 MTTR = 1/μ。失效率或修复率随时间变化时，不能直接取倒数。
+The stated availability formula uses MTBF to mean mean uptime in an alternating uptime and downtime model with well-defined finite cycle averages. In that model, U = MTTR/(MTBF + MTTR). Neither quantity is the probability that an individual packet reaches its deadline; the unit of observation is service time, not packets. | 这里的可用度公式采用交替运行和故障修复的模型，假设两种时长有稳定、有限的平均值，并用 MTBF 表示平均正常运行时长。同一模型下，不可用度 U = MTTR/(MTBF + MTTR)。可用度与不可用度按服务时间统计，不是单个包按时交付的概率。
+Course slides: 130–132. | 对应课件：第 130–132 页。
+From Separate Service Networks to Convergence | 从专用业务网走向融合
+A traditional fixed telephone network includes local, long-distance, and international segments. Mobile communication includes terrestrial cellular and satellite systems, as well as historical cordless telephone and paging services. It must address mobility, varying propagation, interference, and spectrum efficiency. Broadcast television distributes content widely; interactive services on a cable network require a return path in addition to the broadcast path. The Internet interconnects networks using TCP/IP and packet forwarding; the OSI model is a reference framework, not the Internet protocol suite. | 传统固定电话网包括本地、长途和国际网络。移动通信包括陆地蜂窝、卫星移动通信，以及早期的无绳电话和无线寻呼；其设计须处理移动性、变化的传播条件、干扰与频谱效率。广播电视网面向大范围内容分发；有线电视网要提供交互业务，还需具备回传通道。互联网通过 TCP/IP 和分组转发实现网络互联；OSI 是参考模型，并非互联网协议族。
+Mobile Internet comprises terminals, software platforms, and applications such as video, location services, commerce, and payments. The slides also discuss ad hoc, wireless sensor, wireless mesh, and hybrid networks: ad hoc nodes can organize without fixed infrastructure; sensors can report via one hop or several; mesh nodes relay traffic; a hybrid can combine direct access and relaying. ICN (Information-Centric Networking) explores networking around named information; NDN (Named Data Networking) is one architecture in this family. | 移动互联网可从终端、软件平台和应用三个层面理解，应用如移动视频、定位、电子商务与支付。课件也讨论了 Ad hoc 网、无线传感网（WSN）、无线网状网（WMN）和混合无线网：Ad hoc 节点可在没有固定基础设施时自组织；传感节点可单跳或多跳上报；网状节点可中继流量；混合网可结合直连接入与中继。信息中心网络（ICN）以命名信息为中心，命名数据网络（NDN）是其中一种架构。
+IoT connects people, sensors, controllers, and machines for data collection, coordination, and control. The slides’ last-100-meters example illustrates dense local device access, not a distance limit. Vehicle networking spans in-vehicle networks as well as links from vehicles to other vehicles, roadside infrastructure, and network services. C-V2X is an example of vehicular connectivity technology, not a synonym for all vehicle networking. | 物联网连接人、传感器、控制器和机器，以实现数据采集、协同与控制。课件的「最后 100 米」用来说明近端设备密集接入，不是距离限制。车联网涉及车内网络，也涉及车与车、路侧设施和网络服务的连接。C-V2X 是支持车联网的一类通信技术，不等于整个车联网。
+NGN and Ubiquitous Networks | 下一代网络与泛在网络
+The NGN model describes packet-based delivery, service and transport separation, QoS-capable broadband transport, choice of providers, and generalized mobility. The softswitch example separates the application, call controller, and media gateways. Open interfaces and interworking gateways enable diverse terminals and access technologies and connect legacy PSTN and public land mobile networks (PLMN) where needed. | NGN 模型强调基于分组的传送、业务与传送技术分离、支持 QoS 的宽带传送、业务提供商选择与通用移动性。软交换实例将应用、呼叫控制器与媒体网关分开；通过开放接口和互通网关支持多类终端及接入方式，并按需与传统公共交换电话网（PSTN）、公共陆地移动网（PLMN）互通。
+Ubiquitous networking is a design vision: heterogeneous access and bearer integration, spectrum sharing, context awareness, integrated data and service management, and large-scale information processing. Its six development themes in the slides are interworking and convergence, intelligent management, security, service diversification, personalization, and higher transmission rates. Fiber access and optical switching raise wired capacity; wider usable spectrum and multi-antenna techniques can raise wireless capacity. These are technical directions, not guarantees of rate, reach, or security. | 泛在网络是一种设计愿景，涉及异构接入与承载融合、频谱共享、环境感知、综合数据与服务管理，以及大规模信息处理。课件归纳了六个发展方向：互通融合、智能管理、安全、业务多样化、服务个人化和高速传输。光纤接入、光交换可提升有线容量；更宽的可用频谱和多天线技术可提升无线容量。这些是技术方向，不是对速率、覆盖或安全的无条件保证。
+Course slides: 133–150. | 对应课件：第 133–150 页。
+Chapter Assignment from the Slides | 课件中的本章作业
+The slides suggest a short paper of around 3,000 Chinese characters on a communications-network topic, such as 5G, IoT, AI in communication networks, or an introduction to 6G. The assignment calls for A4 format, a Chinese abstract, an English abstract, the main text, a conclusion, and references. Cite sources and write independently. | 课件建议自拟通信网相关题目，写约 3000 字短论文，例如 5G 网络现状、物联网发展、人工智能在通信网中的应用或 6G 初探。格式为 A4，含中文摘要、英文摘要、正文、结论及参考文献。引用应标明出处，独立撰写。
+For journal articles, record authors, title, journal, volume and issue, year, and pages. For books, give authors, title, publisher, and year. For theses, give author, title, institution, and year. For conference papers, give authors, title, conference, year, and location as shown in the slides. | 期刊论文列作者、题名、期刊名、卷（期）、年份和页码；图书列作者、书名、出版社和出版年份；学位论文列作者、题名、授予单位和年份；会议论文按课件示例列作者、题名、会议名、年份和地点。
+Course slides: 150–151. | 对应课件：第 150–151 页。

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通信与网络 · 李启豪</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="info-body">
+    <div class="sidebar">
+        <h1 class="site-heading"><span>李启豪</span><a class="language-switch" href="../communication-and-networking.html" lang="en" hreflang="en">English</a></h1>
+        <nav>
+            <a href="index.html"><i class="fas fa-user"></i> 个人简介</a>
+            <a href="news.html"><i class="fas fa-newspaper"></i> 学术动态</a>
+            <a href="research.html"><i class="fas fa-microscope"></i> 研究方向</a>
+            <a href="publications.html"><i class="fas fa-book"></i> 学术成果</a>
+            <a href="projects.html"><i class="fas fa-project-diagram"></i> 科研项目</a>
+            <a href="team.html"><i class="fas fa-users" aria-hidden="true"></i> 团队</a>
+            <a href="teaching.html" class="active"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> 教学</a>
+            <a href="index.html#contact"><i class="fas fa-envelope"></i> 联系方式</a>
+        </nav>
+    </div>
+    <main class="main-content">
+        <article class="card info-page teaching-page">
+            <a href="teaching.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> 返回课程总览</a>
+            <h1>通信与网络</h1>
+            <p class="info-meta">本科生课程 · 吉林大学通信工程学院</p>
+            <p>通信网如何组建？怎样规划路由与容量，又如何评价网络性能？课程从通信网的结构与质量要求入手，用图论分析拓扑和路由，用排队论分析时延与阻塞，再以核心网和宽带接入为例理解这些概念如何落到实际系统中。</p>
+            <dl class="course-facts">
+                <div><dt>课程性质</dt><dd>专业教育类必修课</dd></div>
+                <div><dt>学分</dt><dd>3</dd></div>
+                <div><dt>学时</dt><dd>56 学时（含 8 学时实验）</dd></div>
+            </dl>
+            <section>
+                <h2>章节与核心知识点</h2>
+                <ol class="course-outline">
+                    <li>
+                        <details open>
+                            <summary><span>01</span><strong>通信网概述</strong></summary>
+                            <div class="chapter-browser" id="chapter-one">
+                                <nav class="chapter-map" id="ch1-map" aria-label="第 1 章学习路线">
+                                    <div class="chapter-map-heading">
+                                        <div><h3>第 1 章知识图谱</h3><p>16 个知识点</p></div>
+                                        <a href="#ch1-review" class="chapter-map-review">例题与自测</a>
+                                    </div>
+                                    <ol class="chapter-stages">
+                                        <li class="chapter-stage">
+                                            <div class="chapter-stage-heading">
+                                                <div class="chapter-stage-label"><span>1</span><h4>概念与架构</h4></div>
+                                                <p>通信网是什么？设备、链路和协议怎样协同？</p>
+                                            </div>
+                                            <ol class="chapter-stage-topics" start="1">
+                                                <li><a href="#ch1-system"><span class="chapter-node-number" aria-hidden="true">01</span><span class="chapter-node-title">通信网的概念</span></a></li>
+                                                <li><a href="#ch1-components"><span class="chapter-node-number" aria-hidden="true">02</span><span class="chapter-node-title">通信的构成要素</span></a></li>
+                                                <li><a href="#ch1-architecture"><span class="chapter-node-number" aria-hidden="true">03</span><span class="chapter-node-title">通信网的总体结构</span></a></li>
+                                                <li><a href="#ch1-vertical"><span class="chapter-node-number" aria-hidden="true">04</span><span class="chapter-node-title">通信网络结构的垂直描述</span></a></li>
+                                                <li><a href="#ch1-horizontal"><span class="chapter-node-number" aria-hidden="true">05</span><span class="chapter-node-title">通信网络结构的水平描述</span></a></li>
+                                            </ol>
+                                        </li>
+                                        <li class="chapter-stage">
+                                            <div class="chapter-stage-heading">
+                                                <div class="chapter-stage-label"><span>2</span><h4>组网结构</h4></div>
+                                                <p>明确各部分功能之后，再决定节点怎样连接。</p>
+                                            </div>
+                                            <ol class="chapter-stage-topics" start="6">
+                                                <li><a href="#ch1-topology"><span class="chapter-node-number" aria-hidden="true">06</span><span class="chapter-node-title">基本组网结构：网状网</span></a></li>
+                                                <li><a href="#ch1-star"><span class="chapter-node-number" aria-hidden="true">07</span><span class="chapter-node-title">基本组网结构：星状网</span></a></li>
+                                                <li><a href="#ch1-ring"><span class="chapter-node-number" aria-hidden="true">08</span><span class="chapter-node-title">基本组网结构：环形网</span></a></li>
+                                                <li><a href="#ch1-bus"><span class="chapter-node-number" aria-hidden="true">09</span><span class="chapter-node-title">基本组网结构：总线型网</span></a></li>
+                                                <li><a href="#ch1-composite"><span class="chapter-node-number" aria-hidden="true">10</span><span class="chapter-node-title">非基本组网结构</span></a></li>
+                                            </ol>
+                                        </li>
+                                        <li class="chapter-stage">
+                                            <div class="chapter-stage-heading">
+                                                <div class="chapter-stage-label"><span>3</span><h4>质量要求</h4></div>
+                                                <p>组网方案能不能用，要用指标检验。</p>
+                                            </div>
+                                            <ol class="chapter-stage-topics" start="11">
+                                                <li><a href="#ch1-quality"><span class="chapter-node-number" aria-hidden="true">11</span><span class="chapter-node-title">一般通信网的质量要求</span></a></li>
+                                                <li><a href="#ch1-fixed"><span class="chapter-node-number" aria-hidden="true">12</span><span class="chapter-node-title">固定电话网的质量要求</span></a></li>
+                                                <li><a href="#ch1-mobile"><span class="chapter-node-number" aria-hidden="true">13</span><span class="chapter-node-title">移动通信网的质量要求</span></a></li>
+                                                <li><a href="#ch1-data"><span class="chapter-node-number" aria-hidden="true">14</span><span class="chapter-node-title">计算机网的质量要求</span></a></li>
+                                                <li><a href="#ch1-availability"><span class="chapter-node-number" aria-hidden="true">15</span><span class="chapter-node-title">其他质量要求</span></a></li>
+                                            </ol>
+                                        </li>
+                                        <li class="chapter-stage">
+                                            <div class="chapter-stage-heading">
+                                                <div class="chapter-stage-label"><span>4</span><h4>网络演进</h4></div>
+                                                <p>业务变化如何推动架构演进？</p>
+                                            </div>
+                                            <ol class="chapter-stage-topics" start="16">
+                                                <li><a href="#ch1-evolution"><span class="chapter-node-number" aria-hidden="true">16</span><span class="chapter-node-title">网络的发展趋势</span></a></li>
+                                            </ol>
+                                        </li>
+                                    </ol>
+                                </nav>
+                                <details class="chapter-drawer" id="ch1-system" name="chapter-one-topic" open>
+                                    <summary><span>01</span><strong>通信网的概念</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>点到点通信系统解决两个端点如何传递信息；通信网解决的是多用户、多设备之间如何互通。网络用传输链路连接节点，通过交换设备和约定的信令、协议调度通信，让不同业务共享线路，而不必在每对用户之间各铺一条专线。</p>
+                                        <p>网内传送的不只有语音、图像和数据等用户信息。信令与路由消息属于控制信息，告警和计数器属于管理信息。区分这三类信息，有助于理解一条通信链路为什么需要传输、控制和管理共同配合。</p>
+                                        <h4>链路共享与分组转发</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/network.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>多个终端共享两个转发节点之间的链路。</figcaption>
+                                        </figure>
+                                        <p>例如，两栋楼只铺设一条上联链路，也可以同时承载多路通话与下载。电路交换在连接期间为该连接配置资源；分组交换则把不同业务的分组交织发送。共享节省线路，但如果多路流量同时超过出口能力，就可能发生排队或丢包。</p>
+                                        <p>路由器不需要与接收终端直连，它根据分组的目的地址和转发表选出出接口或下一跳。读一张网络图时，先找哪些节点做转发决策，再找哪些链路只负责传输信号。这一区别也引出下一点：通信系统分别由哪些部分完成这些工作。</p>
+                                        <h4>网络、互联网与万维网</h4>
+                                        <p>通信网可以承载电话、广播电视或数据。互联网用 TCP/IP 协议族互联各自运营的网络；万维网（Web）是在互联网之上运行的一套应用系统，HTTP 是 Web 应用层协议，不是互联网的别称。校园网即使断开互联网出口，仍可承载校内打印等本地业务。</p>
+                                        <p>可将通信网抽象为随时间变化的图 G(t) = (V(t), E(t))：顶点代表用户终端、设备或通信端点，边代表时刻 t 的可用链路。图描述的是潜在连通性；具体通信还取决于协议、转发规则和资源分配。普通尽力而为 IP 服务本身不保证交付期限或最低速率。</p>
+                                        <p>课件中的历史路由器和互联网互联图说明两类不同的演进：设备可从通用处理器软件转发发展到专用硬件转发，以提高处理速率；网络也可通过互联更多运营商和接入网络来扩大覆盖。传输速率和覆盖范围是不同的工程维度；共享链路和交换使得用户间不必两两铺设专线。</p>
+                                        <p class="chapter-source">对应课件：第 6–28 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4">RFC 1812</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-components" name="chapter-one-topic">
+                                    <summary><span>02</span><strong>通信的构成要素</strong></summary>
+                                    <div class="chapter-reading">
+                                        <ol class="signal-path" aria-label="信号传输过程">
+                                            <li>信源</li><li>发送变换器</li><li>信道</li><li>接收反变换器</li><li>信宿</li>
+                                        </ol>
+                                        <p>一条通信链路中，信源产生信息，发送变换器把信息转换为适合信道传输的信号。噪声、干扰可能使信号在传输中失真，接收反变换器从接收到的信号中恢复信息，再交给信宿。</p>
+                                        <p>扩展到实际网络，终端负责接入，交换机与路由器负责汇集和转发，传输系统负责搬运信号。时分、频分和波分复用分别通过时隙、频段和光波长共享物理链路；协议和信令规定设备的协作方式。下一步是把这些设备和功能放回网络的总体结构中。</p>
+                                        <h4>复用不等于交换</h4>
+                                        <p>以语音为例，麦克风把声波转换为电信号，编码与调制将其处理成适合链路发送的信号；接收端进行相应的解调与解码，再由扬声器还原声音。噪声影响的是信号传输过程，并不是网络路径上的另一个节点。</p>
+                                        <p>例如，四路各 2 Mbit/s 的数字信号采用时分复用，链路至少要承载 8 Mbit/s 的有效载荷，实际线路速率还要计入成帧开销。复用回答的是多路信号如何共享一段链路，交换回答的是业务到达节点后走哪个出口。</p>
+                                        <h4>六个基本要素与三类网络设备</h4>
+                                        <p>图中的五个环节加上等效噪声源，就是课件中的六个基本要素。噪声源作为输入作用于信道，不是信宿之后的第六个串联环节。狭义信道指传输媒质；广义信道可包含部分收发设备，具体取决于模型选取的输入、输出边界。有线和无线按媒质区分，模拟和数字按信号或信息表示方式区分。图只画了一个方向；双向通信可以通过时分或频分共享媒质。</p>
+                                        <p>终端设备处理用户输入输出、信号转换和接入协议；交换与路由设备负责选择出路，配套软件可处理信令、控制和计费。传输系统涉及光纤、铜缆和无线设备，课件举例包括波分复用（WDM）、SDH/MSTP、PTN、OTN 和 PON；MDF、DDF、ODF 分别是总配线架、数字配线架和光纤配线架，用于线路端接或跳接，不是交换协议。以太网集线器和网桥是其他类型的互联设备。</p>
+                                        <p>信源与信宿既可以是人，也可以是设备。例如仪表上报到服务器是机到机通信，设备向人显示告警是机到人通信。接入链路和中继链路都连接节点，但用途不同：接入面向终端，中继在网络节点之间汇聚传送流量。</p>
+                                        <p class="chapter-source">对应课件：第 29–54 页。</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-architecture" name="chapter-one-topic">
+                                    <summary><span>03</span><strong>通信网的总体结构</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>以校园用户访问外部业务为例：终端先经用户驻地网接入运营商网络，数据再由城域或骨干传送网跨区域传输。运营商可用 IP 承载网为特定业务提供承载。核心网处理连接控制、用户管理与业务承载，业务网提供用户实际使用的应用和服务。</p>
+                                        <p>支撑系统和网络安全功能贯穿各部分，并不是用户数据路径上额外的一跳。因此，同一张网络图既可按各部分的职责来读，也可以沿一次实际连接的路径来读。</p>
+                                        <h4>沿一次校园网连接读结构</h4>
+                                        <p>以笔记本进入在线课堂为例：笔记本与本地 Wi-Fi 属于校园网络，上联把校园网接到运营商网络，流量再经汇聚与传送到其他网络或数据中心。会议应用位于服务端。各段边界并不固定，要看实际由谁建设和运营。</p>
+                                        <p>链路故障与业务故障不一定发生在同一位置。如果 Wi-Fi 正常、其他站点可访问，只有课堂无法加入，问题可能在应用或通往该应用的特定路径。网管系统可从各段收集告警，但不需要让所有用户分组都经过网管服务器。</p>
+                                        <h4>传送、承载、核心与运营支撑</h4>
+                                        <p>接入可采用有线或无线方式，例如 PON 或 WLAN。课件传送网架构区分城域、省内和省际传送设施；IP 承载网也可分城域与骨干。运营商 VPN 术语中，CE 是 Customer Edge（客户侧边缘设备），PE 是 Provider Edge（运营商侧边缘设备）。同步网可分发频率，并按需要提供相位或时间同步；这是支撑功能，不是业务数据经过的一跳。</p>
+                                        <p>课件用电路交换域（CS）、分组交换域（PS）与 IMS 业务控制说明典型电信架构的演进。GPRS 中，SGSN 为移动用户提供服务，GGSN 为外部分组网提供网关；LTE SAE/EPC 中，MME 负责移动性和会话控制信令，S-GW 与 P-GW 处理用户数据和网关功能。这些是理解控制与转发分工的历史实例，并非每代核心网都包含相同设备。OSS、BSS、MSS 分别支撑网络运营、计费等业务和企业管理，安全贯穿各部分。</p>
+                                        <h4>软交换：分离呼叫控制和媒体传输</h4>
+                                        <p>应用服务器提供业务逻辑，软交换设备负责呼叫控制，核心分组网负责承载流量。信令网关实现不同信令系统互通；接入媒体网关适配接入侧媒体，中继媒体网关连接中继并按需转换媒体；综合接入设备可汇聚语音、数据和视频。功能分离后，就能看清分组网如何与传统电话网互通。</p>
+                                        <p class="chapter-source">对应课件：第 44–51、55–63 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.rfc-editor.org/rfc/rfc4364.html#section-1.2">RFC 4364</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-vertical" name="chapter-one-topic">
+                                    <summary><span>04</span><strong>通信网络结构的垂直描述</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>垂直描述按功能分层：传送网回答「用什么设施搬运信号」，核心网回答「如何控制连接并承载业务」，业务网回答「向用户提供什么服务」。支撑系统为各层提供监测、运行和管理能力。</p>
+                                        <p>一次电话会话既需要语音业务，也需要建立连接和承载语音的能力，还离不开实际传输设施。这里的分层描述的是运营网络的功能关系，不等同于 OSI 七层协议模型。要找出这些功能在一次连接中出现的位置，可以改用水平视角。</p>
+                                        <h4>分清业务、控制与传送</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/layers.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>业务依赖核心网和传送网，支撑系统贯穿三个功能层。</figcaption>
+                                        </figure>
+                                        <p>以语音业务为例，用户看到的是拨号和振铃，建立与释放连接需要控制功能，而实际的话音仍要通过传输设施。一通电话可能信令接续成功，但媒体路径质量不佳。因此，接续成功和话音清晰是两个不同的观察结果。</p>
+                                        <p>同一根光纤可同时支撑多种业务；反过来，传送网切换到备用路由后，原业务也可能继续运行。垂直视角解释的是这些依赖关系，不表示用户会按从上到下的顺序经过每台设备。</p>
+                                        <h4>传送网不等于传输层</h4>
+                                        <p>课件把物理传送设施与其上的 IP 承载区别开来，多种业务可共享这些基础设施。底层光缆一旦中断，原本独立的多个业务也可能同时受影响；反过来，一个业务控制器故障不等于共享承载中断。OSI 模型中的传输层指协议端点之间的通信功能，例如 TCP 提供的传输服务。</p>
+                                        <p class="chapter-source">对应课件：第 64–66、69–70 页。</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-horizontal" name="chapter-one-topic">
+                                    <summary><span>05</span><strong>通信网络结构的水平描述</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>从用户终端沿路径向外看，可依次分为用户驻地网（CPN）、接入网和核心网。用户网络接口（UNI）位于接入网的用户侧，业务节点接口（SNI）位于其业务节点侧，两者之间的接入网通常称为「最后一公里」。</p>
+                                        <p>例如校园网可按覆盖范围称为局域网，城域网和广域网则覆盖更大的地域；也可按介质区分有线与无线。分类和分段说明网络覆盖哪里、承担什么角色，但还没有回答节点彼此怎样连线，这就需要看拓扑。</p>
+                                        <h4>识别接入网两侧的接口</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/access.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>接入网位于用户侧 UNI 与业务节点侧 SNI 之间。</figcaption>
+                                        </figure>
+                                        <p>以固定光接入为例，用户侧的光网络终端经光分配网连接到运营商侧的光线路终端。无源光分路器可让多个用户共享部分光纤设施。这个例子能帮助辨认用户侧设备怎样接入运营商侧设施，但具体接口位置仍要以实际部署为准。</p>
+                                        <p>接入网内部并不只有一种连接结构。「接入」说明这段网在端到端连接中的角色，「树形」等拓扑名称说明内部线路怎么接，二者不能互相替代。</p>
+                                        <h4>同一张网的不同分类口径</h4>
+                                        <p>按业务可分电话网、数据网、广播电视网等；按传输媒质可分有线网和无线网；按信号形式可分模拟网和数字网；按覆盖范围可分局域网（LAN）、城域网（MAN）、广域网（WAN）。还可按服务对象分公用网和专用网，按移动性分固定网和移动网，按功能分接入网、核心网、传送网和支撑网。各分类口径可同时使用，例如校园 WLAN 既是专用局域网，也是无线接入网。</p>
+                                        <p>用户驻地网可以小到住宅内的电话与布线，也可以大到企业或校园。传统电话网还常按业务范围分为本地、长途和国际网络。本章的核心网英文用 Core Network。</p>
+                                        <p class="chapter-source">对应课件：第 67–73 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network">ITU-T L.250</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-topology" name="chapter-one-topic">
+                                    <summary><span>06</span><strong>基本组网结构：网状网</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>全互连网状网为每对节点设置一条双向直达链路。N 个节点共有 N(N − 1)/2 个不同的节点对，六个节点需 15 条链路。若至少有三个节点且能够转发，单条链路中断通常可以经其他节点绕行。</p>
+                                        <p>它的优势是直达和绕行路径多，代价是线路、端口及维护工作量随规模迅速上升。若大部分业务本来就经过同一个中心，星形连接可明显减少线路。</p>
+                                        <h4>算线路数，也要检查故障域</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/mesh.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>全互连网状网：任意两个节点间都有直达链路。</figcaption>
+                                        </figure>
+                                        <p>每个节点有 N − 1 个邻居，但把所有节点的邻居数相加会把每条线路算两次，因此要再除以 2。10 个节点需要 45 条链路，接入第 11 个节点还要新增 10 条；规模越大，新增一个节点越贵。</p>
+                                        <p>只有备选路径真的能承载业务，冗余才有用。两条逻辑链路如果共用同一管道，施工损坏可能让它们同时中断。因此，全互连通常适合少量关键节点，或者只应用于较大复合网中的一部分。</p>
+                                        <h4>计算链路数前，明确计数口径</h4>
+                                        <p>公式对每对不同节点只计一条无向链路，不等于端口数、线缆长度或传输容量。若每条链路独占两个端口，N 个节点共需要 N(N − 1) 个链路端口。删掉部分直连后仍可能连通并具有冗余，但这就属于部分网状网，不是全互连网。</p>
+                                        <p class="chapter-source">对应课件：第 74–81 页。</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-star" name="chapter-one-topic">
+                                    <summary><span>07</span><strong>基本组网结构：星状网</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>星状网让每个外围节点只连中心节点。N 个节点含中心在内，需要 N − 1 条链路。若六栋楼中选一栋做中心，只需 5 条楼间链路，而全互连需要 15 条。</p>
+                                        <p>一条外围链路中断通常只隔离对应节点；中心节点故障却会令各外围节点之间无法通信，业务集中也可能形成容量瓶颈。如果不希望所有通信都依赖一个中心，可以考虑环形结构。</p>
+                                        <h4>区分外围故障和中心故障</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/star.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>星状网：外围节点通过同一个中心节点互连。</figcaption>
+                                        </figure>
+                                        <p>一栋楼有五条接入支路时，某条支路断开通常只影响这一支路的用户；如果中心交换机断电，依赖它的所有支路都受影响。布线虽简单，中心设备、电源和上联都要按汇聚后的流量与可靠性要求设计。</p>
+                                        <p>双中心或备用上联可降低单点风险，但需要额外线路和切换协调。加入这些连接后，方案就不再是纯粹的单中心星状网。</p>
+                                        <h4>有源中心与无源分支</h4>
+                                        <p>交换式以太网的星形中心是有源交换机；基础设施模式的 Wi-Fi 终端通常通过接入点接入。光接入网也可以从 OLT 经无源分光器分支连接多个 ONU。这种点到多点布线可呈星形或树形，但分光器只是分配光功率，不像交换机那样转发分组。</p>
+                                        <p class="chapter-source">对应课件：第 82–85 页。</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-ring" name="chapter-one-topic">
+                                    <summary><span>08</span><strong>基本组网结构：环形网</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>环形网把每个节点与两个相邻节点连接起来，首尾闭合。若去掉闭合链路就成为线形网。具备双向保护机制的环可绕过单处链路中断，线形网的一处中间断点则可能把网络分成两段。</p>
+                                        <p>环所需线路远少于全互连，但部分业务需要经过更多中间节点。能否在故障后恢复，还取决于实际的转发与保护机制，而不只取决于图上的形状。</p>
+                                        <h4>闭环还需要保护机制</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/ring.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>保护环：单处中断后仍可从另一侧找到备选路径。</figcaption>
+                                        </figure>
+                                        <p>理想的五节点环有五条链路。断开其中一条后，物理上还剩一条连通的链，但这不等于业务一定恢复：转发必须切到剩余通路。绕行路径也可能更长，瓶颈位置可能随之变化。</p>
+                                        <p>以以太环网保护为例，正常运行时会阻断环上的一条通路来避免转发环路，故障后再重配置通路。因此，看到图上是环，并不能直接判断业务能否以及如何恢复。</p>
+                                        <h4>比较链形、环形与环保护</h4>
+                                        <p>N ≥ 3 个节点的简单闭合环需要 N 条链路，比相同节点数的链形多一条。SDH 传送网和以太网都采用过环形结构；能否恢复取决于保护方式、备用路径容量以及同时发生的故障数，不能仅凭拓扑推断恢复时间。</p>
+                                        <p class="chapter-source">对应课件：第 86–90 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.itu.int/rec/T-REC-G.8032-202003-I/en">ITU-T G.8032</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-bus" name="chapter-one-topic">
+                                    <summary><span>09</span><strong>基本组网结构：总线型网</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>总线型网把多个节点都接到同一传输介质上，新增节点不需要给已有节点逐一布线。由于介质是共享的，节点必须按接入规则协调谁能在什么时候发送。</p>
+                                        <p>多个节点同时争用介质时，等待或碰撞可能增加时延、降低有效吞吐量，具体表现取决于协议。共享介质故障也可能同时影响多个节点。因此不能只比较连线成本，还要看拓扑与接入协议结合后的表现。</p>
+                                        <h4>理解共用传输介质</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/bus.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>总线型网：多个站点接入同一条带两端终端的共享介质。</figcaption>
+                                        </figure>
+                                        <p>在早期同轴以太总线上，一台站点发送的信号会沿共享电缆传播，其他站点也可检测到帧，但普通单播帧通常只由目标站点接收。经典同轴总线会在两端加匹配终端，以减小信号反射。</p>
+                                        <p>采用共享半双工介质时，CSMA/CD 可检测碰撞，相关站点退避后再重试。这与现代交换式全双工链路不同，后者不以同样方式共享碰撞域。不能用早期总线以太网的工作方式概括所有以太网。</p>
+                                        <h4>检查共享故障域的范围</h4>
+                                        <p>许多相邻站点可以共用一条主干时，总线布线较省，但可用距离和接入站点数由具体物理系统决定。某个站点的支接故障未必影响其他站点；主干断裂或终接异常则可能影响多站。图上路径短也不代表站点无需竞争信道或线缆的使用权。</p>
+                                        <p class="chapter-source">对应课件：第 91–94 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.ieee802.org/3/maint/email/msg00511.html">IEEE 802.3 Working Group</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-composite" name="chapter-one-topic">
+                                    <summary><span>10</span><strong>非基本组网结构</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>树形网把星形结构扩展为多级连接，便于分层接入，但靠近根节点的故障可能影响整条支路。复合网可在边缘使用星形汇接，在汇聚中心之间使用部分网状互连。格形网则保留部分绕行通道，同时避免每对节点都铺设直达链路。</p>
+                                        <p>蜂窝网将服务区域划成小区，在干扰允许时复用无线资源，以改善覆盖与容量。可见不同组网结构解决的问题并不相同：有的减少布线和汇接成本，有的提供故障绕行，有的兼顾无线覆盖与容量。确定方案前，必须先明确业务的质量要求。</p>
+                                        <h4>接入与骨干可以选择不同拓扑</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/hybrid.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>复合拓扑示例：星状接入支路连接可绕行的骨干网。</figcaption>
+                                        </figure>
+                                        <p>校园可以在楼内用星状或树形布线，再把各楼汇聚节点接成环或部分网状结构。这样既便于管理楼内接入，又为楼间业务提供备用通路。区域光纤接入也可以在用户侧采用点到多点结构，而在其他段采用环形结构。</p>
+                                        <p>确定布局前要标出故障影响范围、各段预期流量和覆盖需求。如果各楼上联最终仍共用一个设备或同一管道，图纸看起来有冗余，实际业务却依然可能存在单点故障。</p>
+                                        <h4>树形、格形与蜂窝结构解决不同问题</h4>
+                                        <p>树形结构按父节点分级汇聚，便于扩展，但分支共享上层链路容量和故障风险。课件里的格形结构通过保留部分备选路径来避免全互连布线。蜂窝网的频率复用可以提高区域容量，但邻近发射也可能产生干扰；图上的规则六边形是规划模型，不是实测覆盖边界。</p>
+                                        <p>课件以 Zigbee 举例说明树形与复合组网，也用时钟分配说明树形结构的另一种用途。多级转接可能增加时延，但能否承载实时业务应看完整的时延、丢包和容量预算，不能只凭层数判断。</p>
+                                        <p class="chapter-source">对应课件：第 95–104 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.itu.int/epublications/publication/itu-t-l-250-2024-01-topologies-for-optical-access-network">ITU-T L.250</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-quality" name="chapter-one-topic">
+                                    <summary><span>11</span><strong>一般通信网的质量要求</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>一般通信网要让用户能够及时连到目标用户或业务，具备足够的传输速率和相对一致的传输质量，并在合理成本下保持可靠。容量足够也不代表覆盖足够：隧道、建筑物内部或交通沿线仍可能无法稳定接入。</p>
+                                        <p>前面讨论的结构和资源选择会直接影响这些结果：容量不足会增加阻塞或排队，拓扑不合理则可能增加转接次数或缺少绕行路线。宏蜂窝、小区补盲和分布式天线系统适用于不同覆盖环境。具体到电话、移动和数据业务，评价指标又有所不同。</p>
+                                        <h4>从业务需求反推指标</h4>
+                                        <p>语音直播课堂和后台下载可以共用同一条链路，却容忍不同的问题。课堂怕迟到、到达不均匀，下载允许等待与重传，但更关心持续吞吐量。单个测速数值不足以代表两种业务的体验。</p>
+                                        <p>选指标时要写清测量点和条件：哪两端、什么时段、多大负荷、用户静止还是移动。例如，室外测速稳定不能证明室内路线连续覆盖。覆盖、容量和实际交付质量要分开检查。</p>
+                                        <h4>把四类质量要求变成设计检查项</h4>
+                                        <p>依次检查连接的任意性与快速性、速率与质量一致性、可靠性与经济合理性，以及业务区域内的连续覆盖。质量一致性是设计目标，不等于距离和传播条件对质量没有影响。经济性应考虑设备、建设、运营和维护的总成本；提高可靠性的冗余也有代价。</p>
+                                        <p>宏蜂窝覆盖范围广，但可能难以覆盖建筑深处；微蜂窝覆盖范围较小，可补盲并分担局部话务。分布式天线系统将信号源的无线信号分配到多个覆盖点，适用于复杂建筑、地铁和隧道。公路、铁路等狭长场景应沿线路检查覆盖和业务连续性，不能只看若干孤立测点。</p>
+                                        <p class="chapter-source">对应课件：第 106–112 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.itu.int/rec/T-REC-G.1000-200111-I">ITU-T G.1000</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-fixed" name="chapter-one-topic">
+                                    <summary><span>12</span><strong>固定电话网的质量要求</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>评价固定电话网要把「能不能接通」和「接通后听得怎么样」分开。前者看呼损和接续时延；后者看话音响度、清晰度与逼真度。</p>
+                                        <p>高峰时总打不通，与电话能迅速接通但声音含混，是两类不同问题。前者应先检查接续，后者应检查话音传输质量，不能用同一个指标解释。</p>
+                                        <h4>怎样看电话接续记录</h4>
+                                        <p>假设测试时有 100 次呼叫试图占用某中继线群，其中 5 次因无可用电路而无法接续，则该次测试的阻塞比例为 5%。如果电话已经振铃，只是对方没接听，就不能归入同一种网络阻塞。</p>
+                                        <p>接通后，网管统计和主观听感实验回答的问题不同：接续时间和结果描述建立连接的过程，听感实验评价话音质量。统计失败时应记录失败原因，不把用户占线、线路资源不足和话音不清混成一个指标。</p>
+                                        <h4>接续质量与话音传输质量</h4>
+                                        <p>接续质量应分别记录呼叫损失、设备或业务故障，以及接续时延。响度指收到的声音有多响；清晰度指话音有多容易听懂；逼真度指音色及原话音特征保留得怎样。声音响不代表能听懂，因此不能用响度代替听音质量评定。</p>
+                                        <p class="chapter-source">对应课件：第 113–115 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.itu.int/rec/T-REC-E.425">ITU-T E.425</a> · <a href="https://www.itu.int/rec/T-REC-P.800">ITU-T P.800</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-mobile" name="chapter-one-topic">
+                                    <summary><span>13</span><strong>移动通信网的质量要求</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>无线接通率关注能否建立连接，掉话率关注已建立的连接会不会意外中断，切换成功率关注移动到相邻小区时能否继续业务。接通率高不能排除移动途中掉话。平均主观评分（MOS）衡量语音听感，不等同于接通成功率。</p>
+                                        <p>无线利用率比较实际话务量与可用话务容量。信号衰落、干扰及邻小区负荷都可能影响移动中的业务质量。传输层面的误码元率与误比特率，其分母分别是传输码元总数和比特总数，两者都不能当作掉话率。</p>
+                                        <h4>接入、保持与移动性要分开看</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/handover.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>切换示意：移动终端在两个小区之间转移业务。</figcaption>
+                                        </figure>
+                                        <p>从一个小区移动到另一个小区时，至少经历三个事件：在第一个小区建立业务、在本小区内保持业务，以及把已有业务切换到目标小区。移动性流程负责准备和执行切换；初次接入成功，仍可能因切换失败而中断。</p>
+                                        <p>例如，100 次接入有 98 次成功，接入成功率是 98%；另有 20 次切换尝试，其中 2 次失败，切换成功率就是 90%，并不是 98%。比较指标时要写清分母，也要检查单个小区，不能只看全网平均。</p>
+                                        <h4>按制式解读无线网指标</h4>
+                                        <p>GSM 接入统计涉及独立专用控制信道（SDCCH）和业务信道（TCH）的分配；WCDMA 涉及 RRC 连接及 RAB 建立；LTE 涉及 RRC 连接及 E-RAB 建立。计算时应取对应阶段的尝试数与成功数。地形遮挡造成的快速衰落、同频或邻频干扰及切换失败，都可能在接通后引发异常释放，应归入保持性分析而非初始接入失败。排查切换还需检查设备、邻区配置、负荷和无线环境。课件的最坏小区示例使用每信道话务量（0.12 Erl）、掉话率（3%）和 TCH 阻塞率（5%）筛选；这些是示例，不是统一门槛。</p>
+                                        <p>经典听音质量测试中，MOS 是对 1（劣）至 5（优）五级评分取平均。引用结果时应注明测试方法，不宜把课件示例中的满意度区间当作通用标准。码元错误率（SER）用错误码元数除以测试码元数；比特错误率（BER）用错误比特数除以测试比特数。一个码元可能携带多个比特，两者不能混用，也没有适用所有网络的统一阈值。</p>
+                                        <h4>进阶：端到端可靠性预算</h4>
+                                        <p>定义失效事件 E 为规定数据包未在截止时间内交付。如果所建模的子事件 Eᵢ 覆盖 E，则用并集上界得到 P(E) ≤ ΣP(Eᵢ)，不要求事件相互独立。若目标是 99.999% 的按时交付成功率，总失效预算为 10⁻⁵；可示例性地按 (3 + 3 + 2 + 2) × 10⁻⁶ 分给物理层、链路层、路由和应用因素。各层须统一剩余失效的口径：首次传输出错但后来按时恢复，不等于端到端失效。</p>
+                                        <p>物理层：在理想单分支准静态瑞利模型中，瞬时信噪比服从指数分布，其均值 γ̄ 用线性值表示。若目标频谱效率为 R（bit/s/Hz），门限 β = 2ᴿ − 1。中断概率为 1 − exp(−β/γ̄)；若要求不超过 ε，则 γ̄ ≥ β/[−ln(1 − ε)]，ε 很小时约为 β/ε。中断概率比较的是瞬时信道能力和目标速率，不等同于有限码长方案实测的包错误率。</p>
+                                        <p>分集：若 M 个瑞利分支独立、平均信噪比相同，且采用理想最大比合并（MRC），令 x = β/γ̄。精确中断概率为 1 − exp(−x) Σₖ₌₀ᴹ⁻¹ xᵏ/k!，高信噪比下的首项近似为 xᴹ/M!。当 β = 3、γ̄ = 10 时，M = 6 的近似值是 1.0125 × 10⁻⁶，不能凭该近似证明低于 10⁻⁶。按精确式计算，M = 6 时约为 7.835 × 10⁻⁷，M = 5 时约为 1.579 × 10⁻⁵；因此六分支在这一模型下达标。空域、时域、频域分集是否有效，取决于各分支能否获得足够不同的衰落条件。</p>
+                                        <p>链路层与路由层：若各次尝试独立且包错概率均为 p，首次发送加最多 r 次重传后仍失败的概率为 p^(r+1)。例如 p = 10⁻³、r = 3 时，理想结果为 10⁻¹²。差错相关或采用 HARQ 合并时，要按各轮的条件失效概率计算，且重传须赶得上截止时间。两条路径发送副本时，只有两路都失败才失效；联合概率仅在独立时等于 p₁p₂，一般只知不超过 min(p₁, p₂)。共用供电、光缆或同一干扰源都可能削弱表面上的冗余。</p>
+                                        <p>时延尾部：对非负时延 D 和截止时间 d₀ &gt; 0，Markov 上界为 P(D &gt; d₀) ≤ E[D]/d₀；若指数矩存在，Chernoff 上界为 P(D &gt; d₀) ≤ exp(−θd₀) E[exp(θD)]，其中 θ &gt; 0。也可用网络微积分描述准入速率、突发约束和服务曲线；没有到达和服务假设，就不能推出时延保证。端到端并集上界是把覆盖失效的风险相加，不能直接把各层预算相乘。</p>
+                                        <p class="chapter-source">对应课件：第 116–123 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://portal.3gpp.org/DesktopModules/CRs/CrDetails.aspx?CrId=480109">3GPP TS 38.300 切换资料</a> · <a href="https://www.itu.int/rec/T-REC-P.800">ITU-T P.800</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-data" name="chapter-one-topic">
+                                    <summary><span>14</span><strong>计算机网的质量要求</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>信道容量是在给定信道条件下的信息速率上限，吞吐量反映实测传输速率。端到端时延由发送、传播、处理和排队等部分构成。长度为 L 比特的分组以 R 比特每秒送入链路，发送时延为 L/R 秒；传播时延则取决于距离与信号传播速度。</p>
+                                        <p>抖动是时延波动，不等同于平均时延大。校园在线课堂里，即使测速吞吐量足够，语音也可能因到达不均匀而断续。若一次测试发送 1,000 个分组，在观察窗口收到 990 个，则丢包率为 1%；但它不能说明收到的 990 个分组是否均匀到达。</p>
+                                        <h4>把端到端时延拆开算</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/delay.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>示例中的 10 ms 由发送、传播、处理与排队时延组成。</figcaption>
+                                        </figure>
+                                        <p>例如，一个 1,200 字节的分组在 12 Mbit/s 的链路上发送，发送时延是 0.8 ms。若传播、处理和排队分别耗时 5 ms、0.2 ms 和 4 ms，这四项合计为 10 ms。提高链路速率会缩短发送时延，但不能直接缩短路径或提高信号传播速度。</p>
+                                        <p>对于时延变化，RFC 3393 用选定分组单向时延的差定义一种度量。两个分组即使都到达，若单向时延分别为 10 ms 与 14 ms，差值仍为 4 ms。比较结果时，应保持测量端点、分组选取方法和观测条件一致。</p>
+                                        <h4>带宽、吞吐量与测量口径</h4>
+                                        <p>信道容量是在给定信道模型和输入约束下能够可靠传输的最大信息率。对离散无记忆信道，在允许的输入分布中最大化互信息，单位为比特/次信道使用；换算成 bit/s 还需知道单位时间的信道使用次数。频谱带宽用 Hz 衡量；网络语境中的链路带宽常指标称比特率；实测吞吐量指指定层单位时间交付的比特数；有效吞吐量只计应用净载荷，不计协议开销或重复重传。课件中的宽带速率是历史示例，口径随时间和地区变化。</p>
+                                        <p>在明确测量端点和观测窗口后，以发出但未匹配到接收记录的包数除以发出包数计算丢包率；重复包不能当作新增成功，迟到包是否计丢也应事先说明。对多跳存储转发路径，基本时延预算应累加路径上各项开销。提高链路速率能缩短发送时延，不能缩短信号传播时延。</p>
+                                        <p>应用可容忍的时延取决于业务与测量方法，没有统一适用的阈值。长时延会让已有回声更干扰通话，但时延本身不会产生回声。抖动缓冲能平滑到达不均匀的问题，代价是增加播放时延。在不支持抢占的链路上，即使语音队列优先，语音包也可能要等正在发送的大包结束。</p>
+                                        <p class="chapter-source">对应课件：第 124–129 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.rfc-editor.org/rfc/rfc3393">RFC 3393</a> · <a href="https://www.itu.int/rec/T-REC-Y.1540">ITU-T Y.1540</a> · <a href="https://www.rfc-editor.org/info/rfc5136/">RFC 5136</a> · <a href="https://www.itu.int/rec/T-REC-G.114">ITU-T G.114</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-availability" name="chapter-one-topic">
+                                    <summary><span>15</span><strong>其他质量要求</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>稳定服务不仅取决于设备多久发生一次故障，也取决于故障发生后多久恢复。对正常运行与修复交替出现的可修复系统，长期可用度 A = MTBF / (MTBF + MTTR)。这里 MTBF 是平均正常运行时间，MTTR 是平均修复时间。</p>
+                                        <p>若平均正常运行时间为 990 小时，平均修复需要 10 小时，可用度为 99%；只把平均修复时间缩短到 5 小时，可用度便提高到约 99.5%。因此，即使单位正常运行时间内的故障情况不变，加快恢复也能提高可用度。</p>
+                                        <h4>可用度与无故障运行不同</h4>
+                                        <figure class="chapter-figure">
+                                            <img src="../images/course-ch1/availability.svg" width="360" height="140" alt="" loading="lazy" decoding="async">
+                                            <figcaption>示意时间轴由正常运行区间和修复区间交替组成。</figcaption>
+                                        </figure>
+                                        <p>可靠性关注在指定时间内能否不发生故障地完成任务；可用度关注可修复系统在长期运行中有多大比例的时间能提供要求的服务。设备可能经常故障但恢复很快，所以可用度高并不保证某次任务一定能连续完成。</p>
+                                        <p>在相同的运行与修复模型下，不可用度为 U = 1 − A。工程统计还要明确什么算作业务中断、何时才算恢复。设备重新上电与端到端业务恢复并不一定是同一时间。</p>
+                                        <h4>失效率和修复率都带有时间单位</h4>
+                                        <p>失效率 λ(t) 是系统运行到时刻 t 尚未失效时，在 t 附近发生失效的条件速率，单位如每小时，不是概率。若运行时间服从失效率恒定为 λ 的指数分布，其平均运行时间为 1/λ；对不可修复元件，首次失效的平均时间记作 MTTF。若修复时长也服从修复率恒定为 μ 的指数分布，则 MTTR = 1/μ。失效率或修复率随时间变化时，不能直接取倒数。</p>
+                                        <p>这里的可用度公式采用交替运行和故障修复的模型，假设两种时长有稳定、有限的平均值，并用 MTBF 表示平均正常运行时长。同一模型下，不可用度 U = MTTR/(MTBF + MTTR)。可用度与不可用度按服务时间统计，不是单个包按时交付的概率。</p>
+                                        <p class="chapter-source">对应课件：第 130–132 页。</p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-evolution" name="chapter-one-topic">
+                                    <summary><span>16</span><strong>网络的发展趋势</strong></summary>
+                                    <div class="chapter-reading">
+                                        <p>传统固定电话网、广播电视网和数据网分别围绕不同业务建设。分组化使语音、数据和视频能够共用 IP 承载设施。课件讨论的下一代网络（NGN）强调把业务功能与底层传送技术分离，使同一业务可以通过不同接入方式提供。</p>
+                                        <p>移动互联网让移动中的用户也能获得互联网业务；无线自组织网和无线传感网展示了设备如何在没有固定基础设施时协同，或经多跳上报测量结果。物联网和车联网将连接扩展到传感器、控制器与车辆。网络演进不只是提高速率，还要处理不同接入的融合、运行管理、安全和业务质量。</p>
+                                        <h4>用不变的问题理解网络演进</h4>
+                                        <p>课件用 NGN 解释融合，并不是说所有现代网络都采用同一种结构。分组承载可以共享，但业务控制与传统网络互通仍需要相应功能。不同接入方式可以接入同一个业务，并不意味着它们采用了同一种链路技术。</p>
+                                        <p>移动终端、电池供电的传感器和家庭视频流，对接入、容量、时延与管理的要求各不相同。第一章因此回到网络规划的起点：先确定需要哪些节点和线路、如何共享资源，再选出能判断设计是否达标的指标。</p>
+                                        <h4>从专用业务网走向融合</h4>
+                                        <p>传统固定电话网包括本地、长途和国际网络。移动通信包括陆地蜂窝、卫星移动通信，以及早期的无绳电话和无线寻呼；其设计须处理移动性、变化的传播条件、干扰与频谱效率。广播电视网面向大范围内容分发；有线电视网要提供交互业务，还需具备回传通道。互联网通过 TCP/IP 和分组转发实现网络互联；OSI 是参考模型，并非互联网协议族。</p>
+                                        <p>移动互联网可从终端、软件平台和应用三个层面理解，应用如移动视频、定位、电子商务与支付。课件也讨论了 Ad hoc 网、无线传感网（WSN）、无线网状网（WMN）和混合无线网：Ad hoc 节点可在没有固定基础设施时自组织；传感节点可单跳或多跳上报；网状节点可中继流量；混合网可结合直连接入与中继。信息中心网络（ICN）以命名信息为中心，命名数据网络（NDN）是其中一种架构。</p>
+                                        <p>物联网连接人、传感器、控制器和机器，以实现数据采集、协同与控制。课件的「最后 100 米」用来说明近端设备密集接入，不是距离限制。车联网涉及车内网络，也涉及车与车、路侧设施和网络服务的连接。C-V2X 是支持车联网的一类通信技术，不等于整个车联网。</p>
+                                        <h4>下一代网络与泛在网络</h4>
+                                        <p>NGN 模型强调基于分组的传送、业务与传送技术分离、支持 QoS 的宽带传送、业务提供商选择与通用移动性。软交换实例将应用、呼叫控制器与媒体网关分开；通过开放接口和互通网关支持多类终端及接入方式，并按需与传统公共交换电话网（PSTN）、公共陆地移动网（PLMN）互通。</p>
+                                        <p>泛在网络是一种设计愿景，涉及异构接入与承载融合、频谱共享、环境感知、综合数据与服务管理，以及大规模信息处理。课件归纳了六个发展方向：互通融合、智能管理、安全、业务多样化、服务个人化和高速传输。光纤接入、光交换可提升有线容量；更宽的可用频谱和多天线技术可提升无线容量。这些是技术方向，不是对速率、覆盖或安全的无条件保证。</p>
+                                        <p class="chapter-source">对应课件：第 133–150 页。</p>
+                                        <p class="chapter-source">延伸阅读： <a href="https://www.itu.int/osg/csd/wtpf/wtpf2009/ngn.html">ITU-T Y.2001 概述</a></p>
+                                    </div>
+                                </details>
+                                <details class="chapter-drawer" id="ch1-review" name="chapter-one-topic">
+                                    <summary><span aria-hidden="true">+</span><strong>例题与自测</strong></summary>
+                                    <div class="chapter-reading">
+                                        <aside class="chapter-example">
+                                            <h4>应用例题：校园网里的在线课堂</h4>
+                                            <p>笔记本通过校园 Wi-Fi 和交换设备接入互联网，再连接会议服务。即使测速显示吞吐量足够，声音也可能断断续续，因为语音分组可能到达不均匀或丢失。应同时检查时延、抖动和丢包，区分问题是传输节奏不稳定、交付失败，还是带宽不足。</p>
+                                            <p>例如，一次测试发送了 1,000 个分组，观察时间内收到 990 个，测得丢包率为 (1,000 − 990)/1,000 = 1%。这个结果并不能说明已收到的 990 个分组是否均匀到达，因此还要单独看时延和抖动。</p>
+                                        </aside>
+                                        <h4>本章自测</h4>
+                                        <ol class="chapter-review">
+                                            <li>描述一张校园网时，垂直和水平两种视角分别回答什么问题？</li>
+                                            <li>六栋楼采用全互连或以其中一栋为中心组成星形网，各需要多少条链路？一条链路故障后有什么区别？</li>
+                                            <li>两个系统的平均正常运行时间都是 990 小时，平均修复时间分别为 10 小时和 5 小时，哪个系统的可用度更高？</li>
+                                        </ol>
+                                        <details class="chapter-answers">
+                                            <summary>参考答案</summary>
+                                            <ol class="chapter-review">
+                                                <li>垂直描述对照业务网、核心网和传送网各自的功能；水平描述沿用户驻地网、接入网到核心网追踪连接路径。</li>
+                                                <li>全互连需 15 条链路，单条链路故障后各楼仍可绕行互通。星形网需 5 条链路，单条链路故障会隔离对应的外围楼栋；若中心节点故障，其余楼栋之间也无法互通。</li>
+                                                <li>第一个系统的可用度为 99%；第二个为 990/(990 + 5)，约 99.5%。两者故障间隔相同，第二个修复更快，因此可用度更高。</li>
+                                            </ol>
+                                        </details>
+                                        <h4>课件中的本章作业</h4>
+                                        <p>课件建议自拟通信网相关题目，写约 3000 字短论文，例如 5G 网络现状、物联网发展、人工智能在通信网中的应用或 6G 初探。格式为 A4，含中文摘要、英文摘要、正文、结论及参考文献。引用应标明出处，独立撰写。</p>
+                                        <p>期刊论文列作者、题名、期刊名、卷（期）、年份和页码；图书列作者、书名、出版社和出版年份；学位论文列作者、题名、授予单位和年份；会议论文按课件示例列作者、题名、会议名、年份和地点。</p>
+                                        <p class="chapter-source">对应课件：第 150–151 页。</p>
+                                    </div>
+                                </details>
+                                <nav class="chapter-pager" aria-label="第 1 章学习路线" hidden>
+                                    <a class="chapter-previous" href="#ch1-map"><span>上一个知识点</span><strong></strong></a>
+                                    <a class="chapter-map-return" href="#ch1-map">返回知识图谱</a>
+                                    <a class="chapter-next" href="#ch1-map"><span>下一个知识点</span><strong></strong></a>
+                                </nav>
+                            </div>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary><span>02</span><strong>网络规划设计理论基础</strong></summary>
+                            <p>将网络抽象为图，分析如何选择连接、规划路径和分配流量。</p>
+                            <ul>
+                                <li>图的概念与矩阵表示、连通性与割集；生成树及最小生成树的 Kruskal（K）和 Prim（P）算法。</li>
+                                <li>Dijkstra（D）和 Floyd（F）最短路径算法，以及第 K 条最短路径问题。</li>
+                                <li>标号法求最大流、最大流最小割定理，以及面向流量分配的最小费用流。</li>
+                                <li>串联、并联及复杂系统的可靠度计算与工程可靠性指标。</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary><span>03</span><strong>排队论及其应用</strong></summary>
+                            <p>分析业务负荷和服务能力如何影响时延、阻塞与吞吐量。</p>
+                            <ul>
+                                <li>排队系统的组成和参数、泊松到达、生灭过程，以及队长和等待时间等性能指标。</li>
+                                <li>比较 M/M/1、M/M/m(n) 和 M/M/m(m) 模型，分析等待时间与阻塞概率。</li>
+                                <li>话务量与服务等级、Erlang B 呼损和 Erlang C 等待模型、蜂窝网呼叫处理及资源利用率提升方法。</li>
+                                <li>随机接入：纯 ALOHA、时隙 ALOHA、载波监听（CSMA），及竞争接入下的吞吐量。</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary><span>04</span><strong>核心网</strong></summary>
+                            <p>区分连接控制与业务承载，理解电路域、分组域和 IMS 域如何提供业务。</p>
+                            <ul>
+                                <li>核心网结构、信令、协议及规程，并结合 OSI 参考模型理解分层。</li>
+                                <li>电路交换与软交换；分组交换、路由器和全 IP 演进。</li>
+                                <li>IMS 的架构与会话控制，以 IMS 用户呼叫 PSTN 用户为例理解互通流程。</li>
+                            </ul>
+                        </details>
+                    </li>
+                    <li>
+                        <details>
+                            <summary><span>+</span><strong>宽带接入网</strong><small>补充专题</small></summary>
+                            <p>比较无线接入、光纤接入及 IP 承载如何将边缘业务接入核心网。</p>
+                            <ul>
+                                <li>电信接入网与 IP 接入网的作用、区别、分类与拓扑。</li>
+                                <li>WLAN 的结构、协议与应用；光纤接入的拓扑、传输技术及 PON、GPON、AON。</li>
+                                <li>IP RAN 承载技术，包括 PTN、MPLS、设备结构及组网实例。</li>
+                            </ul>
+                        </details>
+                    </li>
+                </ol>
+            </section>
+            <section>
+                <h2>选用教材</h2>
+                <p>石文孝等， <cite>《通信网理论与应用》</cite>（第 2 版），电子工业出版社，2018 年。</p>
+            </section>
+            <section>
+                <h2>开课记录</h2>
+                <p>2024年3月 - 2024年7月, 2024年9月 - 2025年1月</p>
+            </section>
+        </article>
+    </main>
+    <script src="../course-chapter.js" defer></script>
+</body>
+</html>
